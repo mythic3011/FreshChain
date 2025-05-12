@@ -1,0 +1,24 @@
+version: "3"
+services:
+  db:
+    container_name: Database
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: freshchain
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - 3306:3306
+    volumes:
+      - ./db/:/docker-entrypoint-initdb.d/
+      - ./db/data:/var/lib/mysql
+    restart: always
+  phpmyadmin:
+    container_name: dbWebUi
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - 9980:80
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+    restart: always
