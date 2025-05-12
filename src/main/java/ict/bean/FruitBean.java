@@ -5,9 +5,9 @@
 package ict.bean;
 
 /**
- *
  * @author denys
  */
+
 import java.io.Serializable;
 
 public class FruitBean implements Serializable {
@@ -15,17 +15,32 @@ public class FruitBean implements Serializable {
     private String fruitName;
     private String sourceCityId;
 
-    public FruitBean(){
-        
+    public FruitBean() {
+
     }
 
 
-    public String getFruitId() { return fruitId; }
-    public void setFruitId(String fruitId) { this.fruitId = fruitId; }
+    public String getFruitId() {
+        return fruitId;
+    }
 
-    public String getFruitName() { return fruitName; }
-    public void setFruitName(String fruitName) { this.fruitName = fruitName; }
+    public void setFruitId(String fruitId) {
+        this.fruitId = fruitId;
+    }
 
-    public String getSourceCityId() { return sourceCityId; }
-    public void setSourceCityId(String sourceCityId) { this.sourceCityId = sourceCityId; }
+    public String getFruitName() {
+        return fruitName;
+    }
+
+    public void setFruitName(String fruitName) {
+        this.fruitName = fruitName;
+    }
+
+    public String getSourceCityId() {
+        return sourceCityId;
+    }
+
+    public void setSourceCityId(String sourceCityId) {
+        this.sourceCityId = sourceCityId;
+    }
 }

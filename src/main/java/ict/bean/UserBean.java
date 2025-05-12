@@ -5,11 +5,11 @@
 package ict.bean;
 
 /**
- *
  * @author denys
  */
 
 import java.io.Serializable;
+
 public class UserBean implements Serializable {
     private String uid;
     private String role;
@@ -17,12 +17,11 @@ public class UserBean implements Serializable {
     private String warehouse_id;
     private String username;
     private String password;
-   
+
 
     // Default constructor
     public UserBean() {
     }
-
 
 
     // Getters and Setters
@@ -74,5 +73,5 @@ public class UserBean implements Serializable {
         this.password = password;
     }
 
-   
+
 }

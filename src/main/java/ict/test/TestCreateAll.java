@@ -5,9 +5,9 @@
 package ict.test;
 
 /**
- *
  * @author denys
  */
+
 import ict.bean.*;
 import ict.db.*;
 

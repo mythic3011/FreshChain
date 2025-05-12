@@ -5,9 +5,9 @@
 package ict.bean;
 
 /**
- *
  * @author denys
  */
+
 import java.io.Serializable;
 
 public class CityBean implements Serializable {
@@ -15,7 +15,8 @@ public class CityBean implements Serializable {
     private String cityName;
     private String countryId;
 
-    public CityBean() {}
+    public CityBean() {
+    }
 
     public CityBean(String cityId, String cityName, String countryId) {
         this.cityId = cityId;

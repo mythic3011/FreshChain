@@ -5,9 +5,9 @@
 package ict.bean;
 
 /**
- *
  * @author denys
  */
+
 import java.io.Serializable;
 
 public class CountryFruitNeedBean implements Serializable {
@@ -17,18 +17,43 @@ public class CountryFruitNeedBean implements Serializable {
     private String fruitName;
     private int quantity;
 
-    public String getCountryId() { return countryId; }
-    public void setCountryId(String countryId) { this.countryId = countryId; }
+    public String getCountryId() {
+        return countryId;
+    }
 
-    public String getCountryName() { return countryName; }
-    public void setCountryName(String countryName) { this.countryName = countryName; }
+    public void setCountryId(String countryId) {
+        this.countryId = countryId;
+    }
 
-    public String getFruitId() { return fruitId; }
-    public void setFruitId(String fruitId) { this.fruitId = fruitId; }
+    public String getCountryName() {
+        return countryName;
+    }
 
-    public String getFruitName() { return fruitName; }
-    public void setFruitName(String fruitName) { this.fruitName = fruitName; }
+    public void setCountryName(String countryName) {
+        this.countryName = countryName;
+    }
 
-    public int getQuantity() { return quantity; }
-    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public String getFruitId() {
+        return fruitId;
+    }
+
+    public void setFruitId(String fruitId) {
+        this.fruitId = fruitId;
+    }
+
+    public String getFruitName() {
+        return fruitName;
+    }
+
+    public void setFruitName(String fruitName) {
+        this.fruitName = fruitName;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
 }

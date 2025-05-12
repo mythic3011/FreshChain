@@ -5,9 +5,9 @@
 package ict.bean;
 
 /**
- *
  * @author denys
  */
+
 import java.io.Serializable;
 import java.util.Date;
 
@@ -20,7 +20,8 @@ public class ReserveBean implements Serializable {
     private Date reserveDate;
     private String status;
 
-    public ReserveBean() {}
+    public ReserveBean() {
+    }
 
     public String getReservationId() {
         return reservationId;

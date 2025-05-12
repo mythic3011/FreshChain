@@ -5,9 +5,9 @@
 package ict.db;
 
 /**
- *
  * @author denys
  */
+
 import ict.bean.CityBean;
 
 import java.io.IOException;
@@ -36,12 +36,12 @@ public class CityDB {
 
     public void createCityTable() {
         String sql = "CREATE TABLE IF NOT EXISTS city ("
-                   + "city_id CHAR(5) NOT NULL PRIMARY KEY,"
-                   + "city_name VARCHAR(100) NOT NULL,"
-                   + "country_id CHAR(5) NOT NULL,"
-                   + "FOREIGN KEY (country_id) REFERENCES country(country_id)"
-                   + " ON DELETE CASCADE ON UPDATE CASCADE"
-                   + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
+                + "city_id CHAR(5) NOT NULL PRIMARY KEY,"
+                + "city_name VARCHAR(100) NOT NULL,"
+                + "country_id CHAR(5) NOT NULL,"
+                + "FOREIGN KEY (country_id) REFERENCES country(country_id)"
+                + " ON DELETE CASCADE ON UPDATE CASCADE"
+                + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(sql);

@@ -19,7 +19,8 @@ public class WarehouseBean implements Serializable {
     private String storeId;
     private boolean isCentral;
 
-    public WarehouseBean() {}
+    public WarehouseBean() {
+    }
 
     public WarehouseBean(String warehouseId, String warehouseName, String cityId, String storeId, boolean isCentral) {
         this.warehouseId = warehouseId;
@@ -29,18 +30,43 @@ public class WarehouseBean implements Serializable {
         this.isCentral = isCentral;
     }
 
-    public String getWarehouseId() { return warehouseId; }
-    public void setWarehouseId(String warehouseId) { this.warehouseId = warehouseId; }
+    public String getWarehouseId() {
+        return warehouseId;
+    }
 
-    public String getWarehouseName() { return warehouseName; }
-    public void setWarehouseName(String warehouseName) { this.warehouseName = warehouseName; }
+    public void setWarehouseId(String warehouseId) {
+        this.warehouseId = warehouseId;
+    }
 
-    public String getCityId() { return cityId; }
-    public void setCityId(String cityId) { this.cityId = cityId; }
+    public String getWarehouseName() {
+        return warehouseName;
+    }
 
-    public String getStoreId() { return storeId; }
-    public void setStoreId(String storeId) { this.storeId = storeId; }
+    public void setWarehouseName(String warehouseName) {
+        this.warehouseName = warehouseName;
+    }
 
-    public boolean isCentral() { return isCentral; }
-    public void setCentral(boolean central) { isCentral = central; }
+    public String getCityId() {
+        return cityId;
+    }
+
+    public void setCityId(String cityId) {
+        this.cityId = cityId;
+    }
+
+    public String getStoreId() {
+        return storeId;
+    }
+
+    public void setStoreId(String storeId) {
+        this.storeId = storeId;
+    }
+
+    public boolean isCentral() {
+        return isCentral;
+    }
+
+    public void setCentral(boolean central) {
+        isCentral = central;
+    }
 }

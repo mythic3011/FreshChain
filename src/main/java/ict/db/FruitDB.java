@@ -5,9 +5,9 @@
 package ict.db;
 
 /**
- *
  * @author denys
  */
+
 import ict.bean.FruitBean;
 
 import ict.bean.FruitBean;
@@ -41,10 +41,10 @@ public class FruitDB {
 
     public void createFruitTable() {
         String sql = "CREATE TABLE IF NOT EXISTS fruit ("
-                   + "fruit_id CHAR(5) NOT NULL UNIQUE,"
-                   + "fruit_name VARCHAR(100) NOT NULL,"
-                   + "source_city_id VARCHAR(50),"
-                   + "PRIMARY KEY (fruit_id))";
+                + "fruit_id CHAR(5) NOT NULL UNIQUE,"
+                + "fruit_name VARCHAR(100) NOT NULL,"
+                + "source_city_id VARCHAR(50),"
+                + "PRIMARY KEY (fruit_id))";
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
@@ -111,62 +111,62 @@ public class FruitDB {
         }
         return fruits;
     }
-    
+
     public ArrayList<FruitLocationBean> getAllFruitWithLocation() {
-    ArrayList<FruitLocationBean> list = new ArrayList<>();
-    String sql = "SELECT f.fruit_id, f.fruit_name, c.city_name, co.country_name " +
-                 "FROM fruit f " +
-                 "JOIN city c ON f.source_city_id = c.city_id " +
-                 "JOIN country co ON c.country_id = co.country_id";
+        ArrayList<FruitLocationBean> list = new ArrayList<>();
+        String sql = "SELECT f.fruit_id, f.fruit_name, c.city_name, co.country_name " +
+                "FROM fruit f " +
+                "JOIN city c ON f.source_city_id = c.city_id " +
+                "JOIN country co ON c.country_id = co.country_id";
 
-    try (Connection conn = getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
-        while (rs.next()) {
-            FruitLocationBean bean = new FruitLocationBean();
-            bean.setFruitId(rs.getString("fruit_id"));
-            bean.setFruitName(rs.getString("fruit_name"));
-            bean.setCityName(rs.getString("city_name"));
-            bean.setCountryName(rs.getString("country_name"));
-            list.add(bean);
+            while (rs.next()) {
+                FruitLocationBean bean = new FruitLocationBean();
+                bean.setFruitId(rs.getString("fruit_id"));
+                bean.setFruitName(rs.getString("fruit_name"));
+                bean.setCityName(rs.getString("city_name"));
+                bean.setCountryName(rs.getString("country_name"));
+                list.add(bean);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-    } catch (Exception e) {
-        e.printStackTrace();
+        return list;
     }
-    return list;
-}
-    
+
     public String getCityIdByShopId(String shopId) {
-    String cityId = null;
-    try (Connection conn = DriverManager.getConnection(dburl, dbUser, dbPassword);
-         PreparedStatement stmt = conn.prepareStatement(
-             "SELECT city_id FROM store WHERE storeId = ?")) {
-        stmt.setString(1, shopId);
-        ResultSet rs = stmt.executeQuery();
-        if (rs.next()) {
-            cityId = rs.getString("city_id");
+        String cityId = null;
+        try (Connection conn = DriverManager.getConnection(dburl, dbUser, dbPassword);
+             PreparedStatement stmt = conn.prepareStatement(
+                     "SELECT city_id FROM store WHERE storeId = ?")) {
+            stmt.setString(1, shopId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                cityId = rs.getString("city_id");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-    } catch (Exception e) {
-        e.printStackTrace();
+        return cityId;
     }
-    return cityId;
-}
 
-// Get fruits from other shops in same city
- public ArrayList<StockBean> getStockInSameCityShops(String cityId, String currentShopId,
-        Map<String, String> fruitMap, Map<String, String[]> storeMap) {
+    // Get fruits from other shops in same city
+    public ArrayList<StockBean> getStockInSameCityShops(String cityId, String currentShopId,
+                                                        Map<String, String> fruitMap, Map<String, String[]> storeMap) {
 
         ArrayList<StockBean> stockList = new ArrayList<>();
 
         String sql = "SELECT st.stock_id, st.location_type, st.location_id, st.fruit_id, st.quantity, st.level, " +
-                     "f.fruitName, s.storeName, s.cityName, s.countryName " +
-                     "FROM stock st " +
-                     "JOIN fruit f ON st.fruit_id = f.fruitId " +
-                     "JOIN store s ON st.location_id = s.storeId " +
-                     "WHERE st.location_type = 'store' " +
-                     "AND s.city_id = ? " +
-                     "AND s.storeId != ?";
+                "f.fruitName, s.storeName, s.cityName, s.countryName " +
+                "FROM stock st " +
+                "JOIN fruit f ON st.fruit_id = f.fruitId " +
+                "JOIN store s ON st.location_id = s.storeId " +
+                "WHERE st.location_type = 'store' " +
+                "AND s.city_id = ? " +
+                "AND s.storeId != ?";
 
         try (Connection conn = DriverManager.getConnection(dburl, dbUser, dbPassword);
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -189,9 +189,9 @@ public class FruitDB {
                 // Populate helper maps
                 fruitMap.put(bean.getFruitId(), rs.getString("fruitName"));
                 storeMap.put(bean.getLocationId(), new String[]{
-                    rs.getString("storeName"),
-                    rs.getString("cityName"),
-                    rs.getString("countryName")
+                        rs.getString("storeName"),
+                        rs.getString("cityName"),
+                        rs.getString("countryName")
                 });
             }
         } catch (Exception e) {

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+    <welcome-file-list>
+        <welcome-file>dev_navigation.jsp</welcome-file>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Database Configuration -->
+    <context-param>
+        <param-name>dbUrl</param-name>
+        <param-value>jdbc:mysql://localhost:3306/itp4511_db</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>dbUser</param-name>
+        <param-value>root</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>dbPassword</param-name>
+        <param-value/>
+    </context-param>
+
+    <!-- Session Configuration -->
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+
+    <!-- Security Constraint to Deny Direct Access to /portal -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Deny Direct Access</web-resource-name>
+            <url-pattern>/portal/*</url-pattern>
+            <http-method>GET</http-method>
+            <http-method>POST</http-method>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>Denied</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <servlet>
+        <servlet-name>ReserveServlet</servlet-name>
+        <servlet-class>ict.servlet.ReserveServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>WarehouseServlet</servlet-name>
+        <servlet-class>ict.servlet.WarehouseServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>WarehouseServlet</servlet-name>
+        <url-pattern>/WarehouseServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReserveServlet</servlet-name>
+        <url-pattern>/ReserveServlet</url-pattern>
+    </servlet-mapping>
+</web-app>

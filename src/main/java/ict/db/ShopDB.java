@@ -5,9 +5,9 @@
 package ict.db;
 
 /**
- *
  * @author denys
  */
+
 import ict.bean.ShopBean;
 
 import java.io.IOException;
@@ -36,12 +36,12 @@ public class ShopDB {
 
     public void createShopTable() {
         String sql = "CREATE TABLE IF NOT EXISTS shop ("
-                   + "shop_id CHAR(5) NOT NULL PRIMARY KEY,"
-                   + "shop_name VARCHAR(100) NOT NULL,"
-                   + "city_id CHAR(5) NOT NULL,"
-                   + "FOREIGN KEY (city_id) REFERENCES city(city_id)"
-                   + " ON DELETE CASCADE ON UPDATE CASCADE"
-                   + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
+                + "shop_id CHAR(5) NOT NULL PRIMARY KEY,"
+                + "shop_name VARCHAR(100) NOT NULL,"
+                + "city_id CHAR(5) NOT NULL,"
+                + "FOREIGN KEY (city_id) REFERENCES city(city_id)"
+                + " ON DELETE CASCADE ON UPDATE CASCADE"
+                + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
@@ -82,18 +82,19 @@ public class ShopDB {
         }
         return list;
     }
+
     public String getCityIdByShopId(String shopId) {
-    String sql = "SELECT city_id FROM shop WHERE shop_id = ?";
-    try (Connection conn = getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
-        stmt.setString(1, shopId);
-        ResultSet rs = stmt.executeQuery();
-        if (rs.next()) {
-            return rs.getString("city_id");
+        String sql = "SELECT city_id FROM shop WHERE shop_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, shopId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("city_id");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-    } catch (Exception e) {
-        e.printStackTrace();
+        return null;
     }
-    return null;
-}
 }

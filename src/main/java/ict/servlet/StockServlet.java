@@ -5,7 +5,6 @@
 package ict.servlet;
 
 /**
- *
  * @author denys
  */
 

@@ -5,9 +5,9 @@
 package ict.servlet;
 
 /**
- *
  * @author denys
  */
+
 import ict.bean.ReserveBean;
 import ict.db.ReserveDB;
 import jakarta.servlet.RequestDispatcher;
@@ -78,28 +78,28 @@ public class ReserveServlet extends HttpServlet {
         }
     }
 
-   protected void doGet(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-    HttpSession session = request.getSession();
-    String shopId = (String) session.getAttribute("shopId");
+        HttpSession session = request.getSession();
+        String shopId = (String) session.getAttribute("shopId");
 
-    if (shopId == null) {
-        ict.bean.UserBean user = (ict.bean.UserBean) session.getAttribute("user");
-        if (user != null && "StoreStaff".equals(user.getRole())) {
-            shopId = user.getStore_id();
-            session.setAttribute("shopId", shopId);
-        } else {
-            response.sendRedirect("login.jsp");
-            return;
+        if (shopId == null) {
+            ict.bean.UserBean user = (ict.bean.UserBean) session.getAttribute("user");
+            if (user != null && "StoreStaff".equals(user.getRole())) {
+                shopId = user.getStore_id();
+                session.setAttribute("shopId", shopId);
+            } else {
+                response.sendRedirect("login.jsp");
+                return;
+            }
         }
+
+        ArrayList<ReserveBean> reservations = db.getReservationsByShopId(shopId);
+        request.setAttribute("reservations", reservations);
+
+
+        RequestDispatcher rd = request.getRequestDispatcher("viewReservation.jsp");
+        rd.forward(request, response);
     }
-
-    ArrayList<ReserveBean> reservations = db.getReservationsByShopId(shopId);
-    request.setAttribute("reservations", reservations);
-
-   
-    RequestDispatcher rd = request.getRequestDispatcher("viewReservation.jsp");
-    rd.forward(request, response);
-}
 }

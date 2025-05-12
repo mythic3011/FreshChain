@@ -1,112 +1,118 @@
-<%-- 
-    Document   : CreateReservation
-    Created on : Apr 24, 2025, 6:55:35 PM
-    Author     : denys
---%>
-
+<%-- Document : CreateReservation Created on : Apr 24, 2025, 6:55:35 PM Author :
+denys --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" %>
 <%@ page session="true" %>
-<%
-    String shopId = (String) session.getAttribute("shopId");
+<% String shopId = (String)
+        session.getAttribute("shopId");
     if (shopId == null) {
         response.sendRedirect("login.jsp");
         return;
-    }
-%>
+    } %>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Create Reservation</title>
-    <style>
-        body {
-            font-family: Arial;
-            padding: 20px;
-            background-color: #f8f9fa;
-        }
-        form {
-            max-width: 400px;
-            margin: auto;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-        }
-        label, input, select {
-            display: block;
-            margin-bottom: 10px;
-            width: 100%;
-        }
-        input[type="submit"] {
-            background-color: #28a745;
-            color: white;
-            padding: 10px;
-            border: none;
-            font-weight: bold;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        input[type="submit"]:hover {
-            background-color: #218838;
-        }
-        .message {
-            color: green;
-            margin-top: 10px;
-            text-align: center;
-        }
-        a {
-            display: inline-block;
-            margin-top: 15px;
-            margin-right: 10px;
-            padding: 10px 16px;
-            background-color: #007BFF;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-        a:hover {
-            background-color: #0056b3;
-        }
-        .fruit-btn {
-            background-color: #17a2b8;
-        }
-        .fruit-btn:hover {
-            background-color: #138496;
-        }
-    </style>
+    <jsp:include page="common/header.jsp"></jsp:include>
 </head>
-<body>
-    <h2>Create Reservation</h2>
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col">
+<div class="container mx-auto px-4 py-8 flex-grow">
+    <h2 class="text-2xl font-bold mb-6 text-center">Create Reservation</h2>
 
-    <form action="ReserveServlet" method="post">
+    <form
+            action="ReserveServlet"
+            method="post"
+            class="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto mb-6"
+    >
         <input type="hidden" name="action" value="add"/>
-        <label for="reservationId">Reservation ID:</label>
-        <input type="text" name="reservationId" required maxlength="5"/>
-
-        <label for="fruitId">Fruit ID:</label>
-        <input type="text" name="fruitId" required maxlength="5"/>
-
-        <label for="quantity">Quantity:</label>
-        <input type="number" name="quantity" required min="1"/>
-
-        <label for="reserveDate">Reserve Date:</label>
-        <input type="date" name="reserveDate" required/>
-
-        <label for="status">Status:</label>
-        <select name="status">
-            <option value="Pending">Pending</option>
-            <option value="Confirmed">Confirmed</option>
-            <option value="Cancelled">Cancelled</option>
-        </select>
-
-        <input type="submit" value="Create Reservation"/>
+        <div class="mb-4">
+            <label for="reservationId" class="block text-gray-700 mb-1"
+            >Reservation ID:</label
+            >
+            <input
+                    type="text"
+                    name="reservationId"
+                    required
+                    maxlength="5"
+                    class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+        </div>
+        <div class="mb-4">
+            <label for="fruitId" class="block text-gray-700 mb-1"
+            >Fruit ID:</label
+            >
+            <input
+                    type="text"
+                    name="fruitId"
+                    required
+                    maxlength="5"
+                    class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+        </div>
+        <div class="mb-4">
+            <label for="quantity" class="block text-gray-700 mb-1"
+            >Quantity:</label
+            >
+            <input
+                    type="number"
+                    name="quantity"
+                    required
+                    min="1"
+                    class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+        </div>
+        <div class="mb-4">
+            <label for="reserveDate" class="block text-gray-700 mb-1"
+            >Reserve Date:</label
+            >
+            <input
+                    type="date"
+                    name="reserveDate"
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+        </div>
+        <div class="mb-4">
+            <label for="status" class="block text-gray-700 mb-1">Status:</label>
+            <select
+                    name="status"
+                    class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+        <input
+                type="submit"
+                value="Create Reservation"
+                class="w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 cursor-pointer"
+        />
     </form>
 
-    <div class="message">
-        <%= request.getAttribute("message") != null ? request.getAttribute("message") : "" %>
+    <div class="text-green-600 text-center mb-6">
+        <%= request.getAttribute("message") != null ?
+                request.getAttribute("message") : "" %>
     </div>
 
-    <a href="viewReservation.jsp">📄 View My Reservations</a>
-    <a href="StoreStaffMain.jsp">⬅ Back to Dashboard</a>
-    <a href="fruitLocation.jsp" class="fruit-btn">🍉 View Fruit Locations</a>
+    <div class="flex justify-center space-x-4">
+        <a
+                href="viewReservation.jsp"
+                class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+        >📄 View My Reservations</a
+        >
+        <a
+                href="StoreStaffMain.jsp"
+                class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"
+        >⬅ Back to Dashboard</a
+        >
+        <a
+                href="fruitLocation.jsp"
+                class="px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-700"
+        >🍉 View Fruit Locations</a
+        >
+    </div>
+</div>
+
+<jsp:include page="common/footer.jsp"></jsp:include>
 </body>
 </html>

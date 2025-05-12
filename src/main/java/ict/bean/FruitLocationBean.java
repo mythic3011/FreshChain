@@ -5,11 +5,11 @@
 package ict.bean;
 
 /**
- *
  * @author denys
  */
 
 import java.io.Serializable;
+
 public class FruitLocationBean implements Serializable {
     private String fruitId;
     private String fruitName;

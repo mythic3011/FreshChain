@@ -4,7 +4,7 @@ services:
     container_name: Database
     image: mysql:8.0
     environment:
-      MYSQL_DATABASE: freshchain
+      MYSQL_DATABASE: itp4511_db
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
     ports:
       - 3306:3306

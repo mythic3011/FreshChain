@@ -6,6 +6,7 @@ package ict.servlet;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -34,7 +35,7 @@ public class OtherShopStockServlet extends HttpServlet {
         String dburl = getServletContext().getInitParameter("dbUrl");
         String dbUser = getServletContext().getInitParameter("dbUser");
         String dbPassword = getServletContext().getInitParameter("dbPassword");
-        
+
 
         stockDB = new StockDB(dburl, dbUser, dbPassword);
         shopDB = new ShopDB(dburl, dbUser, dbPassword);
@@ -51,13 +52,10 @@ public class OtherShopStockServlet extends HttpServlet {
 
         String currentShopId = (String) session.getAttribute("shopId");
 
-        // ✅ Step 1: Get cityId using current shopId
         String cityId = shopDB.getCityIdByShopId(currentShopId);
 
-        // ✅ Step 2: Use cityId to get stock from other shops in the same city
         ArrayList<StockBean> stockList = stockDB.getStocksFromOtherShopsInCity(cityId, currentShopId);
 
-        // ✅ Step 3: Pass data to JSP
         request.setAttribute("stockList", stockList);
         request.setAttribute("cityId", cityId);
         request.getRequestDispatcher("/viewOtherShopStocks.jsp").forward(request, response);

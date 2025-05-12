@@ -4,12 +4,8 @@
  */
 package ict.db;
 
-/**
- *
- * @author denys
-*/
-
 import ict.bean.UserBean;
+
 import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
@@ -54,7 +50,7 @@ public class UserDB {
 
     public boolean addUser(UserBean user) {
         String sql = "INSERT INTO user (username, password, role, store_id, warehouse_id) "
-                   + "VALUES (?, ?, ?, ?, ?)";
+                + "VALUES (?, ?, ?, ?, ?)";
         try (Connection cnnct = getConnection();
              PreparedStatement pStmnt = cnnct.prepareStatement(sql)) {
             pStmnt.setString(1, user.getUsername());
