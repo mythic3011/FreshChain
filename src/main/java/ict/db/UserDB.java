@@ -123,4 +123,35 @@ public class UserDB {
         }
         return users;
     }
+
+    public boolean updateUser(UserBean user) {
+        String sql = "UPDATE user SET password = ?, role = ?, store_id = ?, warehouse_id = ? WHERE username = ?";
+        try (Connection cnnct = getConnection();
+             PreparedStatement pStmnt = cnnct.prepareStatement(sql)) {
+            pStmnt.setString(1, user.getPassword());
+            pStmnt.setString(2, user.getRole());
+            pStmnt.setString(3, user.getStore_id());
+            pStmnt.setString(4, user.getWarehouse_id());
+            pStmnt.setString(5, user.getUsername());
+            int rowCount = pStmnt.executeUpdate();
+            return rowCount > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean deleteUser(String id) {
+        String sql = "DELETE FROM user WHERE id = ?";
+        try {
+            Connection cnnct = getConnection();
+            PreparedStatement pStmnt = cnnct.prepareStatement(sql);
+            pStmnt.setString(1, id);
+            int rowCount = pStmnt.executeUpdate();
+            return rowCount > 0;
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

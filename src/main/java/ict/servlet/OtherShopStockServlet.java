@@ -13,10 +13,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/**
- *
- * @author denys
- */
 import ict.bean.StockBean;
 import ict.db.ShopDB;
 import ict.db.StockDB;

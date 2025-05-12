@@ -97,4 +97,24 @@ public class ShopDB {
         }
         return null;
     }
+
+    public ArrayList<ShopBean> getShopsByCityId(String cityId) {
+        ArrayList<ShopBean> list = new ArrayList<>();
+        String sql = "SELECT * FROM shop WHERE city_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cityId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                ShopBean shop = new ShopBean();
+                shop.setShopId(rs.getString("shop_id"));
+                shop.setShopName(rs.getString("shop_name"));
+                shop.setCityId(rs.getString("city_id"));
+                list.add(shop);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
 }

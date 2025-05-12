@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS stock
     location_id   CHAR(5)     NOT NULL,
     fruit_id      CHAR(5)     NOT NULL,
     quantity      INT         NOT NULL,
+    level         VARCHAR(20),
     FOREIGN KEY (fruit_id) REFERENCES fruit (fruit_id)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4;
@@ -81,11 +82,21 @@ CREATE TABLE IF NOT EXISTS borrow_requests
     quantity     INT     NOT NULL,
     request_date DATE    NOT NULL,
     status       VARCHAR(20),
+    created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (from_shop_id) REFERENCES shop (shop_id),
     FOREIGN KEY (to_shop_id) REFERENCES shop (shop_id),
     FOREIGN KEY (fruit_id) REFERENCES fruit (fruit_id)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE warehouse (
+    warehouse_id CHAR(5) NOT NULL,
+    warehouse_name VARCHAR(100) NOT NULL,
+    city_id CHAR(5) NOT NULL,
+    is_central TINYINT(1),
+    PRIMARY KEY (warehouse_id),
+    KEY idx_city_id (city_id)
+);
 
 INSERT INTO country (country_id, country_name)
 VALUES ('C001', 'USA'),
@@ -173,4 +184,38 @@ INSERT INTO user (username, password, role, store_id, warehouse_id)
 VALUES ('shopuser3', 'shoppass123', 'StoreStaff', 'L004', NULL),
        ('shopuser4', 'shoppass123', 'StoreStaff', 'L006', NULL),
        ('warehouseuser3', 'warepass123', 'WarehouseStaff', NULL, 'L002'),
-       ('admin3', 'adminpass789', 'Admin', NULL, NULL);
+       ('admin3', 'adminpass789', 'Admin', NULL, NULL),
+       ('shopuser5', 'shoppass123', 'StoreStaff', 'L005', NULL),
+       ('shopuser6', 'shoppass123', 'StoreStaff', 'L002', NULL),
+       ('warehouseuser4', 'warepass123', 'WarehouseStaff', NULL, 'L005'),
+       ('admin4', 'adminpass012', 'Admin', NULL, NULL);
+
+INSERT INTO country (country_id, country_name)
+VALUES ('C005', 'Italy'),
+       ('C006', 'Thailand');
+
+INSERT INTO city (city_id, city_name, country_id)
+VALUES ('CT007', 'Rome', 'C005'),
+       ('CT008', 'Bangkok', 'C006');
+
+INSERT INTO shop (shop_id, shop_name, city_id)
+VALUES ('L007', 'Roman Market', 'CT007'),
+       ('L008', 'Tropical Store', 'CT008');
+
+INSERT INTO fruit (fruit_id, fruit_name, source_city_id)
+VALUES ('F011', 'Lemon', 'CT007'),
+       ('F012', 'Durian', 'CT008');
+
+INSERT INTO stock (stock_id, location_type, location_id, fruit_id, quantity, level)
+VALUES ('S015', 'Shop', 'L007', 'F011', 85, 'Low'),
+       ('S016', 'Warehouse', 'L008', 'F012', 400, 'Medium'),
+       ('S017', 'Shop', 'L007', 'F001', 120, 'Medium'),
+       ('S018', 'Shop', 'L008', 'F002', 65, 'Low');
+
+INSERT INTO reserve (reservation_id, fruit_id, shop_id, quantity, reserve_date, status)
+VALUES ('R009', 'F009', 'L007', 50, '2025-05-20', 'Pending'),
+       ('R010', 'F010', 'L008', 30, '2025-05-21', 'Approved');
+
+INSERT INTO borrow_requests (request_id, from_shop_id, to_shop_id, fruit_id, quantity, request_date, status)
+VALUES ('B007', 'L007', 'L001', 'F011', 20, '2025-05-18', 'Pending'),
+       ('B008', 'L008', 'L003', 'F012', 15, '2025-05-19', 'Approved');

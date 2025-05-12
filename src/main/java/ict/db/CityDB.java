@@ -82,4 +82,24 @@ public class CityDB {
         }
         return list;
     }
+
+    public ArrayList<CityBean> getCitiesByCountryId(String countryId) {
+        ArrayList<CityBean> list = new ArrayList<>();
+        String sql = "SELECT * FROM city WHERE country_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, countryId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                CityBean city = new CityBean();
+                city.setCityId(rs.getString("city_id"));
+                city.setCityName(rs.getString("city_name"));
+                city.setCountryId(rs.getString("country_id"));
+                list.add(city);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
 }
