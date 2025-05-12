@@ -154,4 +154,41 @@ public class UserDB {
         }
         return false;
     }
+
+    public ArrayList<UserBean> getAllUsersWithDetails() {
+        ArrayList<UserBean> users = new ArrayList<>();
+        String sql = "SELECT u.id, u.username, u.password, u.role, u.store_id, u.warehouse_id, " +
+                "s.shop_name, w.warehouse_name, " +
+                "COALESCE(cs.city_name, cw.city_name) as city_name, " +
+                "COALESCE(cos.country_name, cow.country_name) as country_name " +
+                "FROM user u " +
+                "LEFT JOIN shop s ON u.store_id = s.shop_id " +
+                "LEFT JOIN warehouse w ON u.warehouse_id = w.warehouse_id " +
+                "LEFT JOIN city cs ON s.city_id = cs.city_id " +
+                "LEFT JOIN country cos ON cs.country_id = cos.country_id " +
+                "LEFT JOIN city cw ON w.city_id = cw.city_id " +
+                "LEFT JOIN country cow ON cw.country_id = cow.country_id";
+
+        try (Connection cnnct = getConnection();
+             Statement stmnt = cnnct.createStatement();
+             ResultSet rs = stmnt.executeQuery(sql)) {
+            while (rs.next()) {
+                UserBean user = new UserBean();
+                user.setUid(String.valueOf(rs.getInt("id")));
+                user.setUsername(rs.getString("username"));
+                user.setPassword(rs.getString("password"));
+                user.setRole(rs.getString("role"));
+                user.setStore_id(rs.getString("store_id"));
+                user.setWarehouse_id(rs.getString("warehouse_id"));
+                user.setShopName(rs.getString("shop_name"));
+                user.setWarehouseName(rs.getString("warehouse_name"));
+                user.setCityName(rs.getString("city_name"));
+                user.setCountryName(rs.getString("country_name"));
+                users.add(user);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return users;
+    }
 }

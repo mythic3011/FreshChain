@@ -43,7 +43,7 @@ public class UserManagementServlet extends HttpServlet {
             throws ServletException, IOException {
         String action = request.getParameter("action");
         if (action == null) {
-            ArrayList<UserBean> users = userDb.getAllUsers();
+            ArrayList<UserBean> users = userDb.getAllUsersWithDetails();
             request.setAttribute("userList", users);
             RequestDispatcher dispatcher = request.getRequestDispatcher("userManagement.jsp");
             dispatcher.forward(request, response);

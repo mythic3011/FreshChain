@@ -18,13 +18,6 @@ nb-configuration.xml
 
 # Maven specific
 target/
-target/classes/
-target/classes/**
-target/generated-sources/
-target/maven-archiver/
-target/maven-status/
-target/surefire-reports/
-target/test-classes/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup
@@ -34,9 +27,11 @@ dependency-reduced-pom.xml
 buildNumber.properties
 .mvn/timing.properties
 
+# Gradle specific
 .gradle
 **/build/
 
+# IDE specific
 .idea/
 *.iml
 *.iws
@@ -48,10 +43,9 @@ buildNumber.properties
 .DS_Store
 Thumbs.db
 
+# Database files
 /db/data/
-db/data/
 db/data/**
-db/data/**/*
 *.ibd
 *.sdi
 *.pem
@@ -60,3 +54,13 @@ db/data/**/*
 **/itp4511_db/
 **/ib_buffer_pool
 **/ibtmp1
+db/data/#ib_16384_0.dblwr
+
+# Temp files
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+\target\classes\ict\db\
+\target\classes\ict\servlet\

@@ -12,11 +12,16 @@ import java.io.Serializable;
 
 public class UserBean implements Serializable {
     private String uid;
+    private String username;
+    private String password;
     private String role;
     private String store_id;
     private String warehouse_id;
-    private String username;
-    private String password;
+    // Additional fields for displaying related information
+    private String shopName;
+    private String warehouseName;
+    private String cityName;
+    private String countryName;
 
 
     // Default constructor
@@ -31,6 +36,22 @@ public class UserBean implements Serializable {
 
     public void setUid(String uid) {
         this.uid = uid;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public String getRole() {
@@ -57,20 +78,36 @@ public class UserBean implements Serializable {
         this.warehouse_id = warehouse_id;
     }
 
-    public String getUsername() {
-        return username;
+    public String getShopName() {
+        return shopName;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setShopName(String shopName) {
+        this.shopName = shopName;
     }
 
-    public String getPassword() {
-        return password;
+    public String getWarehouseName() {
+        return warehouseName;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setWarehouseName(String warehouseName) {
+        this.warehouseName = warehouseName;
+    }
+
+    public String getCityName() {
+        return cityName;
+    }
+
+    public void setCityName(String cityName) {
+        this.cityName = cityName;
+    }
+
+    public String getCountryName() {
+        return countryName;
+    }
+
+    public void setCountryName(String countryName) {
+        this.countryName = countryName;
     }
 
 
