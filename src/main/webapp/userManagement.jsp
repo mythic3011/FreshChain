@@ -63,11 +63,11 @@
                             value="${u.username}"/></td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.role}"/></td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.store_id}"/></td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.shopName != null ? u.shopName : 'N/A'}"/></td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.shopName != null ? u.shopName : ''}"/></td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.warehouse_id}"/></td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.warehouseName != null ? u.warehouseName : 'N/A'}"/></td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.countryName != null ? u.countryName : 'N/A'}"/></td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.cityName != null ? u.cityName : 'N/A'}"/></td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.warehouseName != null ? u.warehouseName : ''}"/></td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.countryName != null ? u.countryName : ''}"/></td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><c:out value="${u.cityName != null ? u.cityName : ''}"/></td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <a href="${pageContext.request.contextPath}/user?action=edit&username=${u.username}"
                            class="text-indigo-600 hover:text-indigo-900 mr-2">Edit</a>
