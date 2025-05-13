@@ -1,18 +1,11 @@
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
-SET time_zone = "+00:00";
+SET time_zone = "+08:00";
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
--- Drop database if it exists and create a new one
 DROP DATABASE IF EXISTS `itp4511_db`;
 CREATE DATABASE IF NOT EXISTS `itp4511_db`;
 USE `itp4511_db`;
 
--- Drop tables if they exist
 DROP TABLE IF EXISTS `borrow_requests`;
 DROP TABLE IF EXISTS `reserve`;
 DROP TABLE IF EXISTS `stock`;
@@ -23,7 +16,6 @@ DROP TABLE IF EXISTS `city`;
 DROP TABLE IF EXISTS `country`;
 DROP TABLE IF EXISTS `user`;
 
--- Create tables
 CREATE TABLE `borrow_requests` (
   `request_id` char(5) NOT NULL,
   `from_shop_id` char(5) NOT NULL,
@@ -36,26 +28,26 @@ CREATE TABLE `borrow_requests` (
 ) ;
 
 INSERT INTO `borrow_requests` (`request_id`, `from_shop_id`, `to_shop_id`, `fruit_id`, `quantity`, `request_date`, `status`, `created_at`) VALUES
-('B001', 'L001', 'L003', 'F001', 20, '2025-05-12', 'Pending', '2025-05-13 01:50:40'),
-('B002', 'L003', 'L004', 'F002', 15, '2025-05-13', 'Approved', '2025-05-13 01:50:40'),
-('B003', 'L004', 'L006', 'F003', 10, '2025-05-14', 'Pending', '2025-05-13 01:50:40'),
-('B004', 'L006', 'L001', 'F004', 25, '2025-05-15', 'Rejected', '2025-05-13 01:50:40'),
-('B005', 'L002', 'L005', 'F005', 30, '2025-05-16', 'Pending', '2025-05-13 01:50:40'),
-('B006', 'L005', 'L006', 'F006', 18, '2025-05-17', 'Approved', '2025-05-13 01:50:40'),
-('B007', 'L007', 'L001', 'F011', 20, '2025-05-18', 'Pending', '2025-05-13 01:50:40'),
-('B008', 'L008', 'L003', 'F012', 15, '2025-05-19', 'Approved', '2025-05-13 01:50:40'),
-('B009', 'L009', 'L010', 'F013', 15, '2025-05-20', 'Pending', '2025-05-13 01:50:40'),
-('B010', 'L010', 'L011', 'F014', 10, '2025-05-21', 'Approved', '2025-05-13 01:50:40'),
-('B011', 'L011', 'L012', 'F015', 20, '2025-05-22', 'Rejected', '2025-05-13 01:50:40'),
-('B012', 'L012', 'L013', 'F016', 25, '2025-05-23', 'Pending', '2025-05-13 01:50:40'),
-('B013', 'L013', 'L014', 'F017', 15, '2025-05-24', 'Approved', '2025-05-13 01:50:40'),
-('B014', 'L014', 'L015', 'F018', 10, '2025-05-25', 'Pending', '2025-05-13 01:50:40'),
-('B015', 'L015', 'L016', 'F019', 20, '2025-05-26', 'Rejected', '2025-05-13 01:50:40'),
-('B016', 'L016', 'L001', 'F020', 15, '2025-05-27', 'Pending', '2025-05-13 01:50:40'),
-('B017', 'L001', 'L002', 'F013', 10, '2025-05-28', 'Approved', '2025-05-13 01:50:40'),
-('B018', 'L003', 'L004', 'F014', 25, '2025-05-29', 'Pending', '2025-05-13 01:50:40'),
-('B019', 'L005', 'L006', 'F015', 20, '2025-05-30', 'Rejected', '2025-05-13 01:50:40'),
-('B020', 'L007', 'L008', 'F016', 15, '2025-05-31', 'Pending', '2025-05-13 01:50:40');
+('B001', 'S001', 'S003', 'F001', 20, '2025-05-12', 'Pending', '2025-05-13 01:50:40'),
+('B002', 'S003', 'S004', 'F002', 15, '2025-05-13', 'Approved', '2025-05-13 01:50:40'),
+('B003', 'S004', 'S006', 'F003', 10, '2025-05-14', 'Pending', '2025-05-13 01:50:40'),
+('B004', 'S006', 'S001', 'F004', 25, '2025-05-15', 'Rejected', '2025-05-13 01:50:40'),
+('B005', 'S002', 'S005', 'F005', 30, '2025-05-16', 'Pending', '2025-05-13 01:50:40'),
+('B006', 'S005', 'S006', 'F006', 18, '2025-05-17', 'Approved', '2025-05-13 01:50:40'),
+('B007', 'S007', 'S001', 'F011', 20, '2025-05-18', 'Pending', '2025-05-13 01:50:40'),
+('B008', 'S008', 'S003', 'F012', 15, '2025-05-19', 'Approved', '2025-05-13 01:50:40'),
+('B009', 'S009', 'S010', 'F013', 15, '2025-05-20', 'Pending', '2025-05-13 01:50:40'),
+('B010', 'S010', 'S011', 'F014', 10, '2025-05-21', 'Approved', '2025-05-13 01:50:40'),
+('B011', 'S011', 'S012', 'F015', 20, '2025-05-22', 'Rejected', '2025-05-13 01:50:40'),
+('B012', 'S012', 'S013', 'F016', 25, '2025-05-23', 'Pending', '2025-05-13 01:50:40'),
+('B013', 'S013', 'S014', 'F017', 15, '2025-05-24', 'Approved', '2025-05-13 01:50:40'),
+('B014', 'S014', 'S015', 'F018', 10, '2025-05-25', 'Pending', '2025-05-13 01:50:40'),
+('B015', 'S015', 'S016', 'F019', 20, '2025-05-26', 'Rejected', '2025-05-13 01:50:40'),
+('B016', 'S016', 'S001', 'F020', 15, '2025-05-27', 'Pending', '2025-05-13 01:50:40'),
+('B017', 'S001', 'S002', 'F013', 10, '2025-05-28', 'Approved', '2025-05-13 01:50:40'),
+('B018', 'S003', 'S004', 'F014', 25, '2025-05-29', 'Pending', '2025-05-13 01:50:40'),
+('B019', 'S005', 'S006', 'F015', 20, '2025-05-30', 'Rejected', '2025-05-13 01:50:40'),
+('B020', 'S007', 'S008', 'F016', 15, '2025-05-31', 'Pending', '2025-05-13 01:50:40');
 
 CREATE TABLE `city` (
   `city_id` char(5) NOT NULL,
@@ -129,26 +121,26 @@ CREATE TABLE `reserve` (
 ) ;
 
 INSERT INTO `reserve` (`reservation_id`, `fruit_id`, `shop_id`, `quantity`, `reserve_date`, `status`, `created_at`) VALUES
-('R001', 'F001', 'L001', 50, '2025-05-12', 'Pending', '2025-05-13 01:50:40'),
-('R002', 'F002', 'L003', 30, '2025-05-13', 'Approved', '2025-05-13 01:50:40'),
-('R003', 'F003', 'L004', 20, '2025-05-14', 'Pending', '2025-05-13 01:50:40'),
-('R004', 'F004', 'L006', 40, '2025-05-15', 'Rejected', '2025-05-13 01:50:40'),
-('R005', 'F005', 'L002', 60, '2025-05-16', 'Pending', '2025-05-13 01:50:40'),
-('R006', 'F006', 'L005', 25, '2025-05-17', 'Approved', '2025-05-13 01:50:40'),
-('R007', 'F007', 'L003', 35, '2025-05-18', 'Pending', '2025-05-13 01:50:40'),
-('R008', 'F008', 'L004', 45, '2025-05-19', 'Rejected', '2025-05-13 01:50:40'),
-('R009', 'F009', 'L007', 50, '2025-05-20', 'Pending', '2025-05-13 01:50:40'),
-('R010', 'F010', 'L008', 30, '2025-05-21', 'Approved', '2025-05-13 01:50:40'),
-('R011', 'F013', 'L009', 40, '2025-05-22', 'Pending', '2025-05-13 01:50:40'),
-('R012', 'F014', 'L010', 35, '2025-05-23', 'Approved', '2025-05-13 01:50:40'),
-('R013', 'F015', 'L011', 25, '2025-05-24', 'Rejected', '2025-05-13 01:50:40'),
-('R014', 'F016', 'L012', 30, '2025-05-25', 'Pending', '2025-05-13 01:50:40'),
-('R015', 'F017', 'L013', 45, '2025-05-26', 'Approved', '2025-05-13 01:50:40'),
-('R016', 'F018', 'L014', 20, '2025-05-27', 'Pending', '2025-05-13 01:50:40'),
-('R017', 'F019', 'L015', 15, '2025-05-28', 'Rejected', '2025-05-13 01:50:40'),
-('R018', 'F020', 'L016', 55, '2025-05-29', 'Pending', '2025-05-13 01:50:40'),
-('R019', 'F013', 'L001', 25, '2025-05-30', 'Approved', '2025-05-13 01:50:40'),
-('R020', 'F014', 'L003', 30, '2025-05-31', 'Pending', '2025-05-13 01:50:40');
+('R001', 'F001', 'S001', 50, '2025-05-12', 'Pending', '2025-05-13 01:50:40'),
+('R002', 'F002', 'S003', 30, '2025-05-13', 'Approved', '2025-05-13 01:50:40'),
+('R003', 'F003', 'S004', 20, '2025-05-14', 'Pending', '2025-05-13 01:50:40'),
+('R004', 'F004', 'S006', 40, '2025-05-15', 'Rejected', '2025-05-13 01:50:40'),
+('R005', 'F005', 'S002', 60, '2025-05-16', 'Pending', '2025-05-13 01:50:40'),
+('R006', 'F006', 'S005', 25, '2025-05-17', 'Approved', '2025-05-13 01:50:40'),
+('R007', 'F007', 'S003', 35, '2025-05-18', 'Pending', '2025-05-13 01:50:40'),
+('R008', 'F008', 'S004', 45, '2025-05-19', 'Rejected', '2025-05-13 01:50:40'),
+('R009', 'F009', 'S007', 50, '2025-05-20', 'Pending', '2025-05-13 01:50:40'),
+('R010', 'F010', 'S008', 30, '2025-05-21', 'Approved', '2025-05-13 01:50:40'),
+('R011', 'F013', 'S009', 40, '2025-05-22', 'Pending', '2025-05-13 01:50:40'),
+('R012', 'F014', 'S010', 35, '2025-05-23', 'Approved', '2025-05-13 01:50:40'),
+('R013', 'F015', 'S011', 25, '2025-05-24', 'Rejected', '2025-05-13 01:50:40'),
+('R014', 'F016', 'S012', 30, '2025-05-25', 'Pending', '2025-05-13 01:50:40'),
+('R015', 'F017', 'S013', 45, '2025-05-26', 'Approved', '2025-05-13 01:50:40'),
+('R016', 'F018', 'S014', 20, '2025-05-27', 'Pending', '2025-05-13 01:50:40'),
+('R017', 'F019', 'S015', 15, '2025-05-28', 'Rejected', '2025-05-13 01:50:40'),
+('R018', 'F020', 'S016', 55, '2025-05-29', 'Pending', '2025-05-13 01:50:40'),
+('R019', 'F013', 'S001', 25, '2025-05-30', 'Approved', '2025-05-13 01:50:40'),
+('R020', 'F014', 'S003', 30, '2025-05-31', 'Pending', '2025-05-13 01:50:40');
 
 CREATE TABLE `shop` (
   `shop_id` char(5) NOT NULL,
@@ -157,22 +149,22 @@ CREATE TABLE `shop` (
 ) ;
 
 INSERT INTO `shop` (`shop_id`, `shop_name`, `city_id`) VALUES
-('L001', 'Downtown Market', 'CT001'),
-('L002', 'West Coast Fruits', 'CT002'),
-('L003', 'Fruit Plaza', 'CT003'),
-('L004', 'Beachside Store', 'CT004'),
-('L005', 'Harbor Shop', 'CT005'),
-('L006', 'City Fruit Hub', 'CT006'),
-('L007', 'Roman Market', 'CT007'),
-('L008', 'Tropical Store', 'CT008'),
-('L009', 'Uptown Fruit Market', 'CT001'),
-('L010', 'West Side Grocers', 'CT002'),
-('L011', 'Riverside Fruit Shop', 'CT003'),
-('L012', 'Beach Avenue Store', 'CT005'),
-('L013', 'Downtown Tokyo Shop', 'CT006'),
-('L014', 'Historic District Market', 'CT007'),
-('L015', 'Chinatown Fruit Center', 'CT008'),
-('L016', 'East Village Grocer', 'CT001');
+('S001', 'Downtown Market', 'CT001'),
+('S002', 'West Coast Fruits', 'CT002'),
+('S003', 'Fruit Plaza', 'CT003'),
+('S004', 'Beachside Store', 'CT004'),
+('S005', 'Harbor Shop', 'CT005'),
+('S006', 'City Fruit Hub', 'CT006'),
+('S007', 'Roman Market', 'CT007'),
+('S008', 'Tropical Store', 'CT008'),
+('S009', 'Uptown Fruit Market', 'CT001'),
+('S010', 'West Side Grocers', 'CT002'),
+('S011', 'Riverside Fruit Shop', 'CT003'),
+('S012', 'Beach Avenue Store', 'CT005'),
+('S013', 'Downtown Tokyo Shop', 'CT006'),
+('S014', 'Historic District Market', 'CT007'),
+('S015', 'Chinatown Fruit Center', 'CT008'),
+('S016', 'East Village Grocer', 'CT001');
 
 CREATE TABLE `stock` (
   `stock_id` char(5) NOT NULL,
@@ -184,32 +176,32 @@ CREATE TABLE `stock` (
 ) ;
 
 INSERT INTO `stock` (`stock_id`, `location_type`, `location_id`, `fruit_id`, `quantity`, `level`) VALUES
-('S001', 'Shop', 'L001', 'F001', 100, 'Medium'),
+('S001', 'Shop', 'S001', 'F001', 100, 'Medium'),
 ('S002', 'Warehouse', 'W002', 'F002', 200, 'Medium'),
-('S003', 'Shop', 'L003', 'F003', 150, 'High'),
-('S004', 'Shop', 'L004', 'F004', 80, 'Medium'),
+('S003', 'Shop', 'S003', 'F003', 150, 'High'),
+('S004', 'Shop', 'S004', 'F004', 80, 'Medium'),
 ('S005', 'Warehouse', 'W005', 'F005', 300, 'High'),
-('S006', 'Shop', 'L006', 'F006', 120, 'High'),
-('S007', 'Shop', 'L001', 'F002', 50, 'Low'),
+('S006', 'Shop', 'S006', 'F006', 120, 'High'),
+('S007', 'Shop', 'S001', 'F002', 50, 'Low'),
 ('S008', 'Warehouse', 'W002', 'F003', 180, 'Medium'),
-('S009', 'Shop', 'L003', 'F007', 90, 'Medium'),
+('S009', 'Shop', 'S003', 'F007', 90, 'Medium'),
 ('S010', 'Warehouse', 'W005', 'F008', 250, 'High'),
-('S011', 'Shop', 'L004', 'F009', 110, 'High'),
-('S012', 'Shop', 'L006', 'F010', 70, 'Medium'),
+('S011', 'Shop', 'S004', 'F009', 110, 'High'),
+('S012', 'Shop', 'S006', 'F010', 70, 'Medium'),
 ('S013', 'Warehouse', 'W002', 'F007', 200, 'Medium'),
-('S014', 'Shop', 'L001', 'F008', 60, 'Low'),
-('S015', 'Shop', 'L007', 'F011', 85, 'Low'),
+('S014', 'Shop', 'S001', 'F008', 60, 'Low'),
+('S015', 'Shop', 'S007', 'F011', 85, 'Low'),
 ('S016', 'Warehouse', 'W008', 'F012', 400, 'High'),
-('S017', 'Shop', 'L007', 'F001', 120, 'Medium'),
-('S018', 'Shop', 'L008', 'F002', 65, 'Low'),
-('S019', 'Shop', 'L009', 'F013', 75, 'Medium'),
-('S020', 'Shop', 'L010', 'F014', 120, 'High'),
-('S021', 'Shop', 'L011', 'F015', 60, 'Low'),
-('S022', 'Shop', 'L012', 'F016', 90, 'Medium'),
-('S023', 'Shop', 'L013', 'F017', 110, 'High'),
-('S024', 'Shop', 'L014', 'F018', 85, 'Medium'),
-('S025', 'Shop', 'L015', 'F019', 65, 'Low'),
-('S026', 'Shop', 'L016', 'F020', 130, 'High'),
+('S017', 'Shop', 'S007', 'F001', 120, 'Medium'),
+('S018', 'Shop', 'S008', 'F002', 65, 'Low'),
+('S019', 'Shop', 'S009', 'F013', 75, 'Medium'),
+('S020', 'Shop', 'S010', 'F014', 120, 'High'),
+('S021', 'Shop', 'S011', 'F015', 60, 'Low'),
+('S022', 'Shop', 'S012', 'F016', 90, 'Medium'),
+('S023', 'Shop', 'S013', 'F017', 110, 'High'),
+('S024', 'Shop', 'S014', 'F018', 85, 'Medium'),
+('S025', 'Shop', 'S015', 'F019', 65, 'Low'),
+('S026', 'Shop', 'S016', 'F020', 130, 'High'),
 ('S027', 'Warehouse', 'W001', 'F013', 250, 'High'),
 ('S028', 'Warehouse', 'W002', 'F014', 300, 'High'),
 ('S029', 'Warehouse', 'W003', 'F015', 180, 'Medium'),
@@ -218,18 +210,18 @@ INSERT INTO `stock` (`stock_id`, `location_type`, `location_id`, `fruit_id`, `qu
 ('S032', 'Warehouse', 'W006', 'F018', 190, 'Medium'),
 ('S033', 'Warehouse', 'W007', 'F019', 210, 'Medium'),
 ('S034', 'Warehouse', 'W008', 'F020', 320, 'High'),
-('S035', 'Shop', 'L001', 'F015', 50, 'Low'),
-('S036', 'Shop', 'L003', 'F016', 60, 'Low'),
-('S037', 'Shop', 'L005', 'F013', 70, 'Medium'),
-('S038', 'Shop', 'L007', 'F014', 45, 'Low'),
+('S035', 'Shop', 'S001', 'F015', 50, 'Low'),
+('S036', 'Shop', 'S003', 'F016', 60, 'Low'),
+('S037', 'Shop', 'S005', 'F013', 70, 'Medium'),
+('S038', 'Shop', 'S007', 'F014', 45, 'Low'),
 ('S039', 'Warehouse', 'W001', 'F019', 150, 'Medium'),
 ('S040', 'Warehouse', 'W003', 'F020', 180, 'Medium'),
 ('S041', 'Warehouse', 'W005', 'F018', 200, 'High'),
 ('S042', 'Warehouse', 'W007', 'F017', 160, 'Medium'),
-('S043', 'Shop', 'L013', 'F021', 40, 'Low'),
-('S044', 'Shop', 'L014', 'F022', 55, 'Medium'),
-('S045', 'Shop', 'L009', 'F023', 30, 'Low'),
-('S046', 'Shop', 'L015', 'F024', 65, 'Medium'),
+('S043', 'Shop', 'S013', 'F021', 40, 'Low'),
+('S044', 'Shop', 'S014', 'F022', 55, 'Medium'),
+('S045', 'Shop', 'S009', 'F023', 30, 'Low'),
+('S046', 'Shop', 'S015', 'F024', 65, 'Medium'),
 ('S047', 'Warehouse', 'W006', 'F021', 150, 'Medium'),
 ('S048', 'Warehouse', 'W007', 'F022', 200, 'High'),
 ('S049', 'Warehouse', 'W001', 'F023', 120, 'Medium'),
@@ -252,20 +244,20 @@ INSERT INTO `user` (`id`, `username`, `password`, `role`, `store_id`, `warehouse
 (4, 'admin4', 'adminpass012', 'Admin', NULL, NULL, '2025-05-13 01:50:40'),
 (5, 'admin5', 'admin5pass', 'Admin', NULL, NULL, '2025-05-13 01:50:40'),
 (6, 'admin6', 'admin6pass', 'Admin', NULL, NULL, '2025-05-13 01:50:40'),
-(7, 'shopuser1', 'shoppass123', 'StoreStaff', 'L001', NULL, '2025-05-13 01:50:40'),
-(8, 'shopuser2', 'shoppass123', 'StoreStaff', 'L003', NULL, '2025-05-13 01:50:40'),
-(9, 'shopuser3', 'shoppass123', 'StoreStaff', 'L004', NULL, '2025-05-13 01:50:40'),
-(10, 'shopuser4', 'shoppass123', 'StoreStaff', 'L006', NULL, '2025-05-13 01:50:40'),
-(11, 'shopuser5', 'shoppass123', 'StoreStaff', 'L005', NULL, '2025-05-13 01:50:40'),
-(12, 'shopuser6', 'shoppass123', 'StoreStaff', 'L002', NULL, '2025-05-13 01:50:40'),
-(13, 'shopuser7', 'shop7pass', 'StoreStaff', 'L009', NULL, '2025-05-13 01:50:40'),
-(14, 'shopuser8', 'shop8pass', 'StoreStaff', 'L010', NULL, '2025-05-13 01:50:40'),
-(15, 'shopuser9', 'shop9pass', 'StoreStaff', 'L011', NULL, '2025-05-13 01:50:40'),
-(16, 'shopuser10', 'shop10pass', 'StoreStaff', 'L012', NULL, '2025-05-13 01:50:40'),
-(17, 'shopuser11', 'shop11pass', 'StoreStaff', 'L013', NULL, '2025-05-13 01:50:40'),
-(18, 'shopuser12', 'shop12pass', 'StoreStaff', 'L014', NULL, '2025-05-13 01:50:40'),
-(19, 'shopuser13', 'shop13pass', 'StoreStaff', 'L015', NULL, '2025-05-13 01:50:40'),
-(20, 'shopuser14', 'shop14pass', 'StoreStaff', 'L016', NULL, '2025-05-13 01:50:40'),
+(7, 'shopuser1', 'shoppass123', 'StoreStaff', 'S001', NULL, '2025-05-13 01:50:40'),
+(8, 'shopuser2', 'shoppass123', 'StoreStaff', 'S003', NULL, '2025-05-13 01:50:40'),
+(9, 'shopuser3', 'shoppass123', 'StoreStaff', 'S004', NULL, '2025-05-13 01:50:40'),
+(10, 'shopuser4', 'shoppass123', 'StoreStaff', 'S006', NULL, '2025-05-13 01:50:40'),
+(11, 'shopuser5', 'shoppass123', 'StoreStaff', 'S005', NULL, '2025-05-13 01:50:40'),
+(12, 'shopuser6', 'shoppass123', 'StoreStaff', 'S002', NULL, '2025-05-13 01:50:40'),
+(13, 'shopuser7', 'shop7pass', 'StoreStaff', 'S009', NULL, '2025-05-13 01:50:40'),
+(14, 'shopuser8', 'shop8pass', 'StoreStaff', 'S010', NULL, '2025-05-13 01:50:40'),
+(15, 'shopuser9', 'shop9pass', 'StoreStaff', 'S011', NULL, '2025-05-13 01:50:40'),
+(16, 'shopuser10', 'shop10pass', 'StoreStaff', 'S012', NULL, '2025-05-13 01:50:40'),
+(17, 'shopuser11', 'shop11pass', 'StoreStaff', 'S013', NULL, '2025-05-13 01:50:40'),
+(18, 'shopuser12', 'shop12pass', 'StoreStaff', 'S014', NULL, '2025-05-13 01:50:40'),
+(19, 'shopuser13', 'shop13pass', 'StoreStaff', 'S015', NULL, '2025-05-13 01:50:40'),
+(20, 'shopuser14', 'shop14pass', 'StoreStaff', 'S016', NULL, '2025-05-13 01:50:40'),
 (21, 'warehouseuser1', 'warepass123', 'WarehouseStaff', NULL, 'W002', '2025-05-13 01:50:40'),
 (22, 'warehouseuser2', 'warepass123', 'WarehouseStaff', NULL, 'W005', '2025-05-13 01:50:40'),
 (23, 'warehouseuser3', 'warepass123', 'WarehouseStaff', NULL, 'W002', '2025-05-13 01:50:40'),
@@ -280,7 +272,10 @@ INSERT INTO `user` (`id`, `username`, `password`, `role`, `store_id`, `warehouse
 (32, 'warehouseuser12', 'ware12pass', 'WarehouseStaff', NULL, 'W008', '2025-05-13 01:50:40'),
 (33, 'warehouse', 'warehouse', 'WarehouseStaff', NULL, 'W009', '2025-05-13 01:50:40'),
 (34, 'admin', 'admin', 'Admin', NULL, NULL, '2025-05-13 01:50:40'),
-(35, 'shop', 'shop', 'StoreStaff', NULL, NULL, '2025-05-13 01:50:40');
+(35, 'shopA', 'shopA', 'StoreStaff', NULL, 'S001', '2025-05-13 01:50:40'),
+(38, 'shopB', 'shopB', 'StoreStaff', NULL, 'S003', '2025-05-13 01:50:40'),
+(36, 'bigwarhouse', 'bigwarhouse', 'WarehouseStaff', NULL, 'W001', CURRENT_TIMESTAMP),
+(37, 'warhouse', 'warhouse', 'WarehouseStaff', NULL, 'W002', CURRENT_TIMESTAMP);
 
 CREATE TABLE `warehouse` (
   `warehouse_id` char(5) NOT NULL,
@@ -297,7 +292,9 @@ INSERT INTO `warehouse` (`warehouse_id`, `warehouse_name`, `city_id`, `is_centra
 ('W005', 'Sydney Warehouse Complex', 'CT005', 1),
 ('W006', 'Tokyo Distribution Center', 'CT006', 0),
 ('W007', 'Rome Logistics Center', 'CT007', 1),
-('W008', 'Bangkok Fruit Storage', 'CT008', 0);
+('W008', 'Bangkok Fruit Storage', 'CT008', 0),
+('W009', 'New York Secondary Warehouse', 'CT001', 0),
+('W010', 'Los Angeles Central Hub', 'CT002', 1);
 
 ALTER TABLE `borrow_requests`
   ADD PRIMARY KEY (`request_id`),
@@ -367,15 +364,5 @@ ALTER TABLE `stock`
 
 ALTER TABLE `warehouse`
   ADD CONSTRAINT `warehouse_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE CASCADE;
-
--- Additional mock data for warehouses
-INSERT INTO `warehouse` (`warehouse_id`, `warehouse_name`, `city_id`, `is_central`) VALUES
-('W009', 'New York Secondary Warehouse', 'CT001', 0),
-('W010', 'Los Angeles Central Hub', 'CT002', 1);
-
--- Additional mock data for users with requested credentials
-INSERT INTO `user` (`id`, `username`, `password`, `role`, `store_id`, `warehouse_id`, `created_at`) VALUES
-(36, 'bigwarhouse', 'bigwarhouse', 'WarehouseStaff', NULL, 'W001', CURRENT_TIMESTAMP),
-(37, 'warhouse', 'warhouse', 'WarehouseStaff', NULL, 'W002', CURRENT_TIMESTAMP);
 
 COMMIT;

@@ -117,4 +117,34 @@ public class ShopDB {
         }
         return list;
     }
+
+    public boolean updateShop(ShopBean shop) {
+        String sql = "UPDATE shop SET shop_name = ?, city_id = ? WHERE shop_id = ?";
+        try {
+            Connection conn = getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, shop.getShopName());
+            pstmt.setString(2, shop.getCityId());
+            pstmt.setString(3, shop.getShopId());
+            pstmt.executeUpdate();
+            return true;
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean deleteShop(String shopId) {
+        String sql = "DELETE FROM shop WHERE shop_id = ?";
+        try {
+            Connection conn = getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, shopId);
+            pstmt.executeUpdate();
+            return true;
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

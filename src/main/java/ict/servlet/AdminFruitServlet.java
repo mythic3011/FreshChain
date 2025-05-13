@@ -48,7 +48,7 @@ public class AdminFruitServlet extends HttpServlet {
 
         if (action == null) {
             listFruits(req, res, filterCountryId);
-            return; // Added return to prevent further processing
+            return;
         } else if (action.equals("selectCountry")) {
             String sourceCountryId = req.getParameter("sourceCountryId");
             if (sourceCountryId != null && !sourceCountryId.isEmpty()) {
@@ -90,7 +90,7 @@ public class AdminFruitServlet extends HttpServlet {
             req.setAttribute("selectedCountryId", sourceCountryId);
 
             listFruits(req, res, filterCountryId);
-            return; // Added return to prevent further processing
+            return;
         } else if (action.equals("edit")) {
             String fruitId = req.getParameter("id");
             FruitBean fruit = db.getAllFruits().stream().filter(f -> f.getFruitId().equals(fruitId)).findFirst().orElse(null);
@@ -111,7 +111,7 @@ public class AdminFruitServlet extends HttpServlet {
             }
 
             listFruits(req, res, filterCountryId);
-            return; // Added return to prevent further processing
+            return;
         } else if (action.equals("delete")) {
             String fruitId = req.getParameter("id");
             db.removeFruit(fruitId);

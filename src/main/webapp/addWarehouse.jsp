@@ -59,7 +59,7 @@
                     <label for="countryId" class="block text-sm font-medium text-gray-700 mb-1">Country</label>
                     <select id="countryId" name="countryId" required
                             class="form-select w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-0"
-                            onchange="this.form.submit()">
+                            onchange="this.form.action='${pageContext.request.contextPath}/warehouse?action=add'; this.form.method='get'; this.form.submit();">
                         <option value="">Select a Country</option>
                         <c:forEach var="country" items="${countries}">
                             <option value="${country.countryId}" ${param.countryId == country.countryId ? 'selected' : ''}>

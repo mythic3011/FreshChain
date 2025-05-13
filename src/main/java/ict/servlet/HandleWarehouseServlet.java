@@ -40,6 +40,28 @@ public class HandleWarehouseServlet extends HttpServlet {
 
         if (action == null) {
             ArrayList<WarehouseBean> warehouses = warehouseDb.getAllWarehouses();
+            ArrayList<CityBean> cities = cityDb.getAllCities();
+            ArrayList<CountryBean> countries = countryDb.getAllCountries();
+            HashMap<String, String> cityMap = new HashMap<>();
+            HashMap<String, String> countryMap = new HashMap<>();
+            HashMap<String, String> cityToCountryMap = new HashMap<>();
+            for (CityBean city : cities) {
+                cityMap.put(city.getCityId(), city.getCityName());
+                if (city.getCountryId() != null) {
+                    cityToCountryMap.put(city.getCityId(), city.getCountryId());
+                }
+            }
+            for (CountryBean country : countries) {
+                countryMap.put(country.getCountryId(), country.getCountryName());
+            }
+            for (WarehouseBean w : warehouses) {
+                if (w.getCountryId() == null || w.getCountryId().isEmpty()) {
+                    String cityId = w.getCityId();
+                    if (cityId != null && cityToCountryMap.containsKey(cityId)) {
+                        w.setCountryId(cityToCountryMap.get(cityId));
+                    }
+                }
+            }
             if (isCentralParam != null && !isCentralParam.isEmpty()) {
                 boolean isCentral = Boolean.parseBoolean(isCentralParam);
                 ArrayList<WarehouseBean> filteredWarehouses = new ArrayList<>();
@@ -64,17 +86,6 @@ public class HandleWarehouseServlet extends HttpServlet {
                 warehouses = filtered;
             }
 
-            ArrayList<CityBean> cities = cityDb.getAllCities();
-            ArrayList<CountryBean> countries = countryDb.getAllCountries();
-            HashMap<String, String> cityMap = new HashMap<>();
-            HashMap<String, String> countryMap = new HashMap<>();
-            for (CityBean city : cities) {
-                cityMap.put(city.getCityId(), city.getCityName());
-            }
-            for (CountryBean country : countries) {
-                countryMap.put(country.getCountryId(), country.getCountryName());
-            }
-
             req.setAttribute("warehouses", warehouses);
             req.setAttribute("cityMap", cityMap);
             req.setAttribute("countryMap", countryMap);
@@ -82,10 +93,20 @@ public class HandleWarehouseServlet extends HttpServlet {
         } else if (action.equals("add")) {
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
             req.setAttribute("countries", countries);
-            if (req.getParameter("countryId") != null && !req.getParameter("countryId").isEmpty()) {
-                ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(req.getParameter("countryId"));
+            String countryId = req.getParameter("countryId");
+            if (countryId != null && !countryId.isEmpty()) {
+                ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(countryId);
                 req.setAttribute("cities", cities);
+                String warehouseName = req.getParameter("warehouseName");
+                if (warehouseName != null && !warehouseName.isEmpty()) {
+                    req.setAttribute("warehouseName", warehouseName);
+                }
             }
+            req.getRequestDispatcher("/addWarehouse.jsp").forward(req, res);
+        } else if (action.equals("create")) {
+            req.setAttribute("error", "Invalid request method for creating a warehouse. Please use the form to submit.");
+            ArrayList<CountryBean> countries = countryDb.getAllCountries();
+            req.setAttribute("countries", countries);
             req.getRequestDispatcher("/addWarehouse.jsp").forward(req, res);
         } else if (action.equals("edit")) {
             String warehouseId = req.getParameter("id");
@@ -120,7 +141,7 @@ public class HandleWarehouseServlet extends HttpServlet {
             if (warehouseName != null && countryId != null && cityId != null && isCentralParam != null) {
                 String baseId = warehouseName.length() >= 3 ? warehouseName.substring(0, 3).toUpperCase() : warehouseName.toUpperCase();
                 ArrayList<WarehouseBean> existingWarehouses = warehouseDb.getAllWarehouses();
-                String warehouseId = "W001"; // Default ID if no existing warehouses
+                String warehouseId = "W001";
                 int maxNumericSuffix = 0;
 
                 for (WarehouseBean w : existingWarehouses) {
@@ -141,6 +162,7 @@ public class HandleWarehouseServlet extends HttpServlet {
                 warehouse.setWarehouseId(warehouseId);
                 warehouse.setWarehouseName(warehouseName);
                 warehouse.setCityId(cityId);
+                warehouse.setCountryId(countryId);
                 warehouse.setCentral(Boolean.parseBoolean(isCentralParam));
 
                 warehouseDb.addWarehouse(warehouse);
@@ -167,6 +189,7 @@ public class HandleWarehouseServlet extends HttpServlet {
                 warehouse.setWarehouseId(warehouseId);
                 warehouse.setWarehouseName(warehouseName);
                 warehouse.setCityId(cityId);
+                warehouse.setCountryId(countryId);
                 warehouse.setCentral(Boolean.parseBoolean(isCentralParam));
 
                 warehouseDb.updateWarehouse(warehouse);

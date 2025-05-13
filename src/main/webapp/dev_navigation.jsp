@@ -25,8 +25,18 @@
               >
             </li>
             <li>
-              <a href="adminFruit.jsp" class="text-blue-600 hover:underline"
+              <a href="adminFruit" class="text-blue-600 hover:underline"
                 ><i class="fas fa-apple-alt mr-2"></i>Manage Fruits</a
+              >
+            </li>
+            <li>
+              <a href="shop" class="text-blue-600 hover:underline"
+                ><i class="fas fa-store mr-2"></i>Manage Shops</a
+              >
+            </li>
+            <li>
+              <a href="warehouse" class="text-blue-600 hover:underline"
+                ><i class="fas fa-warehouse mr-2"></i>Manage Warehouses</a
               >
             </li>
             <li>
