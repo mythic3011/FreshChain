@@ -102,4 +102,15 @@ public class CityDB {
         }
         return list;
     }
+
+    public void deleteCity(String cityId) {
+        String sql = "DELETE FROM city WHERE city_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cityId);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

@@ -17,7 +17,6 @@ public class UserBean implements Serializable {
     private String role;
     private String store_id;
     private String warehouse_id;
-    // Additional fields for displaying related information
     private String shopName;
     private String warehouseName;
     private String cityName;

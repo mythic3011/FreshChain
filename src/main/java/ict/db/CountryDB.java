@@ -77,4 +77,27 @@ public class CountryDB {
         }
         return list;
     }
+
+    public void deleteCountry(String countryId) {
+        String sql = "DELETE FROM country WHERE country_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, countryId);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateCountry(CountryBean country) {
+        String sql = "UPDATE country SET country_name = ? WHERE country_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, country.getCountryName());
+            ps.setString(2, country.getCountryId());
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

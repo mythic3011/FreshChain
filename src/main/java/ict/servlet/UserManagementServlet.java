@@ -204,7 +204,6 @@ public class UserManagementServlet extends HttpServlet {
             session.setAttribute("editUserPassword", password);
             session.setAttribute("editUserRole", role);
             
-            // Create a user bean to pass to the JSP
             UserBean user = new UserBean();
             user.setUsername(username);
             user.setPassword(password);
@@ -240,7 +239,6 @@ public class UserManagementServlet extends HttpServlet {
             HttpSession session = request.getSession();
             session.setAttribute("editUserCountryId", countryId);
             
-            // Create user bean to pass to the JSP
             UserBean user = new UserBean();
             user.setUsername((String)session.getAttribute("editUserUsername"));
             user.setPassword((String)session.getAttribute("editUserPassword"));
@@ -257,7 +255,6 @@ public class UserManagementServlet extends HttpServlet {
             HttpSession session = request.getSession();
             session.setAttribute("editUserCityId", cityId);
             
-            // Create user bean to pass to the JSP
             UserBean user = new UserBean();
             user.setUsername((String)session.getAttribute("editUserUsername"));
             user.setPassword((String)session.getAttribute("editUserPassword"));
