@@ -16,14 +16,14 @@
     ShopBean editShop = (ShopBean) request.getAttribute("editShop");
     ArrayList<CountryBean> countries = (ArrayList<CountryBean>) request.getAttribute("countries");
     ArrayList<CityBean> cities = (ArrayList<CityBean>) request.getAttribute("cities");
-    
+
     Map<String, String> cityCountryMap = new HashMap<>();
     if (cities != null) {
         for (CityBean city : cities) {
             cityCountryMap.put(city.getCityId(), city.getCountryId());
         }
     }
-    
+
     String selectedCountryId = null;
     if (editShop != null && editShop.getCityId() != null) {
         selectedCountryId = cityCountryMap.get(editShop.getCityId());
@@ -132,7 +132,7 @@
                             <%= city.getCityName() %>
                         </option>
                         <% }
-                            }
+                        }
                         } %>
                     </select>
                 </div>
@@ -163,7 +163,8 @@
                 });
             </script>
             <% } else { %>
-            <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded relative mb-6" role="alert">
+            <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded relative mb-6"
+                 role="alert">
                 <strong class="font-bold">Warning!</strong>
                 <span class="block sm:inline">Shop not found.</span>
             </div>

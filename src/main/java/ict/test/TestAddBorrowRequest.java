@@ -8,9 +8,6 @@ package ict.test;
  * @author denys
  */
 
-import ict.bean.BorrowRequestBean;
-import ict.db.StockDB;
-
 public class TestAddBorrowRequest {
 //    public static void main(String[] args) {
 //        String dbUrl = "jdbc:mysql://localhost:3306/itp4511_db";

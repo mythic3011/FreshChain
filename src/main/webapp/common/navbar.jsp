@@ -7,6 +7,12 @@ null; String username = (user != null) ? user.getUsername() : null; %>
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between h-16">
       <div class="flex items-center">
+        <button
+          id="mobileSidebarToggle"
+          class="md:hidden flex items-center mr-3 text-white"
+        >
+          <i class="fas fa-bars text-xl"></i>
+        </button>
         <a
           href="${pageContext.request.contextPath}/main.jsp"
           class="flex-shrink-0 flex items-center"
@@ -111,21 +117,86 @@ null; String username = (user != null) ? user.getUsername() : null; %>
           <% } %>
         </div>
       </div>
-
       <div class="flex items-center space-x-4">
+        <div class="hidden sm:flex items-center mr-4">
+          <span id="currentDate" class="text-xs text-indigo-200"></span>
+        </div>
         <div class="relative">
-          <button class="p-1 text-gray-200 hover:text-white focus:outline-none">
+          <button
+            class="p-1 text-gray-200 hover:text-white focus:outline-none"
+            id="notificationsBtn"
+          >
             <i class="fas fa-bell"></i>
             <span
               class="absolute top-0 right-0 -mt-1 -mr-1 bg-red-500 text-xs rounded-full h-4 w-4 flex items-center justify-center"
               >3</span
             >
           </button>
+          <div
+            id="notificationsDropdown"
+            class="absolute right-0 mt-2 w-72 bg-white rounded-md shadow-lg py-1 z-10 hidden"
+          >
+            <div class="px-4 py-2 border-b border-gray-100">
+              <div class="text-sm font-semibold text-gray-700">
+                Notifications
+              </div>
+            </div>
+            <div class="max-h-64 overflow-y-auto">
+              <a
+                href="#"
+                class="block px-4 py-2 hover:bg-gray-100 border-b border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-truck-loading text-blue-500"></i>
+                  </div>
+                  <div class="ml-2">
+                    <p class="text-sm text-gray-700">
+                      New delivery arrived at the warehouse
+                    </p>
+                    <p class="text-xs text-gray-500">10 minutes ago</p>
+                  </div>
+                </div>
+              </a>
+              <a
+                href="#"
+                class="block px-4 py-2 hover:bg-gray-100 border-b border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-apple-alt text-red-500"></i>
+                  </div>
+                  <div class="ml-2">
+                    <p class="text-sm text-gray-700">
+                      Fruit inventory running low
+                    </p>
+                    <p class="text-xs text-gray-500">2 hours ago</p>
+                  </div>
+                </div>
+              </a>
+              <a href="#" class="block px-4 py-2 hover:bg-gray-100">
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-user-plus text-green-500"></i>
+                  </div>
+                  <div class="ml-2">
+                    <p class="text-sm text-gray-700">New user registered</p>
+                    <p class="text-xs text-gray-500">Yesterday</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="px-4 py-2 text-center border-t border-gray-100">
+              <a href="#" class="text-sm text-blue-600 hover:text-blue-800"
+                >View all notifications</a
+              >
+            </div>
+          </div>
         </div>
-
         <% if (role != null) { %>
-        <div class="relative group">
+        <div class="relative dropdown-container">
           <button
+            id="userDropdownBtn"
             class="flex items-center space-x-2 text-sm focus:outline-none"
           >
             <div
@@ -146,8 +217,15 @@ null; String username = (user != null) ? user.getUsername() : null; %>
           </button>
 
           <div
-            class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 hidden group-hover:block"
+            id="userDropdownMenu"
+            class="absolute right-0 mt-2 w-56 bg-white rounded-md shadow-lg py-1 z-10 hidden transform transition-all duration-300"
           >
+            <div class="px-4 py-3 border-b border-gray-100">
+              <div class="text-sm font-semibold text-gray-700">
+                User Information
+              </div>
+              <div class="text-xs text-gray-500">Logged in as <%= role %></div>
+            </div>
             <a
               href="${pageContext.request.contextPath}/userManagement.jsp"
               class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
@@ -194,3 +272,119 @@ null; String username = (user != null) ? user.getUsername() : null; %>
     </div>
   </div>
 </nav>
+
+<!-- Mobile Sidebar -->
+<div
+  class="fixed inset-0 bg-gray-900 bg-opacity-50 z-40 hidden mobile-sidebar-overlay"
+></div>
+<div
+  class="fixed inset-y-0 left-0 max-w-xs w-full bg-indigo-800 overflow-y-auto z-50 transform -translate-x-full transition-transform duration-300 ease-in-out mobile-sidebar"
+>
+  <div class="p-6 flex flex-col h-full">
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center">
+        <i class="fas fa-leaf text-green-300 mr-2 text-2xl"></i>
+        <span class="text-xl font-bold text-white">FreshChain</span>
+      </div>
+      <button class="text-white focus:outline-none" id="closeSidebar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <% if (role != null) { %>
+    <div class="mb-6 text-center">
+      <div
+        class="w-20 h-20 bg-white rounded-full mx-auto flex items-center justify-center text-indigo-700 text-2xl mb-2"
+      >
+        <% if (username != null && !username.isEmpty()) { %> <%=
+        username.substring(0, 1).toUpperCase() %> <% } else { %>
+        <i class="fas fa-user"></i>
+        <% } %>
+      </div>
+      <div class="text-white font-medium">
+        <%= username != null ? username : "User" %>
+      </div>
+      <div class="text-indigo-200 text-sm"><%= role %></div>
+    </div>
+
+    <div class="py-3 border-t border-indigo-700">
+      <a
+        href="${pageContext.request.contextPath}/main.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-home mr-3"></i>
+        <span>Home</span>
+      </a>
+
+      <% if (role.equals("Admin")) { %>
+      <a
+        href="${pageContext.request.contextPath}/AdminMain.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-tachometer-alt mr-3"></i>
+        <span>Dashboard</span>
+      </a>
+      <a
+        href="${pageContext.request.contextPath}/adminFruit"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-apple-alt mr-3"></i>
+        <span>Manage Fruits</span>
+      </a>
+      <a
+        href="${pageContext.request.contextPath}/userManagement.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-users mr-3"></i>
+        <span>Users</span>
+      </a>
+      <% } else if (role.equals("StoreStaff")) { %>
+      <a
+        href="${pageContext.request.contextPath}/StoreStaffMain.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-store mr-3"></i>
+        <span>Dashboard</span>
+      </a>
+      <a
+        href="${pageContext.request.contextPath}/storeStock.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-boxes mr-3"></i>
+        <span>Stock</span>
+      </a>
+      <% } else if (role.equals("WarehouseStaff")) { %>
+      <a
+        href="${pageContext.request.contextPath}/WarehouseStaffMain.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-warehouse mr-3"></i>
+        <span>Dashboard</span>
+      </a>
+      <a
+        href="${pageContext.request.contextPath}/fruitLocation.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-map-marker-alt mr-3"></i>
+        <span>Fruit Locations</span>
+      </a>
+      <% } %>
+    </div>
+    <% } else { %>
+    <div class="py-3 border-t border-indigo-700">
+      <a
+        href="${pageContext.request.contextPath}/login.jsp"
+        class="flex items-center py-2 px-4 text-white hover:bg-indigo-700 rounded"
+      >
+        <i class="fas fa-sign-in-alt mr-3"></i>
+        <span>Login</span>
+      </a>
+    </div>
+    <% } %>
+
+    <div class="mt-auto text-center text-xs text-indigo-300 py-4">
+      <p>FreshChain &copy; 2025</p>
+      <p class="mt-1">Version 1.0.0</p>
+    </div>
+  </div>
+</div>

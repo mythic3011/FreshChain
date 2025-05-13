@@ -7,19 +7,15 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 
 @WebServlet("/Delivery")
 public class DeliveryServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
+            throws ServletException, IOException {
 
         String dbUrl = getServletContext().getInitParameter("dbUrl");
         String dbUser = getServletContext().getInitParameter("dbUser");
@@ -100,8 +96,8 @@ public class DeliveryServlet extends HttpServlet {
                 boolean increase = false;
 
                 try {
-                    decrease = stockDB.updateStockQuantity("Warehouse", fromWarehouse, fruitId, -quantity); 
-                    increase = stockDB.updateStockQuantity("Shop", toShop, fruitId, quantity);              
+                    decrease = stockDB.updateStockQuantity("Warehouse", fromWarehouse, fruitId, -quantity);
+                    increase = stockDB.updateStockQuantity("Shop", toShop, fruitId, quantity);
                 } catch (Exception e) {
                     e.printStackTrace();
                     response.sendRedirect("WarehouseDelivery?finish=fail");
@@ -122,8 +118,8 @@ public class DeliveryServlet extends HttpServlet {
                 boolean increase = false;
 
                 try {
-                    decrease = stockDB.updateStockQuantity("Shop", fromShop, fruitId, -quantity); 
-                    increase = stockDB.updateStockQuantity("Shop", toShop, fruitId, quantity);    
+                    decrease = stockDB.updateStockQuantity("Shop", fromShop, fruitId, -quantity);
+                    increase = stockDB.updateStockQuantity("Shop", toShop, fruitId, quantity);
                 } catch (Exception e) {
                     e.printStackTrace();
                     response.sendRedirect("WarehouseDelivery?finish=fail");
@@ -134,7 +130,7 @@ public class DeliveryServlet extends HttpServlet {
             }
 
             if (success) {
-                deliveryDB.markDeliveryAsDelivered(type, referenceId); // Optional: updates `delivered_time`
+                deliveryDB.markDeliveryAsDelivered(type, referenceId);
             }
 
             response.sendRedirect("WarehouseDelivery?finish=" + (success ? "success" : "fail"));
@@ -142,7 +138,7 @@ public class DeliveryServlet extends HttpServlet {
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
+            throws ServletException, IOException {
         doPost(request, response);
     }
 }

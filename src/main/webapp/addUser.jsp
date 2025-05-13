@@ -72,7 +72,7 @@
             <div class="p-6">
                 <div class="form-header p-4 mb-6 rounded-t-lg">
                     <h2 class="text-xl font-bold">Step 1: Basic Information</h2>
-                    <p class="text-sm opacity-80 mt-1">Create account credentials and select role</p>
+                    <p class="text-sm opacity-80 mt-1">Create user login info and select role</p>
                 </div>
 
                 <div class="mb-5">
@@ -133,7 +133,7 @@
             <div class="p-6">
                 <div class="form-header p-4 mb-6 rounded-t-lg">
                     <h2 class="text-xl font-bold">Step 2: Location - Country</h2>
-                    <p class="text-sm opacity-80 mt-1">Select the country for this user</p>
+                    <p class="text-sm opacity-80 mt-1">Select the country for creeated user</p>
                 </div>
 
                 <div class="bg-indigo-50 rounded-lg p-4 mb-6 border-l-4 border-indigo-400">
@@ -190,7 +190,7 @@
             <div class="p-6">
                 <div class="form-header p-4 mb-6 rounded-t-lg">
                     <h2 class="text-xl font-bold">Step 3: Location - City</h2>
-                    <p class="text-sm opacity-80 mt-1">Select the city for this user</p>
+                    <p class="text-sm opacity-80 mt-1">Select the city for created user</p>
                 </div>
 
                 <div class="bg-indigo-50 rounded-lg p-4 mb-6 border-l-4 border-indigo-400">

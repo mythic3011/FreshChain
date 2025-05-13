@@ -96,9 +96,9 @@
                 <div>
                     <p class="text-gray-500 text-sm">
                         <% if (request.getAttribute("filterCountryId") != null || request.getParameter("searchQuery") != null) { %>
-                            Filtered Fruits
+                        Filtered Fruits
                         <% } else { %>
-                            Total Fruits
+                        Total Fruits
                         <% } %>
                     </p>
                     <p class="text-2xl font-bold text-gray-800">
@@ -129,21 +129,23 @@
                     <div>
                         <p class="text-gray-500 text-sm">Active Filters</p>
                         <div class="flex flex-wrap mt-1">
-                            <% if (request.getAttribute("filterCountryId") != null) { 
-                                String countryId = (String)request.getAttribute("filterCountryId");
+                            <% if (request.getAttribute("filterCountryId") != null) {
+                                String countryId = (String) request.getAttribute("filterCountryId");
                                 String countryName = countryMap.get(countryId);
                             %>
-                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-1 mb-1 flex items-center">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-1 mb-1 flex items-center">
                                     Country: <%= countryName %>
-                                    <a href="adminFruit<%= request.getParameter("searchQuery") != null ? "?searchQuery=" + java.net.URLEncoder.encode(request.getParameter("searchQuery"), "UTF-8") : "" %>" class="ml-1 text-blue-600 hover:text-blue-900">
+                                    <a href="adminFruit<%= request.getParameter("searchQuery") != null ? "?searchQuery=" + java.net.URLEncoder.encode(request.getParameter("searchQuery"), "UTF-8") : "" %>"
+                                       class="ml-1 text-blue-600 hover:text-blue-900">
                                         <i class="fas fa-times-circle"></i>
                                     </a>
                                 </span>
                             <% } %>
                             <% if (request.getParameter("searchQuery") != null && !request.getParameter("searchQuery").isEmpty()) { %>
-                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-1 mb-1 flex items-center">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-1 mb-1 flex items-center">
                                     Search: <%= request.getParameter("searchQuery") %>
-                                    <a href="adminFruit<%= request.getAttribute("filterCountryId") != null ? "?filterCountryId=" + java.net.URLEncoder.encode((String)request.getAttribute("filterCountryId"), "UTF-8") : "" %>" class="ml-1 text-blue-600 hover:text-blue-900">
+                                    <a href="adminFruit<%= request.getAttribute("filterCountryId") != null ? "?filterCountryId=" + java.net.URLEncoder.encode((String)request.getAttribute("filterCountryId"), "UTF-8") : "" %>"
+                                       class="ml-1 text-blue-600 hover:text-blue-900">
                                         <i class="fas fa-times-circle"></i>
                                     </a>
                                 </span>
@@ -166,7 +168,7 @@
                 <form action="adminFruit" method="get" class="relative">
                     <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                     <% if (request.getAttribute("filterCountryId") != null) { %>
-                        <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>">
+                    <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>">
                     <% } %>
                     <input type="text" name="searchQuery" placeholder="Search fruits..." value="${param.searchQuery}"
                            class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full search-input focus:border-indigo-500 focus:outline-none">
@@ -180,7 +182,7 @@
                 <form action="adminFruit" method="get" class="flex">
                     <input type="hidden" name="action" value="filter">
                     <% if (request.getParameter("searchQuery") != null && !request.getParameter("searchQuery").isEmpty()) { %>
-                        <input type="hidden" name="searchQuery" value="${param.searchQuery}">
+                    <input type="hidden" name="searchQuery" value="${param.searchQuery}">
                     <% } %>
                     <select name="countryId"
                             class="rounded-l-md border-gray-300 shadow-sm focus:border-indigo-500 focus:outline-none py-2 px-3">
@@ -188,7 +190,7 @@
                         <c:if test="${not empty countryMap}">
                             <c:forEach var="entry" items="${countryMap}">
                                 <option value="${entry.key}" ${entry.key == filterCountryId ? 'selected' : ''}>
-                                    ${entry.value} (${entry.key})
+                                        ${entry.value} (${entry.key})
                                 </option>
                             </c:forEach>
                         </c:if>
@@ -213,7 +215,7 @@
                 </h3>
                 <p class="text-xs text-indigo-100 mt-1">Enter fruit details below</p>
             </div>
-            
+
             <form action="adminFruit" method="get" class="p-6">
                 <div class="mb-4">
                     <label class="block text-gray-700 font-medium mb-2">Source Country:</label>
@@ -227,19 +229,18 @@
                                     <option value="${entry.key}"
                                             <%
                                                 String editCountryId = "";
-                                                String selectedCountryId = (String)request.getAttribute("selectedCountryId");
-                                                
+                                                String selectedCountryId = (String) request.getAttribute("selectedCountryId");
+
                                                 if (selectedCountryId != null && !selectedCountryId.isEmpty()) {
                                                     editCountryId = selectedCountryId;
-                                                }
-                                                else if (editFruit.getSourceCityId() != null && !editFruit.getSourceCityId().isEmpty() &&
+                                                } else if (editFruit.getSourceCityId() != null && !editFruit.getSourceCityId().isEmpty() &&
                                                         request.getAttribute("cityCountryMap") != null) {
                                                     Map<String, String> cityCountryMap = (Map<String, String>) request.getAttribute("cityCountryMap");
                                                     if (cityCountryMap.containsKey(editFruit.getSourceCityId())) {
                                                         editCountryId = cityCountryMap.get(editFruit.getSourceCityId());
                                                     }
                                                 }
-                                                
+
                                                 String paramCountryId = request.getParameter("sourceCountryId");
                                                 if (paramCountryId != null && !paramCountryId.isEmpty()) {
                                                     editCountryId = paramCountryId;
@@ -255,23 +256,24 @@
                 </div>
                 <input type="hidden" name="action" value="selectCountry">
                 <% if (editFruit.getFruitId() != null && !editFruit.getFruitId().isEmpty()) { %>
-                    <input type="hidden" name="fruitId" value="<%= editFruit.getFruitId() %>">
+                <input type="hidden" name="fruitId" value="<%= editFruit.getFruitId() %>">
                 <% } %>
-                <input type="hidden" name="fruitName" value="<%= (editFruit.getFruitName() != null) ? editFruit.getFruitName() : "" %>">
+                <input type="hidden" name="fruitName"
+                       value="<%= (editFruit.getFruitName() != null) ? editFruit.getFruitName() : "" %>">
                 <% if (request.getAttribute("filterCountryId") != null) { %>
-                    <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>">
+                <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>">
                 <% } %>
                 <% if (request.getParameter("searchQuery") != null) { %>
-                    <input type="hidden" name="searchQuery" value="<%= request.getParameter("searchQuery") %>">
+                <input type="hidden" name="searchQuery" value="<%= request.getParameter("searchQuery") %>">
                 <% } %>
             </form>
 
             <form action="adminFruit" method="post" class="flex flex-col p-6 mt-4">
                 <% if (request.getAttribute("filterCountryId") != null) { %>
-                    <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>" />
+                <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>"/>
                 <% } %>
                 <% if (request.getParameter("searchQuery") != null && !request.getParameter("searchQuery").isEmpty()) { %>
-                    <input type="hidden" name="searchQuery" value="<%= request.getParameter("searchQuery") %>" />
+                <input type="hidden" name="searchQuery" value="<%= request.getParameter("searchQuery") %>"/>
                 <% } %>
                 <% if (editFruit.getFruitId() != null && !editFruit.getFruitId().isEmpty()) { %>
                 <div class="mb-4">
@@ -289,7 +291,9 @@
                     <label class="block text-gray-700 font-medium mb-2">Fruit Name:</label>
                     <div class="relative">
                         <i class="fas fa-tag absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                        <input type="text" name="fruitName" value="<%= (editFruit.getFruitName() != null) ? editFruit.getFruitName() : "" %>" required
+                        <input type="text" name="fruitName"
+                               value="<%= (editFruit.getFruitName() != null) ? editFruit.getFruitName() : "" %>"
+                               required
                                placeholder="Enter fruit name"
                                class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"/>
                     </div>
@@ -298,15 +302,16 @@
                 <div class="mb-4">
                     <%
                         String formSelectedCountryId = request.getParameter("sourceCountryId");
-                        String selectedCountryAttr = (String)request.getAttribute("selectedCountryId");
-                        
+                        String selectedCountryAttr = (String) request.getAttribute("selectedCountryId");
+
                         if (formSelectedCountryId == null || formSelectedCountryId.isEmpty()) {
                             formSelectedCountryId = selectedCountryAttr;
                         }
                     %>
-                    <input type="hidden" name="sourceCountryId" value="<%= formSelectedCountryId != null ? formSelectedCountryId : "" %>">
+                    <input type="hidden" name="sourceCountryId"
+                           value="<%= formSelectedCountryId != null ? formSelectedCountryId : "" %>">
                 </div>
-                
+
                 <div class="mb-4">
                     <label class="block text-gray-700 font-medium mb-2">Source City:</label>
                     <div class="relative">
@@ -316,12 +321,12 @@
                             <%
                                 // First try to get from request parameter
                                 String selectedCountryId = request.getParameter("sourceCountryId");
-                                
+
                                 // If not found, try from request attribute
                                 if (selectedCountryId == null || selectedCountryId.isEmpty()) {
-                                    selectedCountryId = (String)request.getAttribute("selectedCountryId");
+                                    selectedCountryId = (String) request.getAttribute("selectedCountryId");
                                 }
-                                
+
                                 // If still not found, try to derive from city-country mapping
                                 if (selectedCountryId == null || selectedCountryId.isEmpty()) {
                                     if (editFruit.getSourceCityId() != null && !editFruit.getSourceCityId().isEmpty()) {
@@ -331,28 +336,28 @@
                                         }
                                     }
                                 }
-                                
+
                                 boolean citiesAvailable = false;
                                 java.util.ArrayList<ict.bean.CityBean> citiesList = (java.util.ArrayList<ict.bean.CityBean>) request.getAttribute("citiesInCountry");
                                 citiesAvailable = citiesList != null && !citiesList.isEmpty();
                             %>
                             <% if (!citiesAvailable) { %>
-                                <option value="">First select a country</option>
-                            <% } else { 
+                            <option value="">First select a country</option>
+                            <% } else {
                                 for (ict.bean.CityBean city : citiesList) {
                             %>
-                                <option value="<%= city.getCityId() %>" <%= (editFruit.getSourceCityId() != null && editFruit.getSourceCityId().equals(city.getCityId())) ? "selected" : "" %>>
-                                    <%= city.getCityName() %> (<%= city.getCityId() %>)
-                                </option>
+                            <option value="<%= city.getCityId() %>" <%= (editFruit.getSourceCityId() != null && editFruit.getSourceCityId().equals(city.getCityId())) ? "selected" : "" %>>
+                                <%= city.getCityName() %> (<%= city.getCityId() %>)
+                            </option>
                             <%
+                                    }
                                 }
-                            } 
                             %>
                         </select>
                     </div>
                     <p class="text-xs text-gray-500 mt-1">origin of fruit of City</p>
                     <% if (!citiesAvailable) { %>
-                        <p class="text-xs text-orange-500 mt-1">Please select a country first to see available cities</p>
+                    <p class="text-xs text-orange-500 mt-1">Please select a country first to see available cities</p>
                     <% } %>
                 </div>
 
@@ -448,16 +453,17 @@
                         <td colspan="4" class="px-6 py-8 text-center">
                             <div class="flex flex-col items-center justify-center text-gray-500">
                                 <% if (request.getAttribute("filterCountryId") != null || request.getParameter("searchQuery") != null) { %>
-                                    <i class="fas fa-filter text-4xl mb-3"></i>
-                                    <p class="text-lg font-medium">No matching fruits found</p>
-                                    <p class="text-sm mt-1">Try adjusting your search or filter criteria</p>
-                                    <a href="adminFruit" class="mt-3 text-indigo-600 hover:text-indigo-800 flex items-center justify-center">
-                                        <i class="fas fa-times-circle mr-1"></i> Clear all filters
-                                    </a>
+                                <i class="fas fa-filter text-4xl mb-3"></i>
+                                <p class="text-lg font-medium">No matching fruits found</p>
+                                <p class="text-sm mt-1">Try adjusting your search or filter criteria</p>
+                                <a href="adminFruit"
+                                   class="mt-3 text-indigo-600 hover:text-indigo-800 flex items-center justify-center">
+                                    <i class="fas fa-times-circle mr-1"></i> Clear all filters
+                                </a>
                                 <% } else { %>
-                                    <i class="fas fa-box-open text-4xl mb-3"></i>
-                                    <p class="text-lg font-medium">No fruits found</p>
-                                    <p class="text-sm mt-1">Add a new fruit to get started</p>
+                                <i class="fas fa-box-open text-4xl mb-3"></i>
+                                <p class="text-lg font-medium">No fruits found</p>
+                                <p class="text-sm mt-1">Add a new fruit to get started</p>
                                 <% } %>
                             </div>
                         </td>

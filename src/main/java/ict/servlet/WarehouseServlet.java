@@ -11,6 +11,7 @@ package ict.servlet;
 import ict.bean.CountryFruitNeedBean;
 import ict.bean.CountryFruitStockBean;
 import ict.bean.StockBean;
+import ict.bean.UserBean;
 import ict.db.StockDB;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -18,8 +19,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import ict.bean.CountryFruitStockBean;
-import ict.bean.UserBean;
 
 import java.io.IOException;
 import java.util.List;

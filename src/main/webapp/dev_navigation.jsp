@@ -60,6 +60,22 @@
               <a href="report.jsp" class="text-blue-600 hover:underline"
                 ><i class="fas fa-chart-bar mr-2"></i>Reports & Analytics</a
               >
+              <ul class="ml-6 mt-1 space-y-1">
+                <li>
+                  <a
+                    href="reserveNeeds.jsp"
+                    class="text-blue-500 hover:underline"
+                    ><i class="fas fa-boxes mr-2"></i>Reserve Needs</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="consumptionReport.jsp"
+                    class="text-blue-500 hover:underline"
+                    ><i class="fas fa-chart-line mr-2"></i>Consumption Report</a
+                  >
+                </li>
+              </ul>
             </li>
           </ul>
         </div>
@@ -156,6 +172,21 @@
                 href="warehouseManagement.jsp"
                 class="text-yellow-600 hover:underline"
                 ><i class="fas fa-cubes mr-2"></i>View All Warehouses</a
+              >
+            </li>
+            <li>
+              <a
+                href="WarehouseDelivery.jsp"
+                class="text-yellow-600 hover:underline"
+                ><i class="fas fa-truck mr-2"></i>Warehouse Deliveries</a
+              >
+            </li>
+            <li>
+              <a
+                href="ViewDeliveries.jsp"
+                class="text-yellow-600 hover:underline"
+                ><i class="fas fa-clipboard-list mr-2"></i>View All
+                Deliveries</a
               >
             </li>
           </ul>

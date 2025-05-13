@@ -42,70 +42,70 @@
             overflow: hidden;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        
+
         .dashboard-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
-        
+
         .gradient-bg {
             background: linear-gradient(135deg, #4f46e5, #6366f1);
         }
-        
+
         .card-header {
             background: linear-gradient(135deg, #4f46e5, #6366f1);
             color: white;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
+
         .stat-card {
             border-radius: 0.75rem;
             overflow: hidden;
             transition: all 0.3s ease;
         }
-        
+
         .stat-card:hover {
             transform: translateY(-3px);
         }
-        
+
         .action-button {
             transition: all 0.2s ease;
         }
-        
+
         .action-button:hover {
             transform: translateY(-1px);
         }
-        
+
         .table-container {
             border-radius: 0.5rem;
             overflow: hidden;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
-        
+
         .table-header {
             background: linear-gradient(to right, #4f46e5, #6366f1);
             color: white;
         }
-        
+
         .table-row:hover {
             background-color: #f9fafb;
         }
-        
+
         .input-field:focus {
             box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
         }
-        
+
         .form-container {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             border-radius: 0.75rem;
             overflow: hidden;
         }
-        
+
         .quick-action-btn {
             transition: all 0.3s ease;
             border: 1px solid transparent;
         }
-        
+
         .quick-action-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
@@ -123,7 +123,8 @@
                         <i class="fas fa-warehouse mr-3 text-indigo-600"></i>
                         Warehouse Staff Dashboard
                     </h1>
-                    <p class="text-gray-500 mt-1">Welcome back, <%= user.getUsername() %>! Manage warehouse operations and stock efficiently.</p>
+                    <p class="text-gray-500 mt-1">Welcome back, <%= user.getUsername() %>! Manage warehouse operations
+                        and stock efficiently.</p>
                 </div>
                 <div class="mt-4 md:mt-0 flex space-x-3">
                     <form method="post" action="WarehouseServlet">
@@ -140,7 +141,31 @@
                 </div>
             </div>
         </div>
-        
+
+        <!-- Delivery System Alert -->
+        <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl shadow-lg p-6 mb-6 text-white">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="flex-shrink-0 mb-4 md:mb-0 md:mr-6">
+                    <div class="p-4 bg-white bg-opacity-20 rounded-full">
+                        <i class="fas fa-truck-loading text-3xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-1">New Delivery Management System</h3>
+                    <p class="text-purple-100 mb-3">Track and manage all fruit deliveries across the FreshChain network
+                        with our enhanced delivery features.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="WarehouseDelivery.jsp"
+                           class="bg-white text-purple-700 hover:bg-purple-100 px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200">Manage
+                            Deliveries</a>
+                        <a href="ViewDeliveries.jsp"
+                           class="bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200">View
+                            All Deliveries</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Quick Stats and Actions Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div class="bg-white shadow-md rounded-xl p-6 stat-card border-l-4 border-blue-500">
@@ -156,7 +181,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="bg-white shadow-md rounded-xl p-6 stat-card border-l-4 border-green-500">
                 <div class="flex items-center">
                     <div class="p-3 rounded-full bg-green-100 mr-4">
@@ -166,7 +191,7 @@
                         <h3 class="text-gray-500 text-sm uppercase font-semibold">Countries Served</h3>
                         <p class="text-2xl font-bold text-gray-800">
                             <%= stockByCountry != null ? new HashSet<String>() {{
-                                for(CountryFruitStockBean s : stockByCountry) {
+                                for (CountryFruitStockBean s : stockByCountry) {
                                     add(s.getCountryName());
                                 }
                             }}.size() : 0 %>
@@ -174,7 +199,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="bg-white shadow-md rounded-xl p-6 stat-card border-l-4 border-yellow-500">
                 <div class="flex items-center">
                     <div class="p-3 rounded-full bg-yellow-100 mr-4">
@@ -189,23 +214,35 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- Quick Actions Bar -->
         <div class="flex flex-wrap gap-3 mb-8">
-            <a href="warehouse" class="quick-action-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg flex items-center">
+            <a href="warehouse"
+               class="quick-action-btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-building mr-2"></i> Manage Warehouses
             </a>
-            <a href="fruitLocation.jsp" class="quick-action-btn bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center">
+            <a href="fruitLocation.jsp"
+               class="quick-action-btn bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-map-marker-alt mr-2"></i> Fruit Locations
             </a>
-            <a href="manageBorrowRequests.jsp" class="quick-action-btn bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg flex items-center">
+            <a href="manageBorrowRequests.jsp"
+               class="quick-action-btn bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-exchange-alt mr-2"></i> Borrow Requests
             </a>
-            <a href="warehouseManagement.jsp" class="quick-action-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
+            <a href="warehouseManagement.jsp"
+               class="quick-action-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-cubes mr-2"></i> View All Warehouses
             </a>
+            <a href="WarehouseDelivery.jsp"
+               class="quick-action-btn bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg flex items-center">
+                <i class="fas fa-truck-loading mr-2"></i> Manage Deliveries
+            </a>
+            <a href="ViewDeliveries.jsp"
+               class="quick-action-btn bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg flex items-center">
+                <i class="fas fa-clipboard-list mr-2"></i> View All Deliveries
+            </a>
         </div>
-        
+
         <!-- Main Content -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Left Column - All Stock -->
@@ -223,22 +260,28 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                             <tr>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Stock ID
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Location
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Type
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Fruit ID
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Quantity
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Level
                                 </th>
                             </tr>
@@ -266,13 +309,13 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm">
                                     <% String levelClass = "bg-gray-100 text-gray-800";
-                                       if ("HIGH".equalsIgnoreCase(s.getLevel())) {
-                                           levelClass = "bg-green-100 text-green-800";
-                                       } else if ("MEDIUM".equalsIgnoreCase(s.getLevel())) {
-                                           levelClass = "bg-yellow-100 text-yellow-800";
-                                       } else if ("LOW".equalsIgnoreCase(s.getLevel())) {
-                                           levelClass = "bg-red-100 text-red-800";
-                                       } %>
+                                        if ("HIGH".equalsIgnoreCase(s.getLevel())) {
+                                            levelClass = "bg-green-100 text-green-800";
+                                        } else if ("MEDIUM".equalsIgnoreCase(s.getLevel())) {
+                                            levelClass = "bg-yellow-100 text-yellow-800";
+                                        } else if ("LOW".equalsIgnoreCase(s.getLevel())) {
+                                            levelClass = "bg-red-100 text-red-800";
+                                        } %>
                                     <span class="px-2 py-1 text-xs font-medium rounded-full <%= levelClass %>">
                                         <%= s.getLevel() %>
                                     </span>
@@ -290,10 +333,11 @@
                         </table>
                     </div>
                     <div class="bg-gray-50 px-6 py-3 flex justify-center">
-                        <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">View All Stock Details</a>
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">View All Stock
+                            Details</a>
                     </div>
                 </div>
-                
+
                 <!-- Country Stock Summary -->
                 <div class="bg-white rounded-xl shadow-lg overflow-hidden dashboard-card">
                     <div class="p-5 card-header">
@@ -305,16 +349,20 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                             <tr>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Country
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Fruit
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Quantity
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Level
                                 </th>
                             </tr>
@@ -334,13 +382,13 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm">
                                     <% String levelClass = "bg-gray-100 text-gray-800";
-                                       if ("HIGH".equalsIgnoreCase(s.getLevel())) {
-                                           levelClass = "bg-green-100 text-green-800";
-                                       } else if ("MEDIUM".equalsIgnoreCase(s.getLevel())) {
-                                           levelClass = "bg-yellow-100 text-yellow-800";
-                                       } else if ("LOW".equalsIgnoreCase(s.getLevel())) {
-                                           levelClass = "bg-red-100 text-red-800";
-                                       } %>
+                                        if ("HIGH".equalsIgnoreCase(s.getLevel())) {
+                                            levelClass = "bg-green-100 text-green-800";
+                                        } else if ("MEDIUM".equalsIgnoreCase(s.getLevel())) {
+                                            levelClass = "bg-yellow-100 text-yellow-800";
+                                        } else if ("LOW".equalsIgnoreCase(s.getLevel())) {
+                                            levelClass = "bg-red-100 text-red-800";
+                                        } %>
                                     <span class="px-2 py-1 text-xs font-medium rounded-full <%= levelClass %>">
                                         <%= s.getLevel() %>
                                     </span>
@@ -359,7 +407,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Right Column - Action Forms & Needs Report -->
             <div class="lg:col-span-1 space-y-6">
                 <!-- Check-In Stock Form -->
@@ -372,7 +420,7 @@
                     <div class="p-5">
                         <form method="post" action="WarehouseServlet" class="space-y-4">
                             <input type="hidden" name="action" value="checkin"/>
-                            
+
                             <div class="form-group">
                                 <label for="stockId" class="block text-sm font-medium text-gray-700 mb-1">
                                     Stock ID
@@ -385,7 +433,7 @@
                                            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                                 </div>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="locationType" class="block text-sm font-medium text-gray-700 mb-1">
                                     Location Type
@@ -401,7 +449,7 @@
                                     </select>
                                 </div>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="locationId" class="block text-sm font-medium text-gray-700 mb-1">
                                     Location ID
@@ -414,7 +462,7 @@
                                            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                                 </div>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="fruitId" class="block text-sm font-medium text-gray-700 mb-1">
                                     Fruit ID
@@ -427,7 +475,7 @@
                                            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                                 </div>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="quantity" class="block text-sm font-medium text-gray-700 mb-1">
                                     Quantity
@@ -440,7 +488,7 @@
                                            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                                 </div>
                             </div>
-                            
+
                             <div class="pt-2">
                                 <button type="submit"
                                         class="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md shadow transition-all duration-200 flex items-center justify-center">
@@ -450,7 +498,7 @@
                         </form>
                     </div>
                 </div>
-                
+
                 <!-- Needs by Country -->
                 <div class="bg-white rounded-xl shadow-lg overflow-hidden dashboard-card">
                     <div class="p-5 card-header">
@@ -462,13 +510,16 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50 sticky top-0">
                             <tr>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Country
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Fruit
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th scope="col"
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Need
                                 </th>
                             </tr>
@@ -501,7 +552,8 @@
                         </table>
                     </div>
                     <div class="bg-gray-50 px-6 py-3 flex justify-center">
-                        <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Generate Full Report</a>
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Generate Full
+                            Report</a>
                     </div>
                 </div>
             </div>

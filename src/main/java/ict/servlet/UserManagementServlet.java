@@ -1,19 +1,7 @@
 package ict.servlet;
 
-import ict.bean.CountryBean;
-import ict.bean.CityBean;
-import ict.bean.ShopBean;
-import ict.bean.UserBean;
-import ict.bean.WarehouseBean;
-import ict.db.CountryDB;
-import ict.db.CityDB;
-import ict.db.ShopDB;
-import ict.db.UserDB;
-import ict.db.WarehouseDB;
-
-import java.io.IOException;
-import java.util.ArrayList;
-
+import ict.bean.*;
+import ict.db.*;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -21,6 +9,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
+import java.io.IOException;
+import java.util.ArrayList;
 
 @WebServlet(name = "UserManagementServlet", urlPatterns = {"/user"})
 public class UserManagementServlet extends HttpServlet {

@@ -4,22 +4,13 @@
  */
 package ict.servlet;
 
-import java.io.IOException;
-import java.io.PrintWriter;
-
+import ict.bean.BorrowRequestBean;
+import ict.db.StockDB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-/**
- *
- * @author denys
- */
-import ict.db.StockDB;
-import ict.bean.BorrowRequestBean;
-
 
 import java.io.IOException;
 import java.util.ArrayList;

@@ -1,17 +1,16 @@
 package ict.servlet;
 
-import ict.bean.ShopBean;
 import ict.bean.CityBean;
 import ict.bean.CountryBean;
-import ict.db.ShopDB;
+import ict.bean.ShopBean;
 import ict.db.CityDB;
 import ict.db.CountryDB;
+import ict.db.ShopDB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -39,14 +38,14 @@ public class HandleShopServlet extends HttpServlet {
 
         if (action == null) {
             ArrayList<ShopBean> shops = shopDb.getAllShops();
-            
+
             String search = req.getParameter("search");
             if (search != null && !search.isEmpty()) {
                 ArrayList<ShopBean> filtered = new ArrayList<>();
                 String searchLower = search.toLowerCase();
                 for (ShopBean s : shops) {
-                    if (s.getShopId().toLowerCase().contains(searchLower) || 
-                        s.getShopName().toLowerCase().contains(searchLower)) {
+                    if (s.getShopId().toLowerCase().contains(searchLower) ||
+                            s.getShopName().toLowerCase().contains(searchLower)) {
                         filtered.add(s);
                     }
                 }
@@ -58,12 +57,12 @@ public class HandleShopServlet extends HttpServlet {
             HashMap<String, String> cityMap = new HashMap<>();
             HashMap<String, String> countryMap = new HashMap<>();
             HashMap<String, String> cityCountryMap = new HashMap<>();
-            
+
             for (CityBean city : cities) {
                 cityMap.put(city.getCityId(), city.getCityName());
                 cityCountryMap.put(city.getCityId(), city.getCountryId());
             }
-            
+
             for (CountryBean country : countries) {
                 countryMap.put(country.getCountryId(), country.getCountryName());
             }
@@ -130,7 +129,7 @@ public class HandleShopServlet extends HttpServlet {
                         }
                     }
                 }
-                
+
                 shopId = "S" + String.format("%03d", maxNumericSuffix + 1);
                 ShopBean shop = new ShopBean();
                 shop.setShopId(shopId);

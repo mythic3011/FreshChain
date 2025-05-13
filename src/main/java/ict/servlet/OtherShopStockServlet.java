@@ -4,19 +4,14 @@
  */
 package ict.servlet;
 
-import java.io.IOException;
-import java.io.PrintWriter;
-
+import ict.bean.StockBean;
+import ict.db.ShopDB;
+import ict.db.StockDB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-import ict.bean.StockBean;
-import ict.db.ShopDB;
-import ict.db.StockDB;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;

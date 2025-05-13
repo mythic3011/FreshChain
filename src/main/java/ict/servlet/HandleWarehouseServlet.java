@@ -1,11 +1,11 @@
 package ict.servlet;
 
-import ict.bean.WarehouseBean;
 import ict.bean.CityBean;
 import ict.bean.CountryBean;
-import ict.db.WarehouseDB;
+import ict.bean.WarehouseBean;
 import ict.db.CityDB;
 import ict.db.CountryDB;
+import ict.db.WarehouseDB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -78,8 +78,8 @@ public class HandleWarehouseServlet extends HttpServlet {
                 ArrayList<WarehouseBean> filtered = new ArrayList<>();
                 String searchLower = search.toLowerCase();
                 for (WarehouseBean w : warehouses) {
-                    if (w.getWarehouseId().toLowerCase().contains(searchLower) || 
-                        w.getWarehouseName().toLowerCase().contains(searchLower)) {
+                    if (w.getWarehouseId().toLowerCase().contains(searchLower) ||
+                            w.getWarehouseName().toLowerCase().contains(searchLower)) {
                         filtered.add(w);
                     }
                 }

@@ -12,7 +12,6 @@ import ict.bean.ReserveBean;
 
 import java.sql.*;
 import java.util.ArrayList;
-import java.util.Date;
 
 public class ReserveDB {
     private String dburl;

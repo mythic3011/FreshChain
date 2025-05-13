@@ -56,7 +56,6 @@
     <% String step = (String) request.getAttribute("step");
         boolean isStepTwo = (step != null && step.equals("cityDetails"));
     %>
-    <!-- Progress Bar -->
     <div class="w-full h-2 bg-gray-200 rounded-full mb-6">
         <% if (isStepTwo) { %>
         <div class="h-full text-center text-xs text-white bg-indigo-600 rounded-full progress-bar"
@@ -67,7 +66,6 @@
         <% } %>
     </div>
 
-    <!-- Step Indicator -->
     <div class="flex justify-between mb-8">
         <div class="flex flex-col items-center">
             <div class="w-10 h-10 flex items-center justify-center rounded-full bg-indigo-600 text-white">

@@ -9,8 +9,6 @@ package ict.db;
  */
 
 import ict.bean.FruitBean;
-
-import ict.bean.FruitBean;
 import ict.bean.FruitLocationBean;
 import ict.bean.StockBean;
 

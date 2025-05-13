@@ -43,10 +43,14 @@
             <tbody>
             <% for (ReserveBean r : reservations) { %>
             <tr class="border-b hover:bg-gray-50 transition-colors">
-                <td class="px-4 py-3 text-center"><%= r.getReservationId() %></td>
-                <td class="px-4 py-3 text-center"><%= r.getFruitId() %></td>
-                <td class="px-4 py-3 text-center"><%= r.getQuantity() %></td>
-                <td class="px-4 py-3 text-center"><%= r.getReserveDate() %></td>
+                <td class="px-4 py-3 text-center"><%= r.getReservationId() %>
+                </td>
+                <td class="px-4 py-3 text-center"><%= r.getFruitId() %>
+                </td>
+                <td class="px-4 py-3 text-center"><%= r.getQuantity() %>
+                </td>
+                <td class="px-4 py-3 text-center"><%= r.getReserveDate() %>
+                </td>
                 <td class="px-4 py-3 text-center">
                     <span class="px-2 py-1 rounded-full text-xs font-medium <%= r.getStatus().equals("Pending") ? "bg-yellow-100 text-yellow-800" : r.getStatus().equals("Approved") ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800" %>">
                         <%= r.getStatus() %>
@@ -61,14 +65,17 @@
 
     <div class="flex justify-center space-x-4 mt-6">
         <form action="ReserveServlet" method="get" style="display: inline">
-            <button type="submit" class="flex items-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
+            <button type="submit"
+                    class="flex items-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
                 <i class="fas fa-sync-alt mr-2"></i> Refresh
             </button>
         </form>
-        <a href="createReservation.jsp" class="flex items-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
+        <a href="createReservation.jsp"
+           class="flex items-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
             <i class="fas fa-plus-circle mr-2"></i> Create New Reservation
         </a>
-        <a href="StoreStaffMain.jsp" class="flex items-center px-4 py-3 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
+        <a href="StoreStaffMain.jsp"
+           class="flex items-center px-4 py-3 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
             <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
         </a>
     </div>

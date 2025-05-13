@@ -4,7 +4,6 @@ import ict.bean.CityBean;
 import ict.bean.CountryBean;
 import ict.db.CityDB;
 import ict.db.CountryDB;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class StockDB {
     private String dburl;
@@ -623,5 +622,20 @@ public class StockDB {
         }
 
         return null;
+    }
+
+    public boolean checkBorrowIdExists(String requestId) throws SQLException, IOException {
+        boolean exists = false;
+        String sql = "SELECT request_id FROM borrow_requests WHERE request_id = ?";
+        try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, requestId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                exists = true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return exists;
     }
 }

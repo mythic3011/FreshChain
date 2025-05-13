@@ -72,21 +72,26 @@
         .filter-dropdown:focus {
             box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
         }
+
         .table-container {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             border-radius: 0.5rem;
             overflow: hidden;
         }
+
         .table-header {
             background: linear-gradient(to right, #4F46E5, #6366F1);
             color: white;
         }
+
         .card-stats {
             transition: all 0.3s ease;
         }
+
         .card-stats:hover {
             transform: translateY(-5px);
         }
+
         .search-input:focus {
             box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
         }

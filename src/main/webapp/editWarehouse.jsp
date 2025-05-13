@@ -18,17 +18,21 @@
             border-radius: 0.5rem;
             border: 1px solid #E5E7EB;
         }
+
         .form-input:focus {
             box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
             border-color: #4F46E5;
         }
+
         .form-select:focus {
             box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
             border-color: #4F46E5;
         }
+
         .submit-button {
             transition: all 0.2s ease;
         }
+
         .submit-button:hover {
             transform: translateY(-1px);
         }
@@ -48,16 +52,17 @@
         <form action="${pageContext.request.contextPath}/warehouse" method="post" class="space-y-6">
             <input type="hidden" name="action" value="update">
             <input type="hidden" name="warehouseId" value="${editWarehouse.warehouseId}">
-            
+
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div>
-                    <label for="warehouseName" class="block text-sm font-medium text-gray-700 mb-1">Warehouse Name</label>
+                    <label for="warehouseName" class="block text-sm font-medium text-gray-700 mb-1">Warehouse
+                        Name</label>
                     <input type="text" id="warehouseName" name="warehouseName" required
                            value="${editWarehouse.warehouseName}"
                            class="form-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-0"
                            placeholder="Enter warehouse name">
                 </div>
-                
+
                 <div>
                     <label for="countryId" class="block text-sm font-medium text-gray-700 mb-1">Country</label>
                     <select id="countryId" name="countryId" required
@@ -70,7 +75,7 @@
                         </c:forEach>
                     </select>
                 </div>
-                
+
                 <div>
                     <label for="cityId" class="block text-sm font-medium text-gray-700 mb-1">City</label>
                     <select id="cityId" name="cityId" required
@@ -83,23 +88,26 @@
                         </c:forEach>
                     </select>
                 </div>
-                
+
                 <div>
                     <label for="isCentral" class="block text-sm font-medium text-gray-700 mb-1">Warehouse Type</label>
                     <select id="isCentral" name="isCentral" required
                             class="form-select w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-0">
-                        <option value="true" ${editWarehouse.isCentral ? 'selected' : ''}>Central (Country-wide Management)</option>
-                        <option value="false" ${!editWarehouse.isCentral ? 'selected' : ''}>Local (City-specific)</option>
+                        <option value="true" ${editWarehouse.isCentral ? 'selected' : ''}>Central (Country-wide
+                            Management)
+                        </option>
+                        <option value="false" ${!editWarehouse.isCentral ? 'selected' : ''}>Local (City-specific)
+                        </option>
                     </select>
                 </div>
             </div>
-            
+
             <c:if test="${not empty error}">
                 <div class="bg-red-50 border-l-4 border-red-400 p-4 text-red-700">
-                    ${error}
+                        ${error}
                 </div>
             </c:if>
-            
+
             <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
                 <a href="${pageContext.request.contextPath}/warehouse"
                    class="flex items-center bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg hover:bg-gray-300 transition-all duration-200">

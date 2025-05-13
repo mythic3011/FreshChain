@@ -277,6 +277,25 @@ INSERT INTO `user` (`id`, `username`, `password`, `role`, `store_id`, `warehouse
 (36, 'bigwarhouse', 'bigwarhouse', 'WarehouseStaff', NULL, 'W001', CURRENT_TIMESTAMP),
 (37, 'warhouse', 'warhouse', 'WarehouseStaff', NULL, 'W002', CURRENT_TIMESTAMP);
 
+CREATE TABLE `delivery` (
+  `delivery_id` varchar(20) NOT NULL,
+  `type` varchar(20) NOT NULL,
+  `reference_id` char(5) NOT NULL,
+  `fruit_id` char(5) NOT NULL,
+  `from_location` varchar(50) DEFAULT NULL,
+  `to_location` varchar(50) DEFAULT NULL,
+  `delivered_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `delivered_time` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `delivery` (`delivery_id`, `type`, `reference_id`, `fruit_id`, `from_location`, `to_location`, `delivered_at`, `delivered_time`) VALUES
+('D24463', 'Reservation', 'R011', 'F013', 'W003', 'L009', '2025-05-13 09:00:53', '2025-05-13 17:03:20'),
+('D27277', 'Reservation', 'R014', 'F016', 'Warehouse', 'L012', '2025-05-13 06:40:27', NULL),
+('D37725', 'Borrow', 'B008', 'F012', 'L008', 'L003', '2025-05-13 06:40:37', NULL),
+('D48869', 'Reservation', 'R009', 'F009', 'Warehouse', 'L007', '2025-05-13 06:09:08', NULL),
+('D49825', 'Borrow', 'B017', 'F013', 'L001', 'L002', '2025-05-13 07:17:29', '2025-05-13 16:12:12'),
+('D53037', 'Borrow', 'B010', 'F014', 'L010', 'L011', '2025-05-13 06:54:13', NULL);
+
 CREATE TABLE `warehouse` (
   `warehouse_id` char(5) NOT NULL,
   `warehouse_name` varchar(100) NOT NULL,
@@ -334,6 +353,15 @@ ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `username` (`username`);
 
+ALTER TABLE `delivery`
+  ADD PRIMARY KEY (`delivery_id`),
+  ADD KEY `idx_delivery_reservation` (`reservation_id`),
+  ADD KEY `idx_delivery_fruit` (`fruit_id`),
+  ADD KEY `idx_delivery_shop` (`shop_id`),
+  ADD KEY `idx_delivery_warehouse` (`warehouse_id`),
+  ADD KEY `idx_delivery_status` (`status`),
+  ADD KEY `idx_delivery_date` (`delivery_date`);
+
 ALTER TABLE `warehouse`
   ADD PRIMARY KEY (`warehouse_id`),
   ADD KEY `idx_warehouse_city` (`city_id`);
@@ -361,6 +389,12 @@ ALTER TABLE `shop`
 
 ALTER TABLE `stock`
   ADD CONSTRAINT `stock_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE;
+
+ALTER TABLE `delivery`
+  ADD CONSTRAINT `delivery_ibfk_1` FOREIGN KEY (`reservation_id`) REFERENCES `reserve` (`reservation_id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `delivery_ibfk_2` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `delivery_ibfk_3` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `delivery_ibfk_4` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouse` (`warehouse_id`) ON DELETE CASCADE;
 
 ALTER TABLE `warehouse`
   ADD CONSTRAINT `warehouse_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE CASCADE;

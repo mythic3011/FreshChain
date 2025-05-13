@@ -12,6 +12,7 @@ public class DeliveryBean implements Serializable {
     private Timestamp deliveredAt;
     private Timestamp deliveredTime;
     private String fruitId;
+
     public DeliveryBean(String deliveryId, String type, String referenceId, String fromLocation, String toLocation, Timestamp deliveredAt, Timestamp deliveredTime, String fruitId) {
         this.deliveryId = deliveryId;
         this.type = type;
