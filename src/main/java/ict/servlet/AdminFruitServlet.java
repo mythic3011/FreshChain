@@ -38,7 +38,9 @@ public class AdminFruitServlet extends HttpServlet {
         db = new FruitDB(dburl, dbUser, dbPassword);
         countryDB = new CountryDB(dburl, dbUser, dbPassword);
         cityDB = new CityDB(dburl, dbUser, dbPassword);
-    }    @Override
+    }
+
+    @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         String action = req.getParameter("action");
         String filterCountryId = req.getParameter("filterCountryId");
@@ -88,6 +90,7 @@ public class AdminFruitServlet extends HttpServlet {
             req.setAttribute("selectedCountryId", sourceCountryId);
 
             listFruits(req, res, filterCountryId);
+            return; // Added return to prevent further processing
         } else if (action.equals("edit")) {
             String fruitId = req.getParameter("id");
             FruitBean fruit = db.getAllFruits().stream().filter(f -> f.getFruitId().equals(fruitId)).findFirst().orElse(null);
@@ -108,6 +111,7 @@ public class AdminFruitServlet extends HttpServlet {
             }
 
             listFruits(req, res, filterCountryId);
+            return; // Added return to prevent further processing
         } else if (action.equals("delete")) {
             String fruitId = req.getParameter("id");
             db.removeFruit(fruitId);
@@ -283,7 +287,8 @@ public class AdminFruitServlet extends HttpServlet {
         req.setAttribute("fruits", filteredFruits);
         req.setAttribute("countryMap", countryMap);
         req.setAttribute("cityMap", cityMap);
-        req.setAttribute("cityCountryMap", cityCountryMap);        String sourceCountryId = req.getParameter("sourceCountryId");
+        req.setAttribute("cityCountryMap", cityCountryMap);
+        String sourceCountryId = req.getParameter("sourceCountryId");
         if (sourceCountryId != null && !sourceCountryId.isEmpty()) {
             req.setAttribute("selectedCountryId", sourceCountryId);
             if (req.getAttribute("citiesInCountry") == null) {

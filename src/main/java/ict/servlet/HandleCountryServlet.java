@@ -61,7 +61,6 @@ public class HandleCountryServlet extends HttpServlet {
                 int numValue = Integer.parseInt(lastId.replaceAll("\\D", "")) + 1;
                 newId = prefix + String.format("%03d", numValue);
             }
-
             country.setCountryId(newId);
             country.setCountryName(countryName);
             db.addCountry(country);
