@@ -1,7 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %> <%@ page
 import="ict.bean.UserBean" %> <% UserBean user = (UserBean)
 session.getAttribute("user"); String role = (user != null) ? user.getRole() :
-null; String username = (user != null) ? user.getUsername() : null; %>
+null; String username = (user != null) ? user.getUsername() : null; String uri =
+request.getRequestURI(); String pageName = uri.substring(uri.lastIndexOf("/") +
+1); %>
 
 <nav class="bg-gradient-to-r from-indigo-700 to-blue-600 text-white shadow-lg">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,7 +20,7 @@ null; String username = (user != null) ? user.getUsername() : null; %>
           class="flex-shrink-0 flex items-center"
         >
           <i class="fas fa-leaf text-green-300 mr-2 text-2xl"></i>
-          <span class="text-xl font-bold">FreshChain</span>
+          <span class="text-xl font-bold">Acer International Bakery (AIB)</span>
         </a>
         <div class="hidden md:flex items-center ml-6 text-sm">
           <span class="text-gray-300 mx-2">/</span>
@@ -383,7 +385,7 @@ null; String username = (user != null) ? user.getUsername() : null; %>
     <% } %>
 
     <div class="mt-auto text-center text-xs text-indigo-300 py-4">
-      <p>FreshChain &copy; 2025</p>
+      <p>Acer International Bakery Fresh Chain &copy; 2025</p>
       <p class="mt-1">Version 1.0.0</p>
     </div>
   </div>

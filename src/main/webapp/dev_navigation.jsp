@@ -15,7 +15,6 @@
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Admin Pages -->
         <div class="bg-blue-50 p-4 rounded-lg shadow-md">
           <h2 class="text-xl font-semibold mb-4 text-blue-800">Admin Pages</h2>
           <ul class="space-y-2">
@@ -80,7 +79,6 @@
           </ul>
         </div>
 
-        <!-- Shop Staff Pages -->
         <div class="bg-green-50 p-4 rounded-lg shadow-md">
           <h2 class="text-xl font-semibold mb-4 text-green-800">
             Shop Staff Pages
@@ -127,7 +125,6 @@
           </ul>
         </div>
 
-        <!-- Warehouse Staff Pages -->
         <div class="bg-yellow-50 p-4 rounded-lg shadow-md">
           <h2 class="text-xl font-semibold mb-4 text-yellow-800">
             Warehouse Staff Pages
@@ -193,7 +190,6 @@
         </div>
       </div>
 
-      <!-- General Pages -->
       <div class="mt-8 bg-gray-50 p-4 rounded-lg shadow-md">
         <h2 class="text-xl font-semibold mb-4 text-gray-800">General Pages</h2>
         <ul class="space-y-2">

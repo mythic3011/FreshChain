@@ -89,4 +89,69 @@ public class ReserveDB {
         }
         return list;
     }
+
+    public ArrayList<ReserveBean> getReservationsByCity(String cityName) {
+        ArrayList<ReserveBean> list = new ArrayList<>();
+        String sql = "SELECT r.* FROM reserve r JOIN shop s ON r.shop_id = s.shop_id JOIN city c ON s.city_id = c.city_id WHERE c.city_name = ?";
+        try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cityName);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                ReserveBean reserve = new ReserveBean();
+                reserve.setReservationId(rs.getString("reservation_id"));
+                reserve.setFruitId(rs.getString("fruit_id"));
+                reserve.setShopId(rs.getString("shop_id"));
+                reserve.setQuantity(String.valueOf(rs.getInt("quantity")));
+                reserve.setReserveDate(rs.getDate("reserve_date"));
+                reserve.setStatus(rs.getString("status"));
+                list.add(reserve);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    public ArrayList<ReserveBean> getReservationsByCountry(String countryName) {
+        ArrayList<ReserveBean> list = new ArrayList<>();
+        String sql = "SELECT r.* FROM reserve r JOIN shop s ON r.shop_id = s.shop_id JOIN city c ON s.city_id = c.city_id JOIN country co ON c.country_id = co.country_id WHERE co.country_name = ?";
+        try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, countryName);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                ReserveBean reserve = new ReserveBean();
+                reserve.setReservationId(rs.getString("reservation_id"));
+                reserve.setFruitId(rs.getString("fruit_id"));
+                reserve.setShopId(rs.getString("shop_id"));
+                reserve.setQuantity(String.valueOf(rs.getInt("quantity")));
+                reserve.setReserveDate(rs.getDate("reserve_date"));
+                reserve.setStatus(rs.getString("status"));
+                list.add(reserve);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    public ArrayList<ReserveBean> getAllReservations() {
+        ArrayList<ReserveBean> list = new ArrayList<>();
+        String sql = "SELECT * FROM reserve";
+        try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                ReserveBean reserve = new ReserveBean();
+                reserve.setReservationId(rs.getString("reservation_id"));
+                reserve.setFruitId(rs.getString("fruit_id"));
+                reserve.setShopId(rs.getString("shop_id"));
+                reserve.setQuantity(String.valueOf(rs.getInt("quantity")));
+                reserve.setReserveDate(rs.getDate("reserve_date"));
+                reserve.setStatus(rs.getString("status"));
+                list.add(reserve);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
 }

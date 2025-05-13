@@ -107,6 +107,7 @@
   </style>
 </head>
 
-<% String uri = request.getRequestURI(); String pageName =
-uri.substring(uri.lastIndexOf("/") + 1); if (!pageName.equals("login.jsp")) { %>
-<%@ include file="navbar.jsp" %> <% } %>
+<% String headerUri = request.getRequestURI(); String headerPageName =
+headerUri.substring(headerUri.lastIndexOf("/") + 1); if
+(!headerPageName.equals("login.jsp")) { %> <%@ include file="navbar.jsp" %> <% }
+%>

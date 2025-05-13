@@ -112,9 +112,7 @@ public class CityDB {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    public void updateCity(CityBean city) {
+    }    public void updateCity(CityBean city) {
         String sql = "UPDATE city SET city_name = ?, country_id = ? WHERE city_id = ?";
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -125,5 +123,24 @@ public class CityDB {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    
+    public CityBean getCityById(String cityId) {
+        String sql = "SELECT * FROM city WHERE city_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cityId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                CityBean city = new CityBean();
+                city.setCityId(rs.getString("city_id"));
+                city.setCityName(rs.getString("city_name"));
+                city.setCountryId(rs.getString("country_id"));
+                return city;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

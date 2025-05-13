@@ -66,10 +66,10 @@ public class ReserveServlet extends HttpServlet {
                 bean.setStatus(status);
 
                 boolean success = db.addReservation(bean);
-                request.setAttribute("message", success ? "✅ Reservation created!" : "❌ Failed to create reservation.");
+                request.setAttribute("message", success ? "Reservation created" : "Failed to create reservation.");
 
             } catch (Exception e) {
-                request.setAttribute("message", "❌ Error: " + e.getMessage());
+                request.setAttribute("message", "Error: " + e.getMessage());
             }
 
             RequestDispatcher rd = request.getRequestDispatcher("createReservation.jsp");

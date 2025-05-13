@@ -132,9 +132,7 @@ public class ShopDB {
             e.printStackTrace();
         }
         return false;
-    }
-
-    public boolean deleteShop(String shopId) {
+    }    public boolean deleteShop(String shopId) {
         String sql = "DELETE FROM shop WHERE shop_id = ?";
         try {
             Connection conn = getConnection();
@@ -146,5 +144,24 @@ public class ShopDB {
             e.printStackTrace();
         }
         return false;
+    }
+    
+    public ShopBean getShopById(String shopId) {
+        String sql = "SELECT * FROM shop WHERE shop_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, shopId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                ShopBean shop = new ShopBean();
+                shop.setShopId(rs.getString("shop_id"));
+                shop.setShopName(rs.getString("shop_name"));
+                shop.setCityId(rs.getString("city_id"));
+                return shop;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

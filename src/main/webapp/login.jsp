@@ -132,10 +132,10 @@
           <i class="fas fa-leaf text-green-500 text-3xl"></i>
         </div>
         <h1 class="text-4xl font-bold text-white text-shadow mb-2">
-          FreshChain
+          Acer International Bakery
         </h1>
         <p class="text-white text-shadow text-lg">
-          Supply Chain Management System
+          FreshChain Supply Chain Management System
         </p>
       </div>
 
@@ -171,57 +171,6 @@
             <p>Invalid username or password.</p>
           </div>
           <% } %>
-
-          <!-- Role Selector Cards -->
-          <div class="mb-6">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >Select your role:</label
-            >
-            <div class="roles-container">
-              <div
-                class="role-card admin w-1/3 p-4 rounded-lg text-center mx-1 flex-shrink-0"
-                onclick="selectRole('Admin')"
-              >
-                <div
-                  class="bg-blue-100 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2"
-                >
-                  <i class="fas fa-user-shield text-blue-600 text-xl"></i>
-                </div>
-                <h3 class="text-sm font-medium text-gray-800">Admin</h3>
-                <p class="text-xs text-gray-500 mt-1">System Management</p>
-              </div>
-
-              <div
-                class="role-card store w-1/3 p-4 rounded-lg text-center mx-1 flex-shrink-0"
-                onclick="selectRole('StoreStaff')"
-              >
-                <div
-                  class="bg-green-100 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2"
-                >
-                  <i class="fas fa-store text-green-600 text-xl"></i>
-                </div>
-                <h3 class="text-sm font-medium text-gray-800">Store Staff</h3>
-                <p class="text-xs text-gray-500 mt-1">Manage Store</p>
-              </div>
-
-              <div
-                class="role-card warehouse w-1/3 p-4 rounded-lg text-center mx-1 flex-shrink-0"
-                onclick="selectRole('WarehouseStaff')"
-              >
-                <div
-                  class="bg-yellow-100 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2"
-                >
-                  <i class="fas fa-warehouse text-yellow-600 text-xl"></i>
-                </div>
-                <h3 class="text-sm font-medium text-gray-800">
-                  Warehouse Staff
-                </h3>
-                <p class="text-xs text-gray-500 mt-1">Stock Management</p>
-              </div>
-            </div>
-            <input type="hidden" id="selectedRole" value="" />
-          </div>
-
           <form action="login" method="post" class="space-y-5">
             <input type="hidden" name="action" value="authenticate" />
 
@@ -307,68 +256,16 @@
             </button>
           </form>
         </div>
-
-        <div class="border-t border-gray-200">
-          <div class="grid grid-cols-3 divide-x divide-gray-200">
-            <a
-              href="#"
-              class="text-center py-3 text-sm text-gray-600 hover:bg-gray-50 transition-all"
-            >
-              <i class="fas fa-shield-alt text-gray-400 mr-1"></i> Security
-            </a>
-            <a
-              href="#"
-              class="text-center py-3 text-sm text-gray-600 hover:bg-gray-50 transition-all"
-            >
-              <i class="fas fa-question-circle text-gray-400 mr-1"></i> Help
-            </a>
-            <a
-              href="#"
-              class="text-center py-3 text-sm text-gray-600 hover:bg-gray-50 transition-all"
-            >
-              <i class="fas fa-info-circle text-gray-400 mr-1"></i> About
-            </a>
-          </div>
-        </div>
       </div>
 
       <div class="mt-6 text-center">
         <p class="text-white text-shadow-sm">
-          FreshChain © 2025 | All Rights Reserved
+          © 2025 Acer International Bakery. | All Rights Reserved
         </p>
       </div>
     </div>
 
     <script>
-      function selectRole(role) {
-        document.getElementById("selectedRole").value = role;
-
-        document.querySelectorAll(".role-card").forEach((card) => {
-          card.classList.remove("selected");
-        });
-
-        if (role === "Admin") {
-          document.querySelector(".role-card.admin").classList.add("selected");
-          document.getElementById("loginButton").className =
-            "w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white py-3 px-4 rounded-lg hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all font-medium";
-          document.getElementById("username").placeholder = "Admin username";
-        } else if (role === "StoreStaff") {
-          document.querySelector(".role-card.store").classList.add("selected");
-          document.getElementById("loginButton").className =
-            "w-full bg-gradient-to-r from-green-600 to-green-800 text-white py-3 px-4 rounded-lg hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 transition-all font-medium";
-          document.getElementById("username").placeholder =
-            "Store staff username";
-        } else if (role === "WarehouseStaff") {
-          document
-            .querySelector(".role-card.warehouse")
-            .classList.add("selected");
-          document.getElementById("loginButton").className =
-            "w-full bg-gradient-to-r from-yellow-600 to-yellow-700 text-white py-3 px-4 rounded-lg hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-opacity-50 transition-all font-medium";
-          document.getElementById("username").placeholder =
-            "Warehouse staff username";
-        }
-      }
-
       function togglePassword() {
         const passwordInput = document.getElementById("password");
         const icon = document.getElementById("passwordToggleIcon");

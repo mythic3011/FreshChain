@@ -176,56 +176,56 @@ CREATE TABLE `stock` (
 ) ;
 
 INSERT INTO `stock` (`stock_id`, `location_type`, `location_id`, `fruit_id`, `quantity`, `level`) VALUES
-('S001', 'Shop', 'S001', 'F001', 100, 'Medium'),
-('S002', 'Warehouse', 'W002', 'F002', 200, 'Medium'),
-('S003', 'Shop', 'S003', 'F003', 150, 'High'),
-('S004', 'Shop', 'S004', 'F004', 80, 'Medium'),
-('S005', 'Warehouse', 'W005', 'F005', 300, 'High'),
-('S006', 'Shop', 'S006', 'F006', 120, 'High'),
-('S007', 'Shop', 'S001', 'F002', 50, 'Low'),
-('S008', 'Warehouse', 'W002', 'F003', 180, 'Medium'),
-('S009', 'Shop', 'S003', 'F007', 90, 'Medium'),
-('S010', 'Warehouse', 'W005', 'F008', 250, 'High'),
-('S011', 'Shop', 'S004', 'F009', 110, 'High'),
-('S012', 'Shop', 'S006', 'F010', 70, 'Medium'),
-('S013', 'Warehouse', 'W002', 'F007', 200, 'Medium'),
-('S014', 'Shop', 'S001', 'F008', 60, 'Low'),
-('S015', 'Shop', 'S007', 'F011', 85, 'Low'),
-('S016', 'Warehouse', 'W008', 'F012', 400, 'High'),
-('S017', 'Shop', 'S007', 'F001', 120, 'Medium'),
-('S018', 'Shop', 'S008', 'F002', 65, 'Low'),
-('S019', 'Shop', 'S009', 'F013', 75, 'Medium'),
-('S020', 'Shop', 'S010', 'F014', 120, 'High'),
-('S021', 'Shop', 'S011', 'F015', 60, 'Low'),
-('S022', 'Shop', 'S012', 'F016', 90, 'Medium'),
-('S023', 'Shop', 'S013', 'F017', 110, 'High'),
-('S024', 'Shop', 'S014', 'F018', 85, 'Medium'),
-('S025', 'Shop', 'S015', 'F019', 65, 'Low'),
-('S026', 'Shop', 'S016', 'F020', 130, 'High'),
-('S027', 'Warehouse', 'W001', 'F013', 250, 'High'),
-('S028', 'Warehouse', 'W002', 'F014', 300, 'High'),
-('S029', 'Warehouse', 'W003', 'F015', 180, 'Medium'),
-('S030', 'Warehouse', 'W004', 'F016', 220, 'Medium'),
-('S031', 'Warehouse', 'W005', 'F017', 270, 'High'),
-('S032', 'Warehouse', 'W006', 'F018', 190, 'Medium'),
-('S033', 'Warehouse', 'W007', 'F019', 210, 'Medium'),
-('S034', 'Warehouse', 'W008', 'F020', 320, 'High'),
-('S035', 'Shop', 'S001', 'F015', 50, 'Low'),
-('S036', 'Shop', 'S003', 'F016', 60, 'Low'),
-('S037', 'Shop', 'S005', 'F013', 70, 'Medium'),
-('S038', 'Shop', 'S007', 'F014', 45, 'Low'),
-('S039', 'Warehouse', 'W001', 'F019', 150, 'Medium'),
-('S040', 'Warehouse', 'W003', 'F020', 180, 'Medium'),
-('S041', 'Warehouse', 'W005', 'F018', 200, 'High'),
-('S042', 'Warehouse', 'W007', 'F017', 160, 'Medium'),
-('S043', 'Shop', 'S013', 'F021', 40, 'Low'),
-('S044', 'Shop', 'S014', 'F022', 55, 'Medium'),
-('S045', 'Shop', 'S009', 'F023', 30, 'Low'),
-('S046', 'Shop', 'S015', 'F024', 65, 'Medium'),
-('S047', 'Warehouse', 'W006', 'F021', 150, 'Medium'),
-('S048', 'Warehouse', 'W007', 'F022', 200, 'High'),
-('S049', 'Warehouse', 'W001', 'F023', 120, 'Medium'),
-('S050', 'Warehouse', 'W008', 'F024', 180, 'Medium');
+('I001', 'Shop', 'S001', 'F001', 100, 'Medium'),
+('I002', 'Warehouse', 'W002', 'F002', 200, 'Medium'),
+('I003', 'Shop', 'S003', 'F003', 150, 'High'),
+('I004', 'Shop', 'S004', 'F004', 80, 'Medium'),
+('I005', 'Warehouse', 'W005', 'F005', 300, 'High'),
+('I006', 'Shop', 'S006', 'F006', 120, 'High'),
+('I007', 'Shop', 'S001', 'F002', 50, 'Low'),
+('I008', 'Warehouse', 'W002', 'F003', 180, 'Medium'),
+('I009', 'Shop', 'S003', 'F007', 90, 'Medium'),
+('I010', 'Warehouse', 'W005', 'F008', 250, 'High'),
+('I011', 'Shop', 'S004', 'F009', 110, 'High'),
+('I012', 'Shop', 'S006', 'F010', 70, 'Medium'),
+('I013', 'Warehouse', 'W002', 'F007', 200, 'Medium'),
+('I014', 'Shop', 'S001', 'F008', 60, 'Low'),
+('I015', 'Shop', 'S007', 'F011', 85, 'Low'),
+('I016', 'Warehouse', 'W008', 'F012', 400, 'High'),
+('I017', 'Shop', 'S007', 'F001', 120, 'Medium'),
+('I018', 'Shop', 'S008', 'F002', 65, 'Low'),
+('I019', 'Shop', 'S009', 'F013', 75, 'Medium'),
+('I020', 'Shop', 'S010', 'F014', 120, 'High'),
+('I021', 'Shop', 'S011', 'F015', 60, 'Low'),
+('I022', 'Shop', 'S012', 'F016', 90, 'Medium'),
+('I023', 'Shop', 'S013', 'F017', 110, 'High'),
+('I024', 'Shop', 'S014', 'F018', 85, 'Medium'),
+('I025', 'Shop', 'S015', 'F019', 65, 'Low'),
+('I026', 'Shop', 'S016', 'F020', 130, 'High'),
+('I027', 'Warehouse', 'W001', 'F013', 250, 'High'),
+('I028', 'Warehouse', 'W002', 'F014', 300, 'High'),
+('I029', 'Warehouse', 'W003', 'F015', 180, 'Medium'),
+('I030', 'Warehouse', 'W004', 'F016', 220, 'Medium'),
+('I031', 'Warehouse', 'W005', 'F017', 270, 'High'),
+('I032', 'Warehouse', 'W006', 'F018', 190, 'Medium'),
+('I033', 'Warehouse', 'W007', 'F019', 210, 'Medium'),
+('I034', 'Warehouse', 'W008', 'F020', 320, 'High'),
+('I035', 'Shop', 'S001', 'F015', 50, 'Low'),
+('I036', 'Shop', 'S003', 'F016', 60, 'Low'),
+('I037', 'Shop', 'S005', 'F013', 70, 'Medium'),
+('I038', 'Shop', 'S007', 'F014', 45, 'Low'),
+('I039', 'Warehouse', 'W001', 'F019', 150, 'Medium'),
+('I040', 'Warehouse', 'W003', 'F020', 180, 'Medium'),
+('I041', 'Warehouse', 'W005', 'F018', 200, 'High'),
+('I042', 'Warehouse', 'W007', 'F017', 160, 'Medium'),
+('I043', 'Shop', 'S013', 'F021', 40, 'Low'),
+('I044', 'Shop', 'S014', 'F022', 55, 'Medium'),
+('I045', 'Shop', 'S009', 'F023', 30, 'Low'),
+('I046', 'Shop', 'S015', 'F024', 65, 'Medium'),
+('I047', 'Warehouse', 'W006', 'F021', 150, 'Medium'),
+('I048', 'Warehouse', 'W007', 'F022', 200, 'High'),
+('I049', 'Warehouse', 'W001', 'F023', 120, 'Medium'),
+('I050', 'Warehouse', 'W008', 'F024', 180, 'Medium');
 
 CREATE TABLE `user` (
   `id` int NOT NULL,
@@ -337,9 +337,6 @@ ALTER TABLE `fruit`
   ADD KEY `source_city_id` (`source_city_id`),
   ADD KEY `idx_fruit_name` (`fruit_name`);
 
-ALTER TABLE `reserve`
-  ADD PRIMARY KEY (`reservation_id`),
-  ADD KEY `idx_reserve_shop` (`shop_id`);
 
 ALTER TABLE `shop`
   ADD PRIMARY KEY (`shop_id`),
@@ -352,15 +349,6 @@ ALTER TABLE `stock`
 ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `username` (`username`);
-
-ALTER TABLE `delivery`
-  ADD PRIMARY KEY (`delivery_id`),
-  ADD KEY `idx_delivery_reservation` (`reservation_id`),
-  ADD KEY `idx_delivery_fruit` (`fruit_id`),
-  ADD KEY `idx_delivery_shop` (`shop_id`),
-  ADD KEY `idx_delivery_warehouse` (`warehouse_id`),
-  ADD KEY `idx_delivery_status` (`status`),
-  ADD KEY `idx_delivery_date` (`delivery_date`);
 
 ALTER TABLE `warehouse`
   ADD PRIMARY KEY (`warehouse_id`),
@@ -384,17 +372,21 @@ ALTER TABLE `reserve`
   ADD CONSTRAINT `reserve_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE,
   ADD CONSTRAINT `reserve_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE CASCADE;
 
+ALTER TABLE `reserve`
+  ADD PRIMARY KEY (`reservation_id`),
+  ADD KEY `idx_reserve_shop` (`shop_id`);
+
+ALTER TABLE `delivery`
+  ADD PRIMARY KEY (`delivery_id`),
+  ADD KEY `idx_delivery_reference` (`reference_id`),
+  ADD KEY `idx_delivery_fruit` (`fruit_id`),
+  ADD KEY `idx_delivery_type` (`type`);
+
 ALTER TABLE `shop`
   ADD CONSTRAINT `shop_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE CASCADE;
 
 ALTER TABLE `stock`
   ADD CONSTRAINT `stock_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE;
-
-ALTER TABLE `delivery`
-  ADD CONSTRAINT `delivery_ibfk_1` FOREIGN KEY (`reservation_id`) REFERENCES `reserve` (`reservation_id`) ON DELETE SET NULL,
-  ADD CONSTRAINT `delivery_ibfk_2` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `delivery_ibfk_3` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `delivery_ibfk_4` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouse` (`warehouse_id`) ON DELETE CASCADE;
 
 ALTER TABLE `warehouse`
   ADD CONSTRAINT `warehouse_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE CASCADE;

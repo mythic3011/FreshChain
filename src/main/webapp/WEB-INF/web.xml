@@ -61,4 +61,12 @@
         <servlet-name>ReserveServlet</servlet-name>
         <url-pattern>/ReserveServlet</url-pattern>
     </servlet-mapping>
+    <servlet>
+        <servlet-name>ReserveReportServlet</servlet-name>
+        <servlet-class>ict.servlet.ReserveReportServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ReserveReportServlet</servlet-name>
+        <url-pattern>/reserveReport</url-pattern>
+    </servlet-mapping>
 </web-app>
