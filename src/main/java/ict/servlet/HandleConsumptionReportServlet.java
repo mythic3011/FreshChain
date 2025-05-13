@@ -11,7 +11,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -19,8 +18,6 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.List;
 
 @WebServlet(name = "HandleConsumptionReportServlet", urlPatterns = {"/consumptionReport"})
 public class HandleConsumptionReportServlet extends HttpServlet {
@@ -71,7 +68,7 @@ public class HandleConsumptionReportServlet extends HttpServlet {
     }
     
     private ArrayList<DeliveryBean> queryConsumptionRecords(String filterType, String filterValue, String season) {
-        ArrayList<DeliveryBean> allDeliveries = new ArrayList<>();
+        ArrayList<DeliveryBean> allDeliveries;
         try {
             allDeliveries = (ArrayList<DeliveryBean>) deliveryDB.getAllDeliveries();
         } catch (Exception e) {
@@ -89,7 +86,6 @@ public class HandleConsumptionReportServlet extends HttpServlet {
             boolean matchesFilter = true;
             boolean matchesSeason = true;
             
-            // Filter by location
             if (filterType != null && filterValue != null && !filterValue.trim().isEmpty()) {
                 String locationId = "";
                 
@@ -111,7 +107,6 @@ public class HandleConsumptionReportServlet extends HttpServlet {
                 }
             }
             
-            // Filter by season
             if (season != null && !"all".equals(season)) {
                 Timestamp deliveredTime = delivery.getDeliveredTime();
                 if (deliveredTime != null) {
@@ -132,7 +127,7 @@ public class HandleConsumptionReportServlet extends HttpServlet {
                     
                     matchesSeason = season.equals(deliverySeason);
                 } else {
-                    matchesSeason = false; // Not delivered yet
+                    matchesSeason = false;
                 }
             }
             
@@ -179,11 +174,9 @@ public class HandleConsumptionReportServlet extends HttpServlet {
         HashMap<String, Long> totalDeliveryTime = new HashMap<>();
         
         for (DeliveryBean delivery : deliveries) {
-            if (delivery.getDeliveredTime() != null && delivery.getDeliveredAt() != null) {
-                String fruitId = delivery.getFruitId();
+            if (delivery.getDeliveredTime() != null && delivery.getDeliveredAt() != null) {                String fruitId = delivery.getFruitId();
                 
                 long deliveryTimeMs = delivery.getDeliveredTime().getTime() - delivery.getDeliveredAt().getTime();
-                double deliveryTimeDays = deliveryTimeMs / (1000.0 * 60 * 60 * 24);
                 
                 if (fruitCount.containsKey(fruitId)) {
                     fruitCount.put(fruitId, fruitCount.get(fruitId) + 1);
@@ -199,7 +192,7 @@ public class HandleConsumptionReportServlet extends HttpServlet {
             int count = fruitCount.get(fruitId);
             long totalTime = totalDeliveryTime.get(fruitId);
             
-            double avgDeliveryTimeDays = (totalTime / count) / (1000.0 * 60 * 60 * 24);
+            double avgDeliveryTimeDays = ((double) totalTime / count) / (1000.0 * 60 * 60 * 24);
             double skuPerDay = 1.0 / avgDeliveryTimeDays;
             
             forecast.put(fruitId, skuPerDay);
@@ -231,7 +224,7 @@ public class HandleConsumptionReportServlet extends HttpServlet {
             line.append(delivery.getDeliveredAt()).append(",");
             line.append(delivery.getDeliveredTime() != null ? "Delivered" : "Delivering");
             
-            writer.println(line.toString());
+            writer.println(line);
         }
         
         writer.flush();

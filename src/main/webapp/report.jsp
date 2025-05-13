@@ -140,12 +140,10 @@
                     <i class="fas fa-chart-line text-green-600 mr-3"></i> Consumption Report
                   </h3>
                   <span class="bg-green-600 text-white text-xs px-2 py-1 rounded-full uppercase font-semibold tracking-wide">Seasonal</span>
-                </div>
-                <p class="text-gray-700 mb-6 h-20">
-                  Analyze consumption
-                </p>
-                <div class="flex justify-between items-center">
-                  <a href="consumptionRecord" class="inline-block px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow transition-all duration-200 font-medium">
+                </div>                <p class="text-gray-700 mb-6 h-20">
+                  Analyze consumption records for shops, cities, or countries across different seasons
+                </p><div class="flex justify-between items-center">
+                  <a href="consumptionReport" class="inline-block px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow transition-all duration-200 font-medium">
                     View Report
                   </a>
                   <div class="text-green-500 flex items-center">

@@ -14,6 +14,9 @@
     Map<String, String[]> storeMap = (Map<String, String[]>) request.getAttribute("storeMap");
     String message = (String) request.getAttribute("message");
 
+    if (stockList != null) {
+
+    }
     Map<String, List<StockBean>> groupedByShop = new LinkedHashMap<>();
     for (StockBean s : stockList) {
         groupedByShop.computeIfAbsent(s.getLocationId(), k -> new ArrayList<>()).add(s);

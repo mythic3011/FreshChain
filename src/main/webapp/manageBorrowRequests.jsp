@@ -166,7 +166,6 @@
 <body class="bg-gray-50 font-sans min-h-screen flex flex-col">
 <div class="flex-grow">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <!-- Page Header -->
         <div class="mb-8">
             <div
                     class="flex flex-col md:flex-row md:justify-between md:items-center"
@@ -193,17 +192,10 @@
                             <i class="fas fa-sync-alt mr-2"></i> Refresh Requests
                         </button>
                     </form>
-                    <a
-                            href="borrowFruit.jsp"
-                            class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow-md transition-all duration-200 flex items-center"
-                    >
-                        <i class="fas fa-plus mr-2"></i> New Request
-                    </a>
                 </div>
             </div>
         </div>
 
-        <!-- Quick Stats Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div class="bg-white rounded-xl shadow-md p-6">
                 <h3
@@ -319,7 +311,6 @@
             </div>
         </div>
 
-        <!-- Search & Filter -->
         <div class="bg-white p-4 rounded-lg shadow mb-6">
             <div class="flex flex-col md:flex-row justify-between gap-4">
                 <div class="relative flex-grow">
@@ -707,14 +698,7 @@
             </div>
         </div>
 
-        <!-- Footer Actions -->
         <div class="flex flex-wrap gap-4 justify-center mt-8">
-            <a
-                    href="borrowFruit.jsp"
-                    class="action-button bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center"
-            >
-                <i class="fas fa-plus mr-2"></i> New Borrow Request
-            </a>
             <a
                     href="viewOtherShopStocks.jsp"
                     class="action-button bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center"

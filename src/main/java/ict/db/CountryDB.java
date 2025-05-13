@@ -87,9 +87,7 @@ public class CountryDB {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    public void updateCountry(CountryBean country) {
+    }    public void updateCountry(CountryBean country) {
         String sql = "UPDATE country SET country_name = ? WHERE country_id = ?";
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -99,5 +97,23 @@ public class CountryDB {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    
+    public CountryBean getCountryById(String countryId) {
+        String sql = "SELECT * FROM country WHERE country_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, countryId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                CountryBean country = new CountryBean();
+                country.setCountryId(rs.getString("country_id"));
+                country.setCountryName(rs.getString("country_name"));
+                return country;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

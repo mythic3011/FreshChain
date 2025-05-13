@@ -73,4 +73,16 @@ public class WarehouseBean implements Serializable {
     public void setCountryId(String countryId) {
         this.countryId = countryId;
     }
+
+    @Override
+    public String toString() {
+        return "WarehouseBean{" +
+                "warehouseId='" + warehouseId + '\'' +
+                ", warehouseName='" + warehouseName + '\'' +
+                ", cityId='" + cityId + '\'' +
+                ", storeId='" + storeId + '\'' +
+                ", isCentral=" + isCentral +
+                ", countryId='" + countryId + '\'' +
+                '}';
+    }
 }

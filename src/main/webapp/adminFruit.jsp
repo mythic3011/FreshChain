@@ -73,7 +73,7 @@
             <p class="text-sm text-gray-500 mt-1">Manage fruits in the FreshChain supply chain system</p>
         </div>
         <div class="flex flex-wrap gap-3 mt-4 md:mt-0">
-            <a href="${pageContext.request.contextPath}/main.jsp"
+            <a href="${pageContext.request.contextPath}/AdminMain.jsp"
                class="flex items-center bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition-all duration-200">
                 <i class="fas fa-home mr-2"></i> Dashboard
             </a>
