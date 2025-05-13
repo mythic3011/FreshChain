@@ -7,9 +7,23 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
-CREATE DATABASE IF NOT EXISTS `itp4511_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Drop database if it exists and create a new one
+DROP DATABASE IF EXISTS `itp4511_db`;
+CREATE DATABASE IF NOT EXISTS `itp4511_db`;
 USE `itp4511_db`;
 
+-- Drop tables if they exist
+DROP TABLE IF EXISTS `borrow_requests`;
+DROP TABLE IF EXISTS `reserve`;
+DROP TABLE IF EXISTS `stock`;
+DROP TABLE IF EXISTS `fruit`;
+DROP TABLE IF EXISTS `shop`;
+DROP TABLE IF EXISTS `warehouse`;
+DROP TABLE IF EXISTS `city`;
+DROP TABLE IF EXISTS `country`;
+DROP TABLE IF EXISTS `user`;
+
+-- Create tables
 CREATE TABLE `borrow_requests` (
   `request_id` char(5) NOT NULL,
   `from_shop_id` char(5) NOT NULL,
@@ -47,7 +61,7 @@ CREATE TABLE `city` (
   `city_id` char(5) NOT NULL,
   `city_name` varchar(100) NOT NULL,
   `country_id` char(5) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ;
 
 INSERT INTO `city` (`city_id`, `city_name`, `country_id`) VALUES
 ('CT001', 'New York', 'C001'),
@@ -62,7 +76,7 @@ INSERT INTO `city` (`city_id`, `city_name`, `country_id`) VALUES
 CREATE TABLE `country` (
   `country_id` char(5) NOT NULL,
   `country_name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ;
 
 INSERT INTO `country` (`country_id`, `country_name`) VALUES
 ('C003', 'Australia'),
@@ -76,7 +90,7 @@ CREATE TABLE `fruit` (
   `fruit_id` char(5) NOT NULL,
   `fruit_name` varchar(100) NOT NULL,
   `source_city_id` char(5) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ;
 
 INSERT INTO `fruit` (`fruit_id`, `fruit_name`, `source_city_id`) VALUES
 ('F001', 'Apple', 'CT001'),
@@ -140,7 +154,7 @@ CREATE TABLE `shop` (
   `shop_id` char(5) NOT NULL,
   `shop_name` varchar(100) NOT NULL,
   `city_id` char(5) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ;
 
 INSERT INTO `shop` (`shop_id`, `shop_name`, `city_id`) VALUES
 ('L001', 'Downtown Market', 'CT001'),
@@ -263,14 +277,17 @@ INSERT INTO `user` (`id`, `username`, `password`, `role`, `store_id`, `warehouse
 (29, 'warehouseuser9', 'ware9pass', 'WarehouseStaff', NULL, 'W005', '2025-05-13 01:50:40'),
 (30, 'warehouseuser10', 'ware10pass', 'WarehouseStaff', NULL, 'W006', '2025-05-13 01:50:40'),
 (31, 'warehouseuser11', 'ware11pass', 'WarehouseStaff', NULL, 'W007', '2025-05-13 01:50:40'),
-(32, 'warehouseuser12', 'ware12pass', 'WarehouseStaff', NULL, 'W008', '2025-05-13 01:50:40');
+(32, 'warehouseuser12', 'ware12pass', 'WarehouseStaff', NULL, 'W008', '2025-05-13 01:50:40'),
+(33, 'warehouse', 'warehouse', 'WarehouseStaff', NULL, 'W009', '2025-05-13 01:50:40'),
+(34, 'admin', 'admin', 'Admin', NULL, NULL, '2025-05-13 01:50:40'),
+(35, 'shop', 'shop', 'StoreStaff', NULL, NULL, '2025-05-13 01:50:40');
 
 CREATE TABLE `warehouse` (
   `warehouse_id` char(5) NOT NULL,
   `warehouse_name` varchar(100) NOT NULL,
   `city_id` char(5) NOT NULL,
   `is_central` tinyint(1) DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ;
 
 INSERT INTO `warehouse` (`warehouse_id`, `warehouse_name`, `city_id`, `is_central`) VALUES
 ('W001', 'Central NY Warehouse', 'CT001', 1),
@@ -281,7 +298,6 @@ INSERT INTO `warehouse` (`warehouse_id`, `warehouse_name`, `city_id`, `is_centra
 ('W006', 'Tokyo Distribution Center', 'CT006', 0),
 ('W007', 'Rome Logistics Center', 'CT007', 1),
 ('W008', 'Bangkok Fruit Storage', 'CT008', 0);
-
 
 ALTER TABLE `borrow_requests`
   ADD PRIMARY KEY (`request_id`),
@@ -307,63 +323,59 @@ ALTER TABLE `fruit`
 
 ALTER TABLE `reserve`
   ADD PRIMARY KEY (`reservation_id`),
-  ADD KEY `fruit_id` (`fruit_id`),
-  ADD KEY `idx_reserve_status` (`status`),
-  ADD KEY `idx_reserve_date` (`reserve_date`),
   ADD KEY `idx_reserve_shop` (`shop_id`);
 
 ALTER TABLE `shop`
   ADD PRIMARY KEY (`shop_id`),
-  ADD KEY `idx_shop_name` (`shop_name`),
   ADD KEY `idx_shop_city` (`city_id`);
 
 ALTER TABLE `stock`
   ADD PRIMARY KEY (`stock_id`),
-  ADD KEY `idx_stock_location` (`location_type`,`location_id`),
   ADD KEY `idx_stock_fruit` (`fruit_id`);
 
 ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `username` (`username`),
-  ADD KEY `idx_user_role` (`role`),
-  ADD KEY `idx_user_store` (`store_id`),
-  ADD KEY `idx_user_warehouse` (`warehouse_id`);
+  ADD UNIQUE KEY `username` (`username`);
 
 ALTER TABLE `warehouse`
   ADD PRIMARY KEY (`warehouse_id`),
-  ADD KEY `idx_warehouse_name` (`warehouse_name`),
   ADD KEY `idx_warehouse_city` (`city_id`);
 
-
 ALTER TABLE `user`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
-
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 ALTER TABLE `borrow_requests`
-  ADD CONSTRAINT `borrow_requests_ibfk_1` FOREIGN KEY (`from_shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  ADD CONSTRAINT `borrow_requests_ibfk_2` FOREIGN KEY (`to_shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  ADD CONSTRAINT `borrow_requests_ibfk_3` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `borrow_requests_ibfk_1` FOREIGN KEY (`from_shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `borrow_requests_ibfk_2` FOREIGN KEY (`to_shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `borrow_requests_ibfk_3` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE;
 
 ALTER TABLE `city`
-  ADD CONSTRAINT `city_ibfk_1` FOREIGN KEY (`country_id`) REFERENCES `country` (`country_id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `city_ibfk_1` FOREIGN KEY (`country_id`) REFERENCES `country` (`country_id`) ON DELETE CASCADE;
 
 ALTER TABLE `fruit`
-  ADD CONSTRAINT `fruit_ibfk_1` FOREIGN KEY (`source_city_id`) REFERENCES `city` (`city_id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `fruit_ibfk_1` FOREIGN KEY (`source_city_id`) REFERENCES `city` (`city_id`) ON DELETE CASCADE;
 
 ALTER TABLE `reserve`
-  ADD CONSTRAINT `reserve_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  ADD CONSTRAINT `reserve_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `reserve_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `reserve_ibfk_2` FOREIGN KEY (`shop_id`) REFERENCES `shop` (`shop_id`) ON DELETE CASCADE;
 
 ALTER TABLE `shop`
-  ADD CONSTRAINT `shop_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `shop_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE CASCADE;
 
 ALTER TABLE `stock`
-  ADD CONSTRAINT `stock_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE `user`
-  ADD CONSTRAINT `user_ibfk_1` FOREIGN KEY (`store_id`) REFERENCES `shop` (`shop_id`) ON DELETE SET NULL ON UPDATE CASCADE,
-  ADD CONSTRAINT `user_ibfk_2` FOREIGN KEY (`warehouse_id`) REFERENCES `warehouse` (`warehouse_id`) ON DELETE SET NULL ON UPDATE CASCADE;
+  ADD CONSTRAINT `stock_ibfk_1` FOREIGN KEY (`fruit_id`) REFERENCES `fruit` (`fruit_id`) ON DELETE CASCADE;
 
 ALTER TABLE `warehouse`
-  ADD CONSTRAINT `warehouse_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  ADD CONSTRAINT `warehouse_ibfk_1` FOREIGN KEY (`city_id`) REFERENCES `city` (`city_id`) ON DELETE CASCADE;
+
+-- Additional mock data for warehouses
+INSERT INTO `warehouse` (`warehouse_id`, `warehouse_name`, `city_id`, `is_central`) VALUES
+('W009', 'New York Secondary Warehouse', 'CT001', 0),
+('W010', 'Los Angeles Central Hub', 'CT002', 1);
+
+-- Additional mock data for users with requested credentials
+INSERT INTO `user` (`id`, `username`, `password`, `role`, `store_id`, `warehouse_id`, `created_at`) VALUES
+(36, 'bigwarhouse', 'bigwarhouse', 'WarehouseStaff', NULL, 'W001', CURRENT_TIMESTAMP),
+(37, 'warhouse', 'warhouse', 'WarehouseStaff', NULL, 'W002', CURRENT_TIMESTAMP);
+
 COMMIT;

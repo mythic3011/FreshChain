@@ -1,12 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ict.servlet;
-
-/**
- * @author denys
- */
 
 import ict.bean.StockBean;
 import ict.db.StockDB;
@@ -55,7 +47,6 @@ public class StockServlet extends HttpServlet {
         ArrayList<StockBean> stocks = db.getStocksByLocation(locationId);
         req.setAttribute("stocks", stocks);
 
-        // ✅ Forward to updated JSP name
         req.getRequestDispatcher("storeStock.jsp").forward(req, res);
     }
 

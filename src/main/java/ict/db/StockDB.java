@@ -106,10 +106,12 @@ public class StockDB {
 
     public ArrayList<StockBean> getStocksByLocation(String locationId) {
         ArrayList<StockBean> stocks = new ArrayList<>();
-        String sql = "SELECT * FROM stock WHERE location_id = ?";
+        String sql = locationId.equals("all") ? "SELECT * FROM stock" : "SELECT * FROM stock WHERE location_id = ?";
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, locationId);
+            if (!locationId.equals("all")) {
+                ps.setString(1, locationId);
+            }
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 StockBean stock = new StockBean();
@@ -323,7 +325,7 @@ public class StockDB {
                 "SELECT co.country_id, co.country_name, f.fruit_id, f.fruit_name, SUM(x.quantity) AS total_need " +
                         "FROM ( " +
                         "SELECT r.fruit_id, s.city_id, r.quantity " +
-                        "FROM reservation r " +
+                        "FROM reserve r " +
                         "JOIN shop s ON r.shop_id = s.shop_id " +
                         "WHERE r.status = 'Pending' " +
                         "UNION ALL " +

@@ -20,6 +20,15 @@ public class StockBean implements Serializable {
     public StockBean() {
     }
 
+    public StockBean(String fruitId, String stockId, String locationType, String locationId, int quantity, String level) {
+        this.fruitId = fruitId;
+        this.stockId = stockId;
+        this.locationType = locationType;
+        this.locationId = locationId;
+        this.quantity = quantity;
+        this.level = level;
+    }
+
     public String getStockId() {
         return stockId;
     }
@@ -69,4 +78,8 @@ public class StockBean implements Serializable {
     }
 
 
+    @Override
+    public String toString() {
+        return "StockBean{" + "stockId='" + stockId + '\'' + ", locationType='" + locationType + '\'' + ", locationId='" + locationId + '\'' + ", fruitId='" + fruitId + '\'' + ", quantity=" + quantity + ", level='" + level + '\'' + '}';
+    }
 }

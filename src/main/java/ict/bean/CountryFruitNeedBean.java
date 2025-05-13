@@ -17,6 +17,22 @@ public class CountryFruitNeedBean implements Serializable {
     private String fruitName;
     private int quantity;
 
+    public CountryFruitNeedBean() {
+    }
+
+    public CountryFruitNeedBean(String fruitName, String countryId, String countryName, String fruitId, int quantity) {
+        this.fruitName = fruitName;
+        this.countryId = countryId;
+        this.countryName = countryName;
+        this.fruitId = fruitId;
+        this.quantity = quantity;
+    }
+
+    @Override
+    public String toString() {
+        return "CountryFruitNeedBean{" + "countryId='" + countryId + '\'' + ", countryName='" + countryName + '\'' + ", fruitId='" + fruitId + '\'' + ", fruitName='" + fruitName + '\'' + ", quantity=" + quantity + '}';
+    }
+
     public String getCountryId() {
         return countryId;
     }

@@ -4,10 +4,6 @@
  */
 package ict.servlet;
 
-/**
- * @author denys
- */
-
 import ict.bean.FruitLocationBean;
 import ict.db.FruitDB;
 

@@ -32,7 +32,6 @@ public class OtherShopStockServlet extends HttpServlet {
         String dbUser = getServletContext().getInitParameter("dbUser");
         String dbPassword = getServletContext().getInitParameter("dbPassword");
 
-
         stockDB = new StockDB(dburl, dbUser, dbPassword);
         shopDB = new ShopDB(dburl, dbUser, dbPassword);
     }

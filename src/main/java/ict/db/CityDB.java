@@ -113,4 +113,17 @@ public class CityDB {
             e.printStackTrace();
         }
     }
+
+    public void updateCity(CityBean city) {
+        String sql = "UPDATE city SET city_name = ?, country_id = ? WHERE city_id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, city.getCityName());
+            ps.setString(2, city.getCountryId());
+            ps.setString(3, city.getCityId());
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

@@ -11,9 +11,11 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.stream.Collectors;
 
 @WebServlet(name = "HandleCityServlet", urlPatterns = {"/city"})
 public class HandleCityServlet extends HttpServlet {
@@ -30,28 +32,33 @@ public class HandleCityServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         String action = req.getParameter("action");
         String countryId = req.getParameter("countryId");
 
         if (action == null) {
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
-            
+            ArrayList<CityBean> cities;
+
             if (countryId != null && !countryId.isEmpty()) {
-                ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(countryId);
-                req.setAttribute("cities", cities);
+                cities = cityDb.getCitiesByCountryId(countryId);
                 req.setAttribute("filterCountryId", countryId);
             } else {
-                ArrayList<CityBean> cities = cityDb.getAllCities();
-                req.setAttribute("cities", cities);
+                cities = cityDb.getAllCities();
             }
-            
+
+            String search = req.getParameter("search");
+            if (search != null && !search.isEmpty()) {
+                final String searchLower = search.toLowerCase();
+                cities = cities.stream().filter(c -> c.getCityId().toLowerCase().contains(searchLower) || c.getCityName().toLowerCase().contains(searchLower)).collect(Collectors.toCollection(ArrayList::new));
+            }
+
             HashMap<String, String> countryMap = new HashMap<>();
             for (CountryBean country : countries) {
                 countryMap.put(country.getCountryId(), country.getCountryName());
             }
-            
+
+            req.setAttribute("cities", cities);
             req.setAttribute("countryMap", countryMap);
             req.getRequestDispatcher("/cityManagement.jsp").forward(req, res);
         } else if (action.equals("add")) {
@@ -60,79 +67,104 @@ public class HandleCityServlet extends HttpServlet {
             req.getRequestDispatcher("/addCity.jsp").forward(req, res);
         } else if (action.equals("edit")) {
             String cityId = req.getParameter("id");
-            CityBean city = cityDb.getAllCities()
-                    .stream()
-                    .filter(c -> c.getCityId().equals(cityId))
-                    .findFirst()
-                    .orElse(null);
+            CityBean city = cityDb.getAllCities().stream().filter(c -> c.getCityId().equals(cityId)).findFirst().orElse(null);
             req.setAttribute("editCity", city);
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
             req.setAttribute("countries", countries);
-            HttpSession session = req.getSession();
-            session.setAttribute("editCityId", city.getCityId());
-            session.setAttribute("editCityName", city.getCityName());
-            session.setAttribute("editCityCountryId", city.getCountryId());
             req.getRequestDispatcher("/editCity.jsp").forward(req, res);
-        } else if (action.equals("delete")) {
-            String delCityId = req.getParameter("id");
-            cityDb.deleteCity(delCityId);
-            res.sendRedirect("city");
         }
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         String action = req.getParameter("action");
+        HttpSession session = req.getSession();
 
         if (action.equals("selectCountry")) {
             String countryId = req.getParameter("countryId");
-            HttpSession session = req.getSession();
             session.setAttribute("newCityCountryId", countryId);
             req.setAttribute("step", "cityDetails");
-            ArrayList<CountryBean> countries = countryDb.getAllCountries();
-            req.setAttribute("countries", countries);
-            RequestDispatcher dispatcher = req.getRequestDispatcher("addCity.jsp");
-            dispatcher.forward(req, res);
+            req.getRequestDispatcher("/addCity.jsp").forward(req, res);
         } else if (action.equals("createCity")) {
-            HttpSession session = req.getSession();
-            String countryId = (String) session.getAttribute("newCityCountryId");
+            String countryId = req.getParameter("countryId");
+            if (countryId == null || countryId.isEmpty()) {
+                countryId = (String) session.getAttribute("newCityCountryId");
+            }
+            String cityName = req.getParameter("cityName");
+
+            if (countryId != null && cityName != null) {
+                String baseId = cityName.length() >= 3 ? cityName.substring(0, 3).toUpperCase() : cityName.toUpperCase();
+                ArrayList<CityBean> existingCities = cityDb.getAllCities();
+                String cityId = baseId;
+                int suffix = 1;
+
+                while (true) {
+                    boolean idExists = false;
+                    for (CityBean c : existingCities) {
+                        if (c.getCityId().equals(cityId)) {
+                            idExists = true;
+                            break;
+                        }
+                    }
+                    if (!idExists) {
+                        break;
+                    }
+                    cityId = baseId + suffix;
+                    suffix++;
+                }
+
+                CityBean city = new CityBean();
+                city.setCityId(cityId);
+                city.setCityName(cityName);
+                city.setCountryId(countryId);
+
+                cityDb.addCity(city);
+                session.removeAttribute("newCityCountryId");
+                res.sendRedirect("city");
+            } else {
+                req.setAttribute("error", "Missing required information for city creation.");
+                req.setAttribute("step", "cityDetails");
+                req.getRequestDispatcher("/addCity.jsp").forward(req, res);
+            }
+        } else if (action.equals("selectCountry-edit")) {
             String cityId = req.getParameter("cityId");
             String cityName = req.getParameter("cityName");
-
-            CityBean city = new CityBean();
-            city.setCityId(cityId);
-            city.setCityName(cityName);
-            city.setCountryId(countryId);
-
-            cityDb.addCity(city);
-            session.removeAttribute("newCityCountryId");
-            res.sendRedirect("city");
-        } else if (action.equals("selectCountry-edit")) {
             String countryId = req.getParameter("countryId");
-            HttpSession session = req.getSession();
+            session.setAttribute("editCityId", cityId);
+            session.setAttribute("editCityName", cityName);
             session.setAttribute("editCityCountryId", countryId);
             req.setAttribute("step", "cityDetails");
-            ArrayList<CountryBean> countries = countryDb.getAllCountries();
-            req.setAttribute("countries", countries);
-            RequestDispatcher dispatcher = req.getRequestDispatcher("editCity.jsp");
-            dispatcher.forward(req, res);
+            req.getRequestDispatcher("/editCity.jsp").forward(req, res);
         } else if (action.equals("updateCity")) {
-            HttpSession session = req.getSession();
-            String cityId = (String) session.getAttribute("editCityId");
+            String cityId = req.getParameter("cityId");
+            if (cityId == null || cityId.isEmpty()) {
+                cityId = (String) session.getAttribute("editCityId");
+            }
             String cityName = req.getParameter("cityName");
-            String countryId = (String) session.getAttribute("editCityCountryId");
+            String countryId = req.getParameter("countryId");
+            if (countryId == null || countryId.isEmpty()) {
+                countryId = (String) session.getAttribute("editCityCountryId");
+            }
 
-            CityBean city = new CityBean();
-            city.setCityId(cityId);
-            city.setCityName(cityName);
-            city.setCountryId(countryId);
+            if (cityId != null && cityName != null && countryId != null) {
+                CityBean city = new CityBean();
+                city.setCityId(cityId);
+                city.setCityName(cityName);
+                city.setCountryId(countryId);
 
-            // TODO: Implement updateCity method in CityDB
-            // cityDb.updateCity(city);
-            session.removeAttribute("editCityId");
-            session.removeAttribute("editCityName");
-            session.removeAttribute("editCityCountryId");
+                cityDb.updateCity(city);
+                session.removeAttribute("editCityId");
+                session.removeAttribute("editCityName");
+                session.removeAttribute("editCityCountryId");
+                res.sendRedirect("city");
+            } else {
+                req.setAttribute("error", "Missing required information for city update.");
+                req.setAttribute("step", "cityDetails");
+                req.getRequestDispatcher("/editCity.jsp").forward(req, res);
+            }
+        } else if (action.equals("delete")) {
+            String cityId = req.getParameter("id");
+            cityDb.deleteCity(cityId);
             res.sendRedirect("city");
         }
     }

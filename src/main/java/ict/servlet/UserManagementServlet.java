@@ -10,8 +10,10 @@ import ict.db.CityDB;
 import ict.db.ShopDB;
 import ict.db.UserDB;
 import ict.db.WarehouseDB;
+
 import java.io.IOException;
 import java.util.ArrayList;
+
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -73,7 +75,7 @@ public class UserManagementServlet extends HttpServlet {
         }
     }
 
-        protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String action = request.getParameter("action");
         if (action.equals("delete")) {
@@ -110,7 +112,7 @@ public class UserManagementServlet extends HttpServlet {
                 user.setStore_id(null);
                 user.setWarehouse_id(null);
                 boolean success = userDb.addUser(user);
-                
+
                 if (success) {
                     response.sendRedirect("user");
                 } else {
@@ -198,18 +200,18 @@ public class UserManagementServlet extends HttpServlet {
             String username = request.getParameter("username");
             String password = request.getParameter("password");
             String role = request.getParameter("role");
-            
+
             HttpSession session = request.getSession();
             session.setAttribute("editUserUsername", username);
             session.setAttribute("editUserPassword", password);
             session.setAttribute("editUserRole", role);
-            
+
             UserBean user = new UserBean();
             user.setUsername(username);
             user.setPassword(password);
             user.setRole(role);
             request.setAttribute("user", user);
-            
+
             if (!role.equals("Admin")) {
                 ArrayList<CountryBean> countries = countryDb.getAllCountries();
                 request.setAttribute("countries", countries);
@@ -238,13 +240,13 @@ public class UserManagementServlet extends HttpServlet {
             String countryId = request.getParameter("countryId");
             HttpSession session = request.getSession();
             session.setAttribute("editUserCountryId", countryId);
-            
+
             UserBean user = new UserBean();
-            user.setUsername((String)session.getAttribute("editUserUsername"));
-            user.setPassword((String)session.getAttribute("editUserPassword"));
-            user.setRole((String)session.getAttribute("editUserRole"));
+            user.setUsername((String) session.getAttribute("editUserUsername"));
+            user.setPassword((String) session.getAttribute("editUserPassword"));
+            user.setRole((String) session.getAttribute("editUserRole"));
             request.setAttribute("user", user);
-            
+
             ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(countryId);
             request.setAttribute("cities", cities);
             request.setAttribute("step", "city");
@@ -254,13 +256,13 @@ public class UserManagementServlet extends HttpServlet {
             String cityId = request.getParameter("cityId");
             HttpSession session = request.getSession();
             session.setAttribute("editUserCityId", cityId);
-            
+
             UserBean user = new UserBean();
-            user.setUsername((String)session.getAttribute("editUserUsername"));
-            user.setPassword((String)session.getAttribute("editUserPassword"));
-            user.setRole((String)session.getAttribute("editUserRole"));
+            user.setUsername((String) session.getAttribute("editUserUsername"));
+            user.setPassword((String) session.getAttribute("editUserPassword"));
+            user.setRole((String) session.getAttribute("editUserRole"));
             request.setAttribute("user", user);
-            
+
             String role = (String) session.getAttribute("editUserRole");
             if (role.equals("StoreStaff")) {
                 ArrayList<ShopBean> locations = shopDb.getShopsByCityId(cityId);

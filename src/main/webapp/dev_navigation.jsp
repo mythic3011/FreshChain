@@ -129,6 +129,25 @@
                 Requests</a
               >
             </li>
+            <li>
+              <a href="warehouse" class="text-yellow-600 hover:underline"
+                ><i class="fas fa-building mr-2"></i>Warehouse Management</a
+              >
+            </li>
+            <li>
+              <a
+                href="warehouse?action=add"
+                class="text-yellow-600 hover:underline"
+                ><i class="fas fa-plus-circle mr-2"></i>Add New Warehouse</a
+              >
+            </li>
+            <li>
+              <a
+                href="warehouseManagement.jsp"
+                class="text-yellow-600 hover:underline"
+                ><i class="fas fa-cubes mr-2"></i>View All Warehouses</a
+              >
+            </li>
           </ul>
         </div>
       </div>

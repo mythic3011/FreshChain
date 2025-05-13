@@ -6,28 +6,24 @@ package ict.bean;
 
 import java.io.Serializable;
 
-/**
- *
- * @author denys
- */
-import java.io.Serializable;
-
 public class WarehouseBean implements Serializable {
     private String warehouseId;
     private String warehouseName;
     private String cityId;
     private String storeId;
     private boolean isCentral;
+    private String countryId;
 
     public WarehouseBean() {
     }
 
-    public WarehouseBean(String warehouseId, String warehouseName, String cityId, String storeId, boolean isCentral) {
+    public WarehouseBean(String storeId, String warehouseId, String warehouseName, String cityId, boolean isCentral, String countryId) {
+        this.storeId = storeId;
         this.warehouseId = warehouseId;
         this.warehouseName = warehouseName;
         this.cityId = cityId;
-        this.storeId = storeId;
         this.isCentral = isCentral;
+        this.countryId = countryId;
     }
 
     public String getWarehouseId() {
@@ -68,5 +64,13 @@ public class WarehouseBean implements Serializable {
 
     public void setCentral(boolean central) {
         isCentral = central;
+    }
+
+    public String getCountryId() {
+        return countryId;
+    }
+
+    public void setCountryId(String countryId) {
+        this.countryId = countryId;
     }
 }

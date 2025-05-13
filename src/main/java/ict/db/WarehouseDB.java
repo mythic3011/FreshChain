@@ -117,4 +117,35 @@ public class WarehouseDB {
         }
         return null;
     }
+
+    public boolean updateWarehouse(WarehouseBean warehouse) {
+        String sql = "UPDATE warehouse SET warehouse_name = ?, city_id = ?, is_central = ? WHERE warehouse_id = ?";
+        try {
+            Connection conn = getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, warehouse.getWarehouseName());
+            pstmt.setString(2, warehouse.getCityId());
+            pstmt.setBoolean(3, warehouse.isCentral());
+            pstmt.setString(4, warehouse.getWarehouseId());
+            int count = pstmt.executeUpdate();
+            return count > 0;
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean deleteWarehouse(String warehouseId) {
+        String sql = "DELETE FROM warehouse WHERE warehouse_id = ?";
+        try {
+            Connection conn = getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, warehouseId);
+            int count = pstmt.executeUpdate();
+            return count > 0;
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

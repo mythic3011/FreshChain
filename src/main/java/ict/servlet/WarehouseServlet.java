@@ -29,10 +29,9 @@ public class WarehouseServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        String dburl = getServletContext().getInitParameter("dburl");
-        String dbuser = getServletContext().getInitParameter("dbuser");
-        String dbpass = getServletContext().getInitParameter("dbpassword");
-
+        String dburl = getServletContext().getInitParameter("dbUrl");
+        String dbuser = getServletContext().getInitParameter("dbUser");
+        String dbpass = getServletContext().getInitParameter("dbPassword");
         db = new StockDB(dburl, dbuser, dbpass);
     }
 
@@ -47,7 +46,6 @@ public class WarehouseServlet extends HttpServlet {
             return;
         }
 
-        // Load data by default on GET
         loadDataAndForward(request, response);
     }
 
@@ -65,7 +63,6 @@ public class WarehouseServlet extends HttpServlet {
         String action = request.getParameter("action");
 
         if ("checkin".equals(action)) {
-            // Read form input and create StockBean
             StockBean stock = new StockBean();
             stock.setStockId(request.getParameter("stockId"));
             stock.setLocationType(request.getParameter("locationType"));
@@ -76,7 +73,12 @@ public class WarehouseServlet extends HttpServlet {
                 int quantity = Integer.parseInt(request.getParameter("quantity"));
                 stock.setQuantity(quantity);
 
-                db.updateStock(stock);
+                StockBean existingStock = db.getStockById(stock.getStockId());
+                if (existingStock != null) {
+                    db.updateStock(stock);
+                } else {
+                    db.addStock(stock);
+                }
             } catch (NumberFormatException e) {
                 request.setAttribute("error", "Invalid quantity format");
             }

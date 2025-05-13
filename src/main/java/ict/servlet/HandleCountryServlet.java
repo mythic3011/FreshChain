@@ -7,8 +7,10 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 @WebServlet(name = "HandleCountryServlet", urlPatterns = {"/country"})
 public class HandleCountryServlet extends HttpServlet {
@@ -23,8 +25,7 @@ public class HandleCountryServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         String action = req.getParameter("action");
 
         if (action == null) {
@@ -33,38 +34,34 @@ public class HandleCountryServlet extends HttpServlet {
             req.getRequestDispatcher("/addCountry.jsp").forward(req, res);
         } else if (action.equals("edit")) {
             String countryId = req.getParameter("id");
-            CountryBean country = db.getAllCountries()
-                    .stream()
-                    .filter(c -> c.getCountryId().equals(countryId))
-                    .findFirst()
-                    .orElse(null);
+            CountryBean country = db.getAllCountries().stream().filter(c -> c.getCountryId().equals(countryId)).findFirst().orElse(null);
             req.setAttribute("editCountry", country);
             req.getRequestDispatcher("/editCountry.jsp").forward(req, res);
-        } else if (action.equals("delete")) {
-            String countryId = req.getParameter("id");
-            db.deleteCountry(countryId);
-            res.sendRedirect("country");
         }
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         String action = req.getParameter("action");
         String countryName = req.getParameter("countryName");
 
         CountryBean country = new CountryBean();
         if (action.equals("create")) {
-            // Generate a new ID by finding the highest existing ID and incrementing it
             ArrayList<CountryBean> countries = db.getAllCountries();
-            String newId = "1";
+            String newId = "C001";
+
             if (!countries.isEmpty()) {
-                int maxId = countries.stream()
-                        .mapToInt(c -> Integer.parseInt(c.getCountryId()))
-                        .max()
-                        .orElse(0);
-                newId = String.valueOf(maxId + 1);
+                String lastId = countries.stream().map(CountryBean::getCountryId).max((id1, id2) -> {
+                    int num1 = Integer.parseInt(id1.replaceAll("\\D", ""));
+                    int num2 = Integer.parseInt(id2.replaceAll("\\D", ""));
+                    return Integer.compare(num1, num2);
+                }).orElse("C000");
+                String prefix = lastId.replaceAll("\\d.*", "");
+                if (prefix.isEmpty()) prefix = "C";
+                int numValue = Integer.parseInt(lastId.replaceAll("\\D", "")) + 1;
+                newId = prefix + String.format("%03d", numValue);
             }
+
             country.setCountryId(newId);
             country.setCountryName(countryName);
             db.addCountry(country);
@@ -73,14 +70,20 @@ public class HandleCountryServlet extends HttpServlet {
             country.setCountryId(countryId);
             country.setCountryName(countryName);
             db.updateCountry(country);
+        } else if (action.equals("delete")) {
+            String countryId = req.getParameter("id");
+            db.deleteCountry(countryId);
         }
 
         res.sendRedirect("country");
     }
 
-    private void listCountries(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+    private void listCountries(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         ArrayList<CountryBean> countries = db.getAllCountries();
+        String search = req.getParameter("search");
+        if (search != null && !search.isEmpty()) {
+            countries = countries.stream().filter(c -> c.getCountryId().toLowerCase().contains(search.toLowerCase()) || c.getCountryName().toLowerCase().contains(search.toLowerCase())).collect(Collectors.toCollection(ArrayList::new));
+        }
         req.setAttribute("countries", countries);
         req.getRequestDispatcher("/countryManagement.jsp").forward(req, res);
     }

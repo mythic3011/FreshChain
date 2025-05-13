@@ -46,7 +46,6 @@ public class ViewAllBorrowRequestsServlet extends HttpServlet {
         }
 
         List<BorrowRequestBean> requests = stockDB.getBorrowRequestsByShopId(shopId);
-
         List<BorrowRequestBean> sent = new ArrayList<>();
         List<BorrowRequestBean> received = new ArrayList<>();
 

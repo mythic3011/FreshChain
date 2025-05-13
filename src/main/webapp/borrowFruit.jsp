@@ -25,42 +25,62 @@
     <title>Borrow Fruits</title>
     <jsp:include page="common/header.jsp"></jsp:include>
 </head>
-<body class="bg-gray-100 font-sans min-h-screen flex flex-col">
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col">
 <div class="container mx-auto px-4 py-8 flex-grow">
-    <h2 class="text-2xl font-bold mb-6 text-center">🍎 Borrow Fruits from Same City Shops</h2>
+    <div class="flex flex-col items-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 flex items-center">
+            <i class="fas fa-apple-alt mr-3 text-green-600"></i> Borrow Fruits from Same City Shops
+        </h2>
+        <p class="text-gray-500 text-sm mt-2">Request fruits from other shops in your city</p>
+    </div>
 
     <% if (message != null) { %>
-    <div class="text-green-600 font-bold mb-4 text-center"><%= message %>
+    <div class="bg-green-100 text-green-700 p-4 rounded-lg mb-6 text-center shadow-sm">
+        <%= message %>
     </div>
     <% } %>
 
-    <form method="post" action="borrowFruit" class="bg-white p-6 rounded-lg shadow-md mb-8 max-w-md mx-auto">
-        <div class="mb-4">
-            <label class="block text-gray-700 mb-1">Fruit ID:</label>
-            <input type="text" name="fruitId" required
-                   class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8 max-w-md mx-auto">
+        <div class="flex items-center mb-4">
+            <i class="fas fa-exchange-alt text-green-600 text-xl mr-3"></i>
+            <h3 class="text-xl font-semibold text-gray-800">Borrow Request Form</h3>
         </div>
-        <div class="mb-4">
-            <label class="block text-gray-700 mb-1">Quantity:</label>
-            <input type="number" name="quantity" min="1" required
-                   class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+        <form method="post" action="borrowFruit" class="flex flex-col">
+            <div class="mb-4">
+                <label class="block text-gray-700 font-medium mb-2">Fruit ID:</label>
+                <div class="relative">
+                    <i class="fas fa-tag absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" name="fruitId" required
+                           class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"/>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-medium mb-2">Quantity:</label>
+                <div class="relative">
+                    <i class="fas fa-box absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="number" name="quantity" min="1" required
+                           class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"/>
+                </div>
+            </div>
+            <input type="submit" value="Submit Borrow Request"
+                   class="w-full px-4 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 cursor-pointer transition-colors shadow-sm mt-4"/>
+        </form>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+        <div class="flex items-center mb-4">
+            <i class="fas fa-warehouse text-blue-600 text-xl mr-3"></i>
+            <h3 class="text-xl font-semibold text-gray-800">Available Stock from Other Shops in Same City</h3>
         </div>
-        <input type="submit" value="Submit Borrow Request"
-               class="w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 cursor-pointer"/>
-    </form>
-
-    <h3 class="text-xl font-semibold mb-4 text-gray-800 text-center">Available Stock from Other Shops in Same City</h3>
-
-    <div class="bg-white p-4 rounded-lg shadow-md overflow-x-auto">
         <table class="min-w-full">
             <thead>
             <tr class="bg-blue-600 text-white">
-                <th class="px-4 py-2 text-center">Fruit ID</th>
-                <th class="px-4 py-2 text-center">Fruit Name</th>
-                <th class="px-4 py-2 text-center">Quantity</th>
-                <th class="px-4 py-2 text-center">Store ID</th>
-                <th class="px-4 py-2 text-center">City</th>
-                <th class="px-4 py-2 text-center">Country</th>
+                <th class="px-4 py-3 text-center font-semibold">Fruit ID</th>
+                <th class="px-4 py-3 text-center font-semibold">Fruit Name</th>
+                <th class="px-4 py-3 text-center font-semibold">Quantity</th>
+                <th class="px-4 py-3 text-center font-semibold">Store ID</th>
+                <th class="px-4 py-3 text-center font-semibold">City</th>
+                <th class="px-4 py-3 text-center font-semibold">Country</th>
             </tr>
             </thead>
             <tbody>
@@ -76,25 +96,30 @@
                 </td>
             </tr>
             <% for (StockBean s : items) { %>
-            <tr class="border-b">
-                <td class="px-4 py-2 text-center"><%= s.getFruitId() %>
+            <tr class="border-b hover:bg-gray-50 transition-colors">
+                <td class="px-4 py-3 text-center"><%= s.getFruitId() %>
                 </td>
-                <td class="px-4 py-2 text-center"><%= fruitMap.get(s.getFruitId()) %>
+                <td class="px-4 py-3 text-center"><%= fruitMap.get(s.getFruitId()) %>
                 </td>
-                <td class="px-4 py-2 text-center"><%= s.getQuantity() %>
+                <td class="px-4 py-3 text-center"><%= s.getQuantity() %>
                 </td>
-                <td class="px-4 py-2 text-center"><%= s.getLocationId() %>
+                <td class="px-4 py-3 text-center"><%= s.getLocationId() %>
                 </td>
-                <td class="px-4 py-2 text-center"><%= storeInfo[1] %>
+                <td class="px-4 py-3 text-center"><%= storeInfo[1] %>
                 </td>
-                <td class="px-4 py-2 text-center"><%= storeInfo[2] %>
+                <td class="px-4 py-3 text-center"><%= storeInfo[2] %>
                 </td>
             </tr>
             <% }
             }
             } else { %>
             <tr>
-                <td colspan="6" class="px-4 py-2 text-center text-gray-600">No stock available from other shops.</td>
+                <td colspan="6" class="px-4 py-6 text-center text-gray-500">
+                    <div class="flex flex-col items-center justify-center">
+                        <i class="fas fa-box-open text-3xl mb-2"></i>
+                        <p>No stock available from other shops.</p>
+                    </div>
+                </td>
             </tr>
             <% } %>
             </tbody>

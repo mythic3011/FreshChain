@@ -1,5 +1,3 @@
-<%-- Document : CreateReservation Created on : Apr 24, 2025, 6:55:35 PM Author :
-denys --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" %>
 <%@ page session="true" %>
 <% String shopId = (String)

@@ -18,6 +18,18 @@ public class CountryFruitStockBean implements Serializable {
     private int quantity;
     private String level;
 
+    public CountryFruitStockBean() {
+    }
+
+    public CountryFruitStockBean(int quantity, String countryId, String countryName, String fruitId, String fruitName, String level) {
+        this.quantity = quantity;
+        this.countryId = countryId;
+        this.countryName = countryName;
+        this.fruitId = fruitId;
+        this.fruitName = fruitName;
+        this.level = level;
+    }
+
     public String getCountryId() {
         return countryId;
     }
@@ -64,5 +76,17 @@ public class CountryFruitStockBean implements Serializable {
 
     public void setLevel(String level) {
         this.level = level;
+    }
+
+    @Override
+    public String toString() {
+        return "CountryFruitStockBean{" +
+                "countryId='" + countryId + '\'' +
+                ", countryName='" + countryName + '\'' +
+                ", fruitId='" + fruitId + '\'' +
+                ", fruitName='" + fruitName + '\'' +
+                ", quantity=" + quantity +
+                ", level='" + level + '\'' +
+                '}';
     }
 }
