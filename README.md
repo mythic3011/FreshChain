@@ -13,21 +13,21 @@ FreshChain is a Java web application for fruit, warehouse, delivery, reservation
 
 The project uses a single `docker-compose.yaml` driven by `.env`.
 
-Create `.env` before the first run so Compose has the database and app settings it needs:
+Copy the example env file if you want a clean local override:
 
 ```bash
 cp .env.example .env
 ```
 
-Run the full stack:
+Run the full stack in development mode:
 
 ```bash
 docker compose up --build
 ```
 
-If `.env` is missing or incomplete, the stack will fail fast instead of starting with silent defaults.
+The default `.env` enables the dev profile, so phpMyAdmin stays available without adding anything to the terminal command.
 
-Keep `COMPOSE_PROFILES=dev` in `.env` for the default development setup. Clear it in `.env` when you want phpMyAdmin disabled.
+If `.env` is missing, copy `.env.example` first and adjust it for your environment.
 
 The database is only reachable inside the Compose network. The app uses the container host name `db`, and the bootstrap container can be enabled with the `bootstrap` profile when you need to run SQL setup tasks.
 
