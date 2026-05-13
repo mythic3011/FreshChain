@@ -17,7 +17,7 @@
     <h2 class="text-2xl font-bold mb-6 text-center">Create Reservation</h2>
 
     <form
-            action="<%= request.getContextPath() %>/ReserveServlet"
+            action="<%= request.getContextPath() %>/reserve"
             method="post"
             class="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto mb-6"
     >
@@ -95,17 +95,17 @@
 
     <div class="flex justify-center space-x-4">
         <a
-                href="<%= request.getContextPath() %>/ReserveServlet"
+                href="<%= request.getContextPath() %>/reserve"
                 class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
         >📄 View My Reservations</a
         >
         <a
-                href="StoreStaffMain.jsp"
+                href="<%= request.getContextPath() %>/store/StoreStaffMain.jsp"
                 class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"
         >⬅ Back to Dashboard</a
         >
         <a
-                href="fruitLocation.jsp"
+                href="<%= request.getContextPath() %>/fruitLocation"
                 class="px-4 py-2 bg-cyan-600 text-white rounded hover:bg-cyan-700"
         >🍉 View Fruit Locations</a
         >

@@ -1,4 +1,4 @@
-package com.freshchain.test;
+package com.freshchain.legacy.manual;
 
 import com.freshchain.bean.CountryFruitNeedBean;
 import com.freshchain.bean.CountryFruitStockBean;

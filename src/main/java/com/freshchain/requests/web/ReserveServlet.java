@@ -19,6 +19,7 @@ import com.freshchain.shared.web.ActionDispatcher;
 import com.freshchain.shared.web.ServletGuards;
 import com.freshchain.requests.web.RequestsWebDependencies;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
 import com.freshchain.shared.web.WebServletSupport;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -28,6 +29,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Map;
 
+@WebServlet(WebRoutes.Endpoint.RESERVE)
 public class ReserveServlet extends WebServletSupport {
     @FunctionalInterface
     private interface ReserveActionHandler {

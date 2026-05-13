@@ -37,28 +37,4 @@
         </cookie-config>
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
-    <servlet>
-        <servlet-name>ReserveServlet</servlet-name>
-        <servlet-class>com.freshchain.requests.web.ReserveServlet</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>WarehouseServlet</servlet-name>
-        <servlet-class>com.freshchain.inventory.web.WarehouseServlet</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>WarehouseServlet</servlet-name>
-        <url-pattern>/WarehouseServlet</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>ReserveServlet</servlet-name>
-        <url-pattern>/ReserveServlet</url-pattern>
-    </servlet-mapping>
-    <servlet>
-        <servlet-name>ReserveReportServlet</servlet-name>
-        <servlet-class>com.freshchain.reporting.web.ReserveReportServlet</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>ReserveReportServlet</servlet-name>
-        <url-pattern>/reserveReport</url-pattern>
-    </servlet-mapping>
 </web-app>

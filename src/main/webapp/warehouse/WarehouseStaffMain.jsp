@@ -127,7 +127,7 @@
                         and stock efficiently.</p>
                 </div>
                 <div class="mt-4 md:mt-0 flex space-x-3">
-                    <form method="post" action="WarehouseServlet">
+                    <form method="post" action="${pageContext.request.contextPath}/warehouse">
               <input type="hidden" name="csrfToken" value="${csrfToken}" />
                         <input type="hidden" name="action" value="refresh"/>
                         <button type="submit"
@@ -419,7 +419,7 @@
                         </h2>
                     </div>
                     <div class="p-5">
-                        <form method="post" action="WarehouseServlet" class="space-y-4">
+                        <form method="post" action="${pageContext.request.contextPath}/warehouse" class="space-y-4">
               <input type="hidden" name="csrfToken" value="${csrfToken}" />
                             <input type="hidden" name="action" value="checkin"/>
 
