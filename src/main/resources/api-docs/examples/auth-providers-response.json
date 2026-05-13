@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "credentials",
+  "providers": [
+    {
+      "id": "credentials",
+      "type": "credentials",
+      "label": "Username & Password",
+      "enabled": true,
+      "priority": 20,
+      "loginPath": "/login"
+    }
+  ]
+}

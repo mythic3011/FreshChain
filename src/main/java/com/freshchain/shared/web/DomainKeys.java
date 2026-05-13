@@ -123,6 +123,7 @@ public final class DomainKeys {
         public static final String USER_LIST = "userList";
         public static final String WAREHOUSES = "warehouses";
         public static final String WAREHOUSE_NAME = "warehouseName";
+        public static final String API_REQUEST_ID = "apiRequestId";
 
         private Attr() {
         }
@@ -131,6 +132,9 @@ public final class DomainKeys {
     public static final class Action {
         public static final String ADD = "add";
         public static final String APPROVE = "approve";
+        public static final String REJECT = "reject";
+        public static final String CANCEL_BORROW = "cancel-borrow";
+        public static final String CANCEL_RESERVATION = "cancel-reservation";
         public static final String AUTHENTICATE = "authenticate";
         public static final String CHECKIN = "checkin";
         public static final String CREATE = "create";

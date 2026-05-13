@@ -1,8 +1,8 @@
 package com.freshchain.security;
 
 import com.freshchain.shared.web.DomainKeys;
-import com.freshchain.bean.UserBean;
 import com.freshchain.shared.web.WebRoutes;
+import com.freshchain.bean.UserBean;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -17,13 +17,13 @@ public final class SecurityGuards {
     public static UserBean requireAuthenticatedUser(HttpServletRequest request, HttpServletResponse response) throws IOException {
         HttpSession session = request.getSession(false);
         if (session == null) {
-            response.sendRedirect(request.getContextPath() + WebRoutes.Jsp.LOGIN);
+            response.sendRedirect(request.getContextPath() + WebRoutes.App.ROOT);
             return null;
         }
 
         UserBean user = (UserBean) session.getAttribute(DomainKeys.Attr.USER);
         if (user == null) {
-            response.sendRedirect(request.getContextPath() + WebRoutes.Jsp.LOGIN);
+            response.sendRedirect(request.getContextPath() + WebRoutes.App.ROOT);
             return null;
         }
 

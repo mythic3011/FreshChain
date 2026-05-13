@@ -7,13 +7,19 @@ services:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
     expose:
       - "3306"
+    healthcheck:
+      test: [ "CMD-SHELL", "mysql -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" \"$${MYSQL_DATABASE}\" -e 'SELECT 1;' >/dev/null 2>&1" ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
     volumes:
       - ./db/:/docker-entrypoint-initdb.d/
       - ./db/data:/var/lib/mysql
     restart: always
 
   phpmyadmin:
-    container_name: dbWebUi
+    container_name: Database-Web-UI
     image: phpmyadmin/phpmyadmin
     ports:
       - "${PMA_PORT?Set PMA_PORT in .env}:80"
@@ -21,38 +27,62 @@ services:
       PMA_HOST: db
       PMA_PORT: ${DB_PORT?Set DB_PORT in .env}
       PMA_USER: ${DB_USER?Set DB_USER in .env}
+      PMA_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
     profiles:
       - dev
     restart: always
 
   app:
-    container_name: FreshChainApp
+    container_name: FreshChain-WebApp
     hostname: ${WEBAPP_HOST?Set WEBAPP_HOST in .env}
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: docker/Dockerfile
     image: ${APP_IMAGE?Set APP_IMAGE in .env}
     ports:
       - "${APP_PORT?Set APP_PORT in .env}:8080"
     environment:
+      APP_ENV: ${APP_ENV:-development}
+      FRESHCHAIN_DB_URL: jdbc:mysql://${DB_HOST?Set DB_HOST in .env}:${DB_PORT?Set DB_PORT in .env}/${DB_NAME?Set DB_NAME in .env}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      FRESHCHAIN_DB_USER: ${DB_USER?Set DB_USER in .env}
+      FRESHCHAIN_DB_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
+      FRESHCHAIN_DB_POOL_SIZE: ${FRESHCHAIN_DB_POOL_SIZE:-10}
       DB_HOST: ${DB_HOST?Set DB_HOST in .env}
       DB_PORT: ${DB_PORT?Set DB_PORT in .env}
       DB_NAME: ${DB_NAME?Set DB_NAME in .env}
       DB_USER: ${DB_USER?Set DB_USER in .env}
       DB_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       default:
         aliases:
           - ${WEBAPP_HOST:-webapp}
     restart: always
 
+  frontend-dev:
+    container_name: FreshChain-Frontend-Dev
+    image: node:22-alpine
+    working_dir: /workspace/frontend
+    command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 5173"
+    volumes:
+      - ./:/workspace
+      - frontend_node_modules:/workspace/frontend/node_modules
+    ports:
+      - "${FRONTEND_DEV_PORT:-5173}:5173"
+    depends_on:
+      - app
+    profiles:
+      - frontend-dev
+    restart: unless-stopped
+
   bootstrap:
     image: mysql:8.0
-    container_name: freshchain-bootstrap
+    container_name: FreshChain-Bootstrap
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     volumes:
       - ./db/:/files:ro
       - ./docker/bootstrap.sh:/bootstrap.sh:ro
@@ -65,3 +95,6 @@ services:
     restart: "no"
     profiles:
       - bootstrap
+
+volumes:
+  frontend_node_modules:

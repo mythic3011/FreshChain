@@ -30,6 +30,10 @@ public final class BorrowRequestService {
         return repository.processBorrowRequest(requestId, shopId, approve);
     }
 
+    public boolean cancelBorrowRequest(String requestId, String shopId) {
+        return repository.cancelBorrowRequest(requestId, shopId);
+    }
+
     public BorrowRequestView getBorrowRequestsForShop(String shopId) {
         List<BorrowRequestBean> requests = repository.getBorrowRequestsByShopId(shopId);
         List<BorrowRequestBean> sent = new ArrayList<>();

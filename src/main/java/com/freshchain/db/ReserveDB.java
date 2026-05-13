@@ -154,4 +154,16 @@ public class ReserveDB {
         }
         return list;
     }
+
+    public boolean cancelReservation(String reservationId, String shopId) {
+        String sql = "UPDATE reserve SET status = 'Cancelled' WHERE reservation_id = ? AND shop_id = ?";
+        try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, reservationId);
+            ps.setString(2, shopId);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

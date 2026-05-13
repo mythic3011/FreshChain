@@ -1,7 +1,6 @@
 package com.freshchain.security;
 
 import com.freshchain.shared.web.DomainKeys;
-import com.freshchain.shared.web.WebRoutes;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -24,6 +23,7 @@ public class CsrfTokenFilter implements Filter {
     private static final String METHOD_PATCH = "PATCH";
     private static final String METHOD_DELETE = "DELETE";
     private static final String MSG_INVALID_CSRF_TOKEN = "Invalid CSRF token.";
+    private static final String CSRF_HEADER = "X-CSRF-Token";
 
     public static final String CSRF_SESSION_KEY = CSRF_TOKEN_KEY;
     private static final SecureRandom RNG = new SecureRandom();
@@ -42,7 +42,10 @@ public class CsrfTokenFilter implements Filter {
         req.setAttribute(CSRF_SESSION_KEY, token);
 
         if (isStateChangingMethod(req.getMethod()) && !isCsrfExempt(req)) {
-            String requestToken = req.getParameter(CSRF_TOKEN_KEY);
+            String requestToken = req.getHeader(CSRF_HEADER);
+            if (requestToken == null || requestToken.isBlank()) {
+                requestToken = req.getParameter(CSRF_TOKEN_KEY);
+            }
             if (requestToken == null || !requestToken.equals(token)) {
                 res.sendError(HttpServletResponse.SC_FORBIDDEN, MSG_INVALID_CSRF_TOKEN);
                 return;
@@ -58,9 +61,8 @@ public class CsrfTokenFilter implements Filter {
     }
 
     private static boolean isCsrfExempt(HttpServletRequest req) {
-        String uri = req.getRequestURI();
-        return uri.endsWith(WebRoutes.Endpoint.LOGIN)
-                && DomainKeys.Action.AUTHENTICATE.equals(req.getParameter(DomainKeys.Param.ACTION));
+        return DomainKeys.Action.AUTHENTICATE.equals(req.getParameter(DomainKeys.Param.ACTION))
+                || req.getRequestURI().endsWith("/api/v1/auth/login");
     }
 
     private static String generateToken() {

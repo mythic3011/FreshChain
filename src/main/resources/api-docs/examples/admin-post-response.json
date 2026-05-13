@@ -1,0 +1,9 @@
+{
+  "module": "admin",
+  "status": "ready",
+  "data": {
+    "success": true,
+    "action": "shop:create"
+  },
+  "requestId": "req-123"
+}

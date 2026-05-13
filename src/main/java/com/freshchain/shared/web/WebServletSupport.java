@@ -120,6 +120,6 @@ public abstract class WebServletSupport extends HttpServlet {
             ResponseHelper.error(response, appException.getStatus(), appException.getMessage());
             return;
         }
-        ResponseHelper.error(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Unexpected server error");
+        ResponseHelper.error(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, AppMessages.UNEXPECTED_SERVER_ERROR);
     }
 }

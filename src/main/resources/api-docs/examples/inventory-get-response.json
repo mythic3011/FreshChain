@@ -1,0 +1,16 @@
+{
+  "module": "inventory",
+  "status": "ready",
+  "data": {
+    "items": [
+      {
+        "stockId": "STK-9001",
+        "fruitId": "F-APPLE",
+        "locationType": "shop",
+        "locationId": "SHOP-001",
+        "quantity": 50,
+        "level": "normal"
+      }
+    ]
+  }
+}

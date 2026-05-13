@@ -1,0 +1,8 @@
+{
+  "module": "inventory",
+  "status": "ready",
+  "data": {
+    "success": true,
+    "action": "add"
+  }
+}

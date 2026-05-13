@@ -97,3 +97,52 @@ body,
 .metric-card {
   background: var(--color-pure-white);
 }
+
+.floating-toolbar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 300;
+  padding: 8px;
+  width: min(960px, calc(100vw - 24px));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.floating-toolbar .mantine-NavLink-root {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .floating-toolbar {
+    width: calc(100vw - 16px);
+    bottom: 10px;
+    padding: 6px;
+  }
+
+  .floating-toolbar .app-toolbar-link {
+    min-width: 40px;
+  }
+
+  .floating-toolbar .app-toolbar-link .mantine-NavLink-label {
+    display: none;
+  }
+
+  .floating-toolbar .app-toolbar-link .mantine-NavLink-section {
+    margin-inline-end: 0;
+  }
+
+.floating-toolbar .app-toolbar-link .mantine-NavLink-body {
+    display: none;
+  }
+}
+
+.module-section-nav {
+  position: sticky;
+  top: 76px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}

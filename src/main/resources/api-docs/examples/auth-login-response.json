@@ -1,0 +1,10 @@
+{
+  "authenticated": true,
+  "user": {
+    "username": "qa.admin",
+    "role": "Admin",
+    "locationId": "SHOP-001",
+    "locationType": "shop"
+  },
+  "csrfToken": "qa-token-123"
+}

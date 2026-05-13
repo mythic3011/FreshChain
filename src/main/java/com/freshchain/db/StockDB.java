@@ -250,6 +250,20 @@ public class StockDB {
         }
     }
 
+    public boolean cancelBorrowRequest(String requestId, String shopId) {
+        String sql = "UPDATE borrow_requests SET status = 'Cancelled' " +
+                "WHERE request_id = ? AND (from_shop_id = ? OR to_shop_id = ?)";
+        try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, requestId);
+            ps.setString(2, shopId);
+            ps.setString(3, shopId);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 
     public boolean createBorrowRequest(BorrowRequestBean req) {
         String sql = "INSERT INTO borrow_requests (request_id, from_shop_id, to_shop_id, fruit_id, quantity, status) VALUES (?, ?, ?, ?, ?, 'Pending')";

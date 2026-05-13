@@ -1,0 +1,6 @@
+{
+  "action": "add",
+  "stockId": "STK-9001",
+  "fruitId": "F-APPLE",
+  "quantity": "50"
+}

@@ -26,7 +26,7 @@ public class SecurityHeadersFilter implements Filter {
                 "default-src 'self'; "
                         + "script-src 'self' https://cdn.jsdelivr.net https://ajax.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; "
                         + "style-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'unsafe-inline'; "
-                        + "img-src 'self' data: https:; font-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; "
+                        + "img-src 'self' data: https:; font-src 'self' https: data:; "
                         + "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
 
         if (req.isSecure()) {

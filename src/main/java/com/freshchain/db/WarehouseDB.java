@@ -23,7 +23,7 @@ public class WarehouseDB {
 
     private Connection getConnection() throws SQLException, IOException {
         try {
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             return DriverManager.getConnection(dburl, dbUser, dbPassword);
         } catch (ClassNotFoundException e) {
             throw new IOException("JDBC Driver not found", e);

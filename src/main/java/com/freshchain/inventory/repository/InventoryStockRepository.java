@@ -7,6 +7,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface InventoryStockRepository {
+    boolean create(StockBean stock);
+    boolean edit(StockBean stock);
+    List<StockBean> list(String locationId);
     List<StockBean> getStocksByLocation(String locationId);
     Optional<StockBean> getStockById(String stockId);
     boolean addStock(StockBean stock);

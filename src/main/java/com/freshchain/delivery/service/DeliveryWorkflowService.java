@@ -19,8 +19,9 @@ public final class DeliveryWorkflowService {
         String fromLocation;
         String toLocation;
         String fruitId;
+        String normalizedType = normalizeType(type);
 
-        if ("Reservation".equalsIgnoreCase(type)) {
+        if ("Reservation".equalsIgnoreCase(normalizedType)) {
             fruitId = repository.getFruitIdByReservationId(referenceId);
             try {
                 fromLocation = repository.getCentralWarehouseByFruitId(fruitId);
@@ -28,7 +29,7 @@ public final class DeliveryWorkflowService {
                 return false;
             }
             toLocation = repository.getShopIdByReservationId(referenceId);
-        } else if ("Borrow".equalsIgnoreCase(type)) {
+        } else if ("Borrow".equalsIgnoreCase(normalizedType)) {
             String[] shops = repository.getShopsByBorrowRequestId(referenceId);
             if (shops == null || shops.length < 2) {
                 return false;
@@ -44,18 +45,19 @@ public final class DeliveryWorkflowService {
             return false;
         }
 
-        boolean success = repository.createDelivery(type, referenceId, fruitId, fromLocation, toLocation);
+        boolean success = repository.createDelivery(normalizedType, referenceId, fruitId, fromLocation, toLocation);
         if (!success) {
             return false;
         }
-        return "Reservation".equalsIgnoreCase(type)
+        return "Reservation".equalsIgnoreCase(normalizedType)
                 ? repository.updateReservationStatus(referenceId, "Delivering")
                 : repository.updateBorrowStatus(referenceId, "Delivering");
     }
 
     public boolean finishDelivery(String type, String referenceId) {
         boolean success;
-        if ("Reservation".equalsIgnoreCase(type)) {
+        String normalizedType = normalizeType(type);
+        if ("Reservation".equalsIgnoreCase(normalizedType)) {
             String fruitId = repository.getFruitIdByReservationId(referenceId);
             String fromWarehouse;
             try {
@@ -73,7 +75,7 @@ public final class DeliveryWorkflowService {
             } catch (SQLException e) {
                 return false;
             }
-        } else if ("Borrow".equalsIgnoreCase(type)) {
+        } else if ("Borrow".equalsIgnoreCase(normalizedType)) {
             String[] shops = repository.getShopsByBorrowRequestId(referenceId);
             if (shops == null || shops.length < 2) {
                 return false;
@@ -93,9 +95,19 @@ public final class DeliveryWorkflowService {
         }
 
         if (success) {
-            repository.markDeliveryAsDelivered(type, referenceId);
+            repository.markDeliveryAsDelivered(normalizedType, referenceId);
         }
         return success;
+    }
+
+    private String normalizeType(String type) {
+        if (DomainTypes.Delivery.RESERVE.equalsIgnoreCase(type)) {
+            return "Reservation";
+        }
+        if (DomainTypes.Delivery.BORROW.equalsIgnoreCase(type)) {
+            return "Borrow";
+        }
+        return type;
     }
 
     public List<ReserveBean> getPendingReservations() {

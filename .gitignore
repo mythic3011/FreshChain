@@ -318,5 +318,12 @@ Temporary Items
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Node.js
 frontend/node_modules
 frontend/node
+docs/
+AGENTS.md
+.vscode/settings.json
+.tmp_*.html
+.tmp_auth.json

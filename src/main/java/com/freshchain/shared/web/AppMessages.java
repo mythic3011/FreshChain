@@ -7,6 +7,11 @@ public final class AppMessages {
     private static final String TEMPLATE_MISSING_REQUIRED_INFO = "Missing required information for %s %s.";
     private static final String TEMPLATE_FAILED_TO = "Failed to %s.";
     private static final String TEMPLATE_UNABLE_TO = "Unable to %s";
+    private static final String TEMPLATE_MISSING_REQUIRED_PARAMETER = "Missing required parameter: %s";
+    private static final String TEMPLATE_INVALID_INTEGER_PARAMETER = "Invalid integer parameter: %s";
+    private static final String TEMPLATE_MISSING_REQUIRED_INTEGER_PARAMETER = "Missing required integer parameter: %s";
+    private static final String TEMPLATE_MISSING_REQUIRED_SESSION_VALUE = "Missing required session value: %s";
+    private static final String TEMPLATE_MUST_BE_POSITIVE = "%s must be positive";
 
     private AppMessages() {
     }
@@ -30,6 +35,11 @@ public final class AppMessages {
     public static final String USER_UPDATE_FAILED = failedTo("update user");
     public static final String BORROW_REQUEST_CREATE_FAILED = unableTo("create borrow request");
     public static final String RESERVATION_ERROR_PREFIX = "Error: ";
+    public static final String API_UNAUTHORIZED_TITLE = "Unauthorized";
+    public static final String API_AUTH_REQUIRED_DETAIL = "Authentication required.";
+    public static final String API_FORBIDDEN_TITLE = "Forbidden";
+    public static final String API_FORBIDDEN_DETAIL = "You do not have permission to access this resource.";
+    public static final String API_NOT_FOUND_TITLE = "Not Found";
 
     public static String missingRequiredField(String fieldName) {
         return TEMPLATE_MISSING_REQUIRED_FIELD.formatted(fieldName);
@@ -57,5 +67,29 @@ public final class AppMessages {
 
     public static String unableTo(String action) {
         return TEMPLATE_UNABLE_TO.formatted(action);
+    }
+
+    public static String missingRequiredParameter(String parameterName) {
+        return TEMPLATE_MISSING_REQUIRED_PARAMETER.formatted(parameterName);
+    }
+
+    public static String invalidIntegerParameter(String parameterName) {
+        return TEMPLATE_INVALID_INTEGER_PARAMETER.formatted(parameterName);
+    }
+
+    public static String missingRequiredIntegerParameter(String parameterName) {
+        return TEMPLATE_MISSING_REQUIRED_INTEGER_PARAMETER.formatted(parameterName);
+    }
+
+    public static String missingRequiredSessionValue(String sessionKey) {
+        return TEMPLATE_MISSING_REQUIRED_SESSION_VALUE.formatted(sessionKey);
+    }
+
+    public static String mustBePositive(String fieldName) {
+        return TEMPLATE_MUST_BE_POSITIVE.formatted(fieldName);
+    }
+
+    public static String unsupportedEndpoint(String area) {
+        return "Unsupported " + area + " endpoint.";
     }
 }

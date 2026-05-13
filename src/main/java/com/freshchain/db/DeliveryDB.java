@@ -8,6 +8,15 @@ import java.util.List;
 
 public class DeliveryDB {
     private String url, username, password;
+    private static final String MYSQL_DRIVER = "com.mysql.cj.jdbc.Driver";
+
+    static {
+        try {
+            Class.forName(MYSQL_DRIVER);
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException("JDBC Driver not found: " + MYSQL_DRIVER, e);
+        }
+    }
 
     public DeliveryDB(String url, String username, String password) {
         this.url = url;

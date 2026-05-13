@@ -1,5 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { fetchSession, logout } from "./api";
+import { API_PATH } from "./apiPaths";
 
 describe("shared/api", () => {
   beforeEach(() => {
@@ -22,43 +23,54 @@ describe("shared/api", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
+        headers: { get: () => "application/json" },
         json: async () => mockResponse,
       })
     );
 
     const result = await fetchSession();
     expect(result).toEqual(mockResponse);
-    expect(fetch).toHaveBeenCalledWith("/api/v1/auth/session", expect.objectContaining({
-      method: "GET",
-      credentials: "same-origin",
-    }));
+    expect(fetch).toHaveBeenCalledWith(
+      API_PATH.authSession,
+      expect.objectContaining({
+        method: "GET",
+        credentials: "same-origin",
+      })
+    );
   });
 
-  it("fetchSession throws when response is not ok", async () => {
+  it("fetchSession returns user-safe error when response is not ok", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
         status: 500,
+        headers: { get: () => "application/problem+json" },
+        json: async () => ({ detail: "Server broken" }),
       })
     );
 
-    await expect(fetchSession()).rejects.toThrow("API error 500");
+    await expect(fetchSession()).rejects.toThrow("Service is temporarily unavailable. Please try again.");
   });
 
-  it("logout calls auth logout endpoint", async () => {
+  it("logout calls auth logout endpoint with csrf token", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
+        headers: { get: () => "application/json" },
+        json: async () => ({ success: true }),
       })
     );
 
-    await logout();
-    expect(fetch).toHaveBeenCalledWith("/api/v1/auth/logout", expect.objectContaining({
-      method: "POST",
-      credentials: "same-origin",
-    }));
+    await logout("token-1");
+    expect(fetch).toHaveBeenCalledWith(
+      API_PATH.authLogout,
+      expect.objectContaining({
+        method: "POST",
+        credentials: "same-origin",
+        body: JSON.stringify({ csrfToken: "token-1" }),
+      })
+    );
   });
 });
-

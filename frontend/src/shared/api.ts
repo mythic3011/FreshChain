@@ -1,3 +1,6 @@
+import { requestJson } from "./http";
+import { API_PATH } from "./apiPaths";
+
 export type SessionUser = {
   username: string;
   role: string;
@@ -5,35 +8,30 @@ export type SessionUser = {
   locationType: string;
 };
 
-type SessionResponse =
-  | { authenticated: false }
+export type SessionResponse =
+  | { authenticated: false; csrfToken?: string }
   | { authenticated: true; user: SessionUser; csrfToken?: string };
 
 const jsonHeaders = { "Content-Type": "application/json" };
 
-async function parseJson<T>(response: Response): Promise<T> {
-  if (!response.ok) {
-    throw new Error(`API error ${response.status}`);
-  }
-  return (await response.json()) as T;
-}
-
 export async function fetchSession(): Promise<SessionResponse> {
-  const response = await fetch("/api/v1/auth/session", {
+  return requestJson<SessionResponse>(API_PATH.authSession, {
     method: "GET",
     credentials: "same-origin",
     headers: jsonHeaders,
   });
-  return parseJson<SessionResponse>(response);
 }
 
-export async function logout(): Promise<void> {
-  const response = await fetch("/api/v1/auth/logout", {
+export async function logout(csrfToken?: string): Promise<void> {
+  await requestJson<unknown>(API_PATH.authLogout, {
     method: "POST",
     credentials: "same-origin",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": csrfToken ?? "",
+    },
+    body: JSON.stringify({
+      csrfToken: csrfToken ?? "",
+    }),
   });
-  if (!response.ok) {
-    throw new Error(`Logout failed (${response.status})`);
-  }
 }
-

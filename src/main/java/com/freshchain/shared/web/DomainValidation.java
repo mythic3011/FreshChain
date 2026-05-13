@@ -2,7 +2,9 @@ package com.freshchain.shared.web;
 
 import com.freshchain.shared.errors.DomainValidationException;
 
+import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 
 public final class DomainValidation {
     private DomainValidation() {
@@ -19,6 +21,10 @@ public final class DomainValidation {
             throw invalidField(fieldName);
         }
         return normalized;
+    }
+
+    public static <T, V> boolean hasValue(T source, Function<T, V> extractor) {
+        return source != null && extractor != null && Objects.nonNull(extractor.apply(source));
     }
 
     private static void requireNonBlank(String value, String fieldName) {

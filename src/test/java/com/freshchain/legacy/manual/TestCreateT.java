@@ -8,6 +8,7 @@ package com.freshchain.legacy.manual;
 
 import com.freshchain.bean.UserBean;
 import com.freshchain.db.UserDB;
+import com.freshchain.shared.web.DomainTypes;
 
 public class TestCreateT {
     public static void main(String[] args) {

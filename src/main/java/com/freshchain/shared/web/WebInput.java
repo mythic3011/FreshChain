@@ -20,7 +20,7 @@ public final class WebInput {
 
     public static String requiredParam(HttpServletRequest request, String name) {
         return param(request, name).orElseThrow(() ->
-                new DomainValidationException("Missing required parameter: " + name));
+                new DomainValidationException(AppMessages.missingRequiredParameter(name)));
     }
 
     public static Optional<Integer> intParam(HttpServletRequest request, String name) {
@@ -31,15 +31,15 @@ public final class WebInput {
         try {
             return Optional.of(Integer.parseInt(value.get()));
         } catch (NumberFormatException ex) {
-            throw new DomainValidationException("Invalid integer parameter: " + name);
+            throw new DomainValidationException(AppMessages.invalidIntegerParameter(name));
         }
     }
 
     public static int requiredPositiveIntParam(HttpServletRequest request, String name) {
         int value = intParam(request, name)
-                .orElseThrow(() -> new DomainValidationException("Missing required integer parameter: " + name));
+                .orElseThrow(() -> new DomainValidationException(AppMessages.missingRequiredIntegerParameter(name)));
         if (value <= 0) {
-            throw new DomainValidationException(name + " must be positive");
+            throw new DomainValidationException(AppMessages.mustBePositive(name));
         }
         return value;
     }
@@ -62,7 +62,7 @@ public final class WebInput {
 
     public static String requiredSessionString(HttpServletRequest request, String name) {
         return sessionString(request, name).orElseThrow(() ->
-                new DomainValidationException("Missing required session value: " + name));
+                new DomainValidationException(AppMessages.missingRequiredSessionValue(name)));
     }
 
     private static Optional<String> normalize(String value) {

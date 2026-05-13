@@ -1,0 +1,6 @@
+{
+  "entity": "shop",
+  "action": "create",
+  "shopName": "Central Market Shop",
+  "cityId": "C001"
+}

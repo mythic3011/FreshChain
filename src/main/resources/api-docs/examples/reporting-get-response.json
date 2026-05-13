@@ -1,0 +1,12 @@
+{
+  "module": "reporting",
+  "status": "ready",
+  "data": {
+    "filters": {
+      "filterType": "shop",
+      "filterValue": "SHOP-001"
+    },
+    "reserveNeeds": [],
+    "aggregatedNeeds": []
+  }
+}

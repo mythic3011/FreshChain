@@ -1,0 +1,10 @@
+{
+  "module": "delivery",
+  "status": "ready",
+  "data": {
+    "success": true,
+    "action": "start",
+    "type": "reserve",
+    "referenceId": "RSV-9001"
+  }
+}

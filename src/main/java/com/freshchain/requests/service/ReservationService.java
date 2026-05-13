@@ -36,4 +36,8 @@ public final class ReservationService {
         bean.setStatus(status);
         return repository.addReservation(bean);
     }
+
+    public boolean cancelReservation(String reservationId, String shopId) {
+        return repository.cancelReservation(reservationId, shopId);
+    }
 }

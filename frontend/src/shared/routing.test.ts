@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moduleTitle, ROLE_DEFAULT_ROUTE } from "./routing";
+import { allowedModulePaths, moduleTitle, resolveRoleDefaultPath, ROLE_DEFAULT_ROUTE } from "./routing";
 
 describe("shared/routing", () => {
   it("builds module title consistently", () => {
@@ -9,8 +9,12 @@ describe("shared/routing", () => {
 
   it("keeps default role routes mapped", () => {
     expect(ROLE_DEFAULT_ROUTE.Admin).toBe("/admin");
-    expect(ROLE_DEFAULT_ROUTE.StoreStaff).toBe("/inventory");
-    expect(ROLE_DEFAULT_ROUTE.WarehouseStaff).toBe("/delivery");
+    expect(ROLE_DEFAULT_ROUTE.StoreStaff).toBe("/store");
+    expect(ROLE_DEFAULT_ROUTE.WarehouseStaff).toBe("/warehouse");
+  });
+
+  it("does not fallback module routes for unknown roles", () => {
+    expect(allowedModulePaths("UnknownRole")).toEqual([]);
+    expect(resolveRoleDefaultPath("UnknownRole")).toBeNull();
   });
 });
-

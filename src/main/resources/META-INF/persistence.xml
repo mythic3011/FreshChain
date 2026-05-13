@@ -4,11 +4,22 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
     <persistence-unit name="FreshChainPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>com.freshchain.inventory.persistence.StockEntity</class>
+        <class>com.freshchain.inventory.persistence.ShopEntity</class>
+        <class>com.freshchain.inventory.persistence.FruitCatalogEntity</class>
+        <class>com.freshchain.delivery.persistence.DeliveryEntity</class>
+        <class>com.freshchain.delivery.persistence.FruitEntity</class>
+        <class>com.freshchain.delivery.persistence.CityEntity</class>
+        <class>com.freshchain.delivery.persistence.WarehouseEntity</class>
+        <class>com.freshchain.reporting.persistence.ShopLookupEntity</class>
+        <class>com.freshchain.reporting.persistence.CityLookupEntity</class>
+        <class>com.freshchain.reporting.persistence.CountryLookupEntity</class>
+        <class>com.freshchain.admin.persistence.AdminWarehouseEntity</class>
+        <class>com.freshchain.auth.persistence.UserEntity</class>
+        <class>com.freshchain.requests.persistence.BorrowRequestEntity</class>
+        <class>com.freshchain.requests.persistence.ReservationEntity</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/itp4511_db"/>
-            <property name="jakarta.persistence.jdbc.user" value="root"/>
-            <property name="jakarta.persistence.jdbc.password" value=""/>
             <property name="hibernate.hbm2ddl.auto" value="none"/>
             <property name="hibernate.show_sql" value="false"/>
             <property name="hibernate.format_sql" value="false"/>

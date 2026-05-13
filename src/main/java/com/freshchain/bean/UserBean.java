@@ -109,5 +109,25 @@ public class UserBean implements Serializable {
         this.countryName = countryName;
     }
 
+    public String getLocationId() {
+        if (store_id != null && !store_id.isBlank()) {
+            return store_id;
+        }
+        if (warehouse_id != null && !warehouse_id.isBlank()) {
+            return warehouse_id;
+        }
+        return "";
+    }
+
+    public String getLocationType() {
+        if (store_id != null && !store_id.isBlank()) {
+            return "shop";
+        }
+        if (warehouse_id != null && !warehouse_id.isBlank()) {
+            return "warehouse";
+        }
+        return "";
+    }
+
 
 }

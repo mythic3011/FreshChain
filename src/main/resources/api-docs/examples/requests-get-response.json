@@ -1,0 +1,21 @@
+{
+  "module": "requests",
+  "status": "ready",
+  "data": {
+    "borrow": {
+      "sent": [
+        {
+          "requestId": "BRW-9001",
+          "fromShopId": "SHOP-001",
+          "toShopId": "SHOP-002",
+          "fruitId": "F-APPLE",
+          "quantity": 25,
+          "status": "Pending",
+          "createdAt": "2026-05-14T09:30:00Z"
+        }
+      ],
+      "received": []
+    },
+    "reservations": []
+  }
+}

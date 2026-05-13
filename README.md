@@ -31,16 +31,47 @@ Run the full stack in development mode:
 docker compose up --build
 ```
 
+Run frontend hot-reload dev server (Vite) in Docker:
+
+```bash
+docker compose --profile frontend-dev up --build app frontend-dev
+```
+
+Then open:
+
+- Backend app: `http://localhost:8080`
+- Frontend dev server (HMR): `http://localhost:${FRONTEND_DEV_PORT:-5173}`
+- API docs (dev only): `http://localhost:8080/api/docs/`
+- OpenAPI JSON for Apidog import: `http://localhost:8080/api/docs/openapi.json`
+
 The default `.env` enables the dev profile, so phpMyAdmin comes up without any extra terminal flags. If `.env` is missing or incomplete, copy [`.env.example`](.env.example) first so Compose fails loudly instead of starting with silent defaults.
 
 The database is only reachable inside the Compose network. The app uses the container host name `db`, and the bootstrap container can be enabled with the `bootstrap` profile when you need to run SQL setup tasks.
 
 The JSP app is also reachable inside the Compose network as `webapp`, which makes it easier for other containers or internal links to refer to the Tomcat host consistently.
 
+### Frontend build in production image
+
+The production app image builds frontend assets during Docker build via Maven (`frontend-maven-plugin`):
+
+- installs Node + npm
+- runs `npm install`
+- runs `npm run build`
+- packages `frontend/dist` into WAR under `/app`
+
+No runtime frontend build step is required in production.
+
+### API docs environment behavior
+
+- `APP_ENV=development` (default): API docs enabled at `/api/docs/`
+- `APP_ENV=production` or `APP_ENV=prod`: API docs endpoint returns 404
+
 ### Useful files
 
 - `docker-compose.yaml`
 - `.env`
 - `.env.example`
+- `docker/Dockerfile`
+- `docker/docker-entrypoint.sh`
 - `docker/bootstrap.sh`
 - `src/main/webapp/`
