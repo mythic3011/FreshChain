@@ -3,8 +3,8 @@ services:
     container_name: Database
     image: mysql:8.0
     environment:
-      MYSQL_DATABASE: ${DB_NAME:-itp4511_db}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME?Set DB_NAME in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
     expose:
       - "3306"
     volumes:
@@ -16,30 +16,30 @@ services:
     container_name: dbWebUi
     image: phpmyadmin/phpmyadmin
     ports:
-      - "${PMA_PORT:-9980}:80"
+      - "${PMA_PORT?Set PMA_PORT in .env}:80"
     environment:
       PMA_HOST: db
-      PMA_PORT: ${DB_PORT:-3306}
-      PMA_USER: ${DB_USER:-root}
+      PMA_PORT: ${DB_PORT?Set DB_PORT in .env}
+      PMA_USER: ${DB_USER?Set DB_USER in .env}
     profiles:
       - dev
     restart: always
 
   app:
     container_name: FreshChainApp
-    hostname: ${WEBAPP_HOST:-webapp}
+    hostname: ${WEBAPP_HOST?Set WEBAPP_HOST in .env}
     build:
       context: .
       dockerfile: Dockerfile
-    image: ${APP_IMAGE:-freshchain:dev}
+    image: ${APP_IMAGE?Set APP_IMAGE in .env}
     ports:
-      - "${APP_PORT:-8080}:8080"
+      - "${APP_PORT?Set APP_PORT in .env}:8080"
     environment:
-      DB_HOST: ${DB_HOST:-db}
-      DB_PORT: ${DB_PORT:-3306}
-      DB_NAME: ${DB_NAME:-itp4511_db}
-      DB_USER: ${DB_USER:-root}
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: ${DB_HOST?Set DB_HOST in .env}
+      DB_PORT: ${DB_PORT?Set DB_PORT in .env}
+      DB_NAME: ${DB_NAME?Set DB_NAME in .env}
+      DB_USER: ${DB_USER?Set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
     depends_on:
       - db
     networks:
@@ -57,10 +57,10 @@ services:
       - ./db/:/files:ro
       - ./docker/bootstrap.sh:/bootstrap.sh:ro
     environment:
-      DB_HOST: ${DB_HOST:-db}
-      DB_PORT: ${DB_PORT:-3306}
-      DB_USER: ${DB_USER:-root}
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: ${DB_HOST?Set DB_HOST in .env}
+      DB_PORT: ${DB_PORT?Set DB_PORT in .env}
+      DB_USER: ${DB_USER?Set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
     entrypoint: ["/bin/sh", "/bootstrap.sh"]
     restart: "no"
     profiles:
