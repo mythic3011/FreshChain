@@ -16,7 +16,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Warehouse Management | FreshChain</title>
-    <jsp:include page="common/header.jsp"></jsp:include>
+    <jsp:include page="/common/header.jsp"></jsp:include>
     <style>
         .table-container {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -309,6 +309,6 @@
     </div>
 </div>
 
-<jsp:include page="common/footer.jsp"></jsp:include>
+<jsp:include page="/common/footer.jsp"></jsp:include>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <html>
 <head>
     <title>My Reservations</title>
-    <jsp:include page="common/header.jsp"></jsp:include>
+    <jsp:include page="/common/header.jsp"></jsp:include>
 </head>
 <body class="bg-gray-50 font-sans min-h-screen flex flex-col">
 <div class="container mx-auto px-4 py-8 flex-grow">
@@ -80,6 +80,6 @@
         </a>
     </div>
 </div>
-<jsp:include page="common/footer.jsp"></jsp:include>
+<jsp:include page="/common/footer.jsp"></jsp:include>
 </body>
 </html>

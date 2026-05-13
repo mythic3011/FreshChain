@@ -11,7 +11,7 @@
 <html>
 <head>
     <title>Main Page</title>
-    <jsp:include page="common/header.jsp"></jsp:include>
+    <jsp:include page="/common/header.jsp"></jsp:include>
 </head>
 <body class="bg-gray-100 font-sans min-h-screen flex flex-col">
 <div
@@ -35,6 +35,6 @@
         </form>
     </div>
 </div>
-<jsp:include page="common/footer.jsp"></jsp:include>
+<jsp:include page="/common/footer.jsp"></jsp:include>
 </body>
 </html>

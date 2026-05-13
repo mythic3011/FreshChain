@@ -39,7 +39,7 @@
     </style>
 </head>
 <body class="bg-gray-50 font-sans">
-<%@ include file="common/header.jsp" %>
+<%@ include file="/common/header.jsp" %>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-3xl font-bold text-gray-900 flex items-center  px-4">

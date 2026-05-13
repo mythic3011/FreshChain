@@ -172,7 +172,7 @@
             
             <% if (userRole != null && userRole.equals("Admin")) { %>
             <div class="mt-4 text-center">
-                <a href="dev_navigation.jsp" class="text-xs text-gray-600 hover:text-gray-400 transition-colors duration-200">
+                <a href="<%= request.getContextPath() %>/common/dev_navigation.jsp" class="text-xs text-gray-600 hover:text-gray-400 transition-colors duration-200">
                     <i class="fas fa-code mr-1"></i> Developer Navigation
                 </a>
             </div>

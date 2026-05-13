@@ -12,7 +12,7 @@ user.getStore_id()); %>
 <html>
   <head>
     <title>Store Staff Dashboard</title>
-    <jsp:include page="common/header.jsp"></jsp:include>
+    <jsp:include page="/common/header.jsp"></jsp:include>
   </head>
   <body class="bg-gray-100 font-sans min-h-screen flex flex-col">
     <div class="container mx-auto px-4 py-8 flex-grow">
@@ -50,6 +50,6 @@ user.getStore_id()); %>
       </div>
     </div>
 
-    <jsp:include page="common/footer.jsp"></jsp:include>
+    <jsp:include page="/common/footer.jsp"></jsp:include>
   </body>
 </html>

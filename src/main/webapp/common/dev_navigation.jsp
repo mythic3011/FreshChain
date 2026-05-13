@@ -2,7 +2,7 @@
 <html>
   <head>
     <title>Developer Navigation - FreshChain</title>
-    <%@ include file="common/header.jsp" %>
+    <%@ include file="/common/header.jsp" %>
   </head>
   <body class="bg-gray-100 font-sans">
     <div class="container mx-auto p-4">
@@ -173,14 +173,14 @@
             </li>
             <li>
               <a
-                href="WarehouseDelivery.jsp"
+                href="<%= request.getContextPath() %>/delivery/WarehouseDelivery.jsp"
                 class="text-yellow-600 hover:underline"
                 ><i class="fas fa-truck mr-2"></i>Warehouse Deliveries</a
               >
             </li>
             <li>
               <a
-                href="ViewDeliveries.jsp"
+                href="<%= request.getContextPath() %>/delivery/ViewDeliveries.jsp"
                 class="text-yellow-600 hover:underline"
                 ><i class="fas fa-clipboard-list mr-2"></i>View All
                 Deliveries</a
@@ -206,6 +206,6 @@
         </ul>
       </div>
     </div>
-    <%@ include file="common/footer.jsp" %>
+    <%@ include file="/common/footer.jsp" %>
   </body>
 </html>

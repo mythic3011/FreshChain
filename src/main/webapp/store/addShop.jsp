@@ -23,7 +23,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Add Shop | FreshChain</title>
-    <jsp:include page="common/header.jsp"></jsp:include>
+    <jsp:include page="/common/header.jsp"></jsp:include>
     <style>
         .form-container {
             background: linear-gradient(to bottom, #ffffff, #f9fafb);
@@ -132,6 +132,6 @@
     </div>
 </div>
 
-<jsp:include page="common/footer.jsp"></jsp:include>
+<jsp:include page="/common/footer.jsp"></jsp:include>
 </body>
 </html>

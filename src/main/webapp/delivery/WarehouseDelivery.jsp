@@ -6,7 +6,7 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
   <head>
     <title>Warehouse Delivery Management</title>
-    <%@ include file="common/header.jsp" %>
+    <%@ include file="/common/header.jsp" %>
     <link
       href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
       rel="stylesheet"
@@ -36,7 +36,7 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
             <div class="mt-4 md:mt-0 flex space-x-3">
               <form
                 method="get"
-                action="WarehouseDelivery"
+                action="<%= request.getContextPath() %>/WarehouseDelivery"
                 class="inline-block"
               >
                 <button
@@ -47,13 +47,13 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
                 </button>
               </form>
               <a
-                href="WarehouseStaffMain.jsp"
+                href="<%= request.getContextPath() %>/warehouse/WarehouseStaffMain.jsp"
                 class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow-md transition-all duration-200 flex items-center"
               >
                 <i class="fas fa-warehouse mr-2"></i> Dashboard
               </a>
               <a
-                href="dev_navigation.jsp"
+                href="<%= request.getContextPath() %>/common/dev_navigation.jsp"
                 class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 shadow-md transition-all duration-200 flex items-center"
               >
                 <i class="fas fa-sitemap mr-2"></i> Navigation
@@ -125,7 +125,7 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
                         </span>
                       </td>
                       <td class="px-4 py-3 border-t text-center">
-                        <form method="post" action="Delivery">
+                        <form method="post" action="<%= request.getContextPath() %>/Delivery">
                           <input type="hidden" name="action" value="start" />
                           <input
                             type="hidden"
@@ -207,7 +207,7 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
                         </span>
                       </td>
                       <td class="px-4 py-3 border-t text-center">
-                        <form method="post" action="Delivery">
+                        <form method="post" action="<%= request.getContextPath() %>/Delivery">
                           <input type="hidden" name="action" value="start" />
                           <input type="hidden" name="type" value="Borrow" />
                           <input
@@ -241,13 +241,13 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
         <div class="flex flex-wrap gap-4 mt-8">
           <a
-            href="WarehouseStaffMain.jsp"
+            href="<%= request.getContextPath() %>/warehouse/WarehouseStaffMain.jsp"
             class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
           >
             <i class="fas fa-warehouse mr-2"></i> Back to Dashboard
           </a>
           <a
-            href="ViewDeliveries.jsp"
+            href="<%= request.getContextPath() %>/delivery/ViewDeliveries.jsp"
             class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
           >
             <i class="fas fa-clipboard-list mr-2"></i> View All Deliveries
@@ -255,6 +255,6 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
         </div>
       </div>
     </div>
-    <%@ include file="common/footer.jsp" %>
+    <%@ include file="/common/footer.jsp" %>
   </body>
 </html>

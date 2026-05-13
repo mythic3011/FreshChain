@@ -34,7 +34,7 @@
 <html>
 <head>
     <title>Nearby Shop Inventory | FreshChain</title>
-    <jsp:include page="common/header.jsp"></jsp:include>
+    <jsp:include page="/common/header.jsp"></jsp:include>
     <link
             href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
             rel="stylesheet"
@@ -424,7 +424,7 @@
     </div>
 </div>
 
-<jsp:include page="common/footer.jsp"></jsp:include>
+<jsp:include page="/common/footer.jsp"></jsp:include>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {

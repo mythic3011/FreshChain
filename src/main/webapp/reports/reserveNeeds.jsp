@@ -358,7 +358,7 @@ page import="java.util.HashMap" %> <% ArrayList<ReserveBean>
               </div>
             </div>
 
-            <jsp:include page="common/footer.jsp"></jsp:include>
+            <jsp:include page="/common/footer.jsp"></jsp:include>
           </body>
         </html> </String,></String,></ReserveBean
 ></ReserveBean>

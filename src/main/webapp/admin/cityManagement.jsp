@@ -61,7 +61,7 @@
     </style>
 </head>
 <body class="bg-gray-50 font-sans">
-<%@ include file="common/header.jsp" %>
+<%@ include file="/common/header.jsp" %>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex justify-between items-center mb-6">
         <div class="py-4">
@@ -250,6 +250,6 @@
     </div>
 </div>
 
-<%@ include file="common/footer.jsp" %>
+<%@ include file="/common/footer.jsp" %>
 </body>
 </html>

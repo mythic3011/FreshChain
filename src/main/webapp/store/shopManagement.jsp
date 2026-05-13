@@ -34,7 +34,7 @@
 <head>
     <meta charset="UTF-8"/>
     <title>Shop Management | FreshChain</title>
-    <jsp:include page="common/header.jsp"></jsp:include>
+    <jsp:include page="/common/header.jsp"></jsp:include>
     <style>
         .table-container {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
@@ -273,7 +273,7 @@
     </div>
 </div>
 
-<jsp:include page="common/footer.jsp"></jsp:include>
+<jsp:include page="/common/footer.jsp"></jsp:include>
 </body>
 </html>
 </String,></String,></String,></String,></String,></String,></ShopBean
