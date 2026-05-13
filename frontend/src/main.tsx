@@ -1,6 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  AppShell,
+  Button,
+  Group,
+  MantineProvider,
+  NavLink as MantineNavLink,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import {
   BrowserRouter,
   Link,
   Navigate,
@@ -9,7 +19,16 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
+import {
+  IconBuildingWarehouse,
+  IconChartBar,
+  IconClipboardList,
+  IconLogout,
+  IconPackage,
+  IconSettings,
+} from "@tabler/icons-react";
 import { fetchSession, logout, type SessionUser } from "./shared/api";
+import "@mantine/core/styles.css";
 
 type ModuleKey =
   | "auth"
@@ -31,22 +50,18 @@ function moduleTitle(module: ModuleKey): string {
 
 function LoadingScreen() {
   return (
-    <main style={styles.main}>
-      <p>Loading session...</p>
-    </main>
+    <main style={styles.main}><Text>Loading session...</Text></main>
   );
 }
 
 function ModulePage({ module, user }: { module: ModuleKey; user: SessionUser }) {
   return (
     <main style={styles.main}>
-      <h1 style={styles.h1}>{moduleTitle(module)}</h1>
-      <p style={styles.muted}>
+      <Title order={2}>{moduleTitle(module)}</Title>
+      <Text c="dimmed" mt="sm">
         Logged in as <strong>{user.username}</strong> ({user.role})
-      </p>
-      <p style={styles.muted}>
-        API + feature migration for this module is pending in the next slice.
-      </p>
+      </Text>
+      <Text c="dimmed" mt="sm">API + feature migration for this module is pending in the next slice.</Text>
     </main>
   );
 }
@@ -54,11 +69,9 @@ function ModulePage({ module, user }: { module: ModuleKey; user: SessionUser }) 
 function AuthLanding() {
   return (
     <main style={styles.main}>
-      <h1 style={styles.h1}>Auth Module</h1>
-      <p style={styles.muted}>Sign in from the server login page to continue.</p>
-      <a href="/login" style={styles.link}>
-        Open Login
-      </a>
+      <Title order={2}>Auth Module</Title>
+      <Text c="dimmed" mt="sm">Sign in from the server login page to continue.</Text>
+      <Button component="a" href="/login" mt="md" variant="light">Open Login</Button>
     </main>
   );
 }
@@ -71,59 +84,63 @@ function Shell({
   onLogout: () => Promise<void>;
 }) {
   return (
-    <div style={styles.shell}>
-      <header style={styles.header}>
-        <div>
-          <strong>FreshChain</strong>
-          <span style={styles.headerMeta}> {user.username} · {user.role}</span>
-        </div>
-        <nav style={styles.nav}>
-          <NavLink to="/admin" label="Admin" />
-          <NavLink to="/inventory" label="Inventory" />
-          <NavLink to="/delivery" label="Delivery" />
-          <NavLink to="/requests" label="Requests" />
-          <NavLink to="/reporting" label="Reporting" />
-          <button style={styles.logout} onClick={onLogout}>
-            Logout
-          </button>
-        </nav>
-      </header>
-      <Routes>
-        <Route path="/admin" element={<ModulePage module="admin" user={user} />} />
-        <Route
-          path="/inventory"
-          element={<ModulePage module="inventory" user={user} />}
-        />
-        <Route
-          path="/delivery"
-          element={<ModulePage module="delivery" user={user} />}
-        />
-        <Route
-          path="/requests"
-          element={<ModulePage module="requests" user={user} />}
-        />
-        <Route
-          path="/reporting"
-          element={<ModulePage module="reporting" user={user} />}
-        />
-        <Route
-          path="*"
-          element={
-            <Navigate to={ROLE_DEFAULT_ROUTE[user.role] ?? "/inventory"} replace />
-          }
-        />
-      </Routes>
-    </div>
+    <AppShell
+      header={{ height: 64 }}
+      navbar={{ width: 240, breakpoint: "sm" }}
+      padding="md"
+    >
+      <AppShell.Header>
+        <Group justify="space-between" h="100%" px="md">
+          <Text fw={700}>FreshChain</Text>
+          <Group gap="xs">
+            <Text c="dimmed" size="sm">{user.username} · {user.role}</Text>
+            <Button size="xs" variant="light" leftSection={<IconLogout size={14} />} onClick={onLogout}>Logout</Button>
+          </Group>
+        </Group>
+      </AppShell.Header>
+      <AppShell.Navbar p="sm">
+        <Stack gap="xs">
+          <NavLink to="/admin" label="Admin" icon={<IconSettings size={16} />} />
+          <NavLink to="/inventory" label="Inventory" icon={<IconPackage size={16} />} />
+          <NavLink to="/delivery" label="Delivery" icon={<IconBuildingWarehouse size={16} />} />
+          <NavLink to="/requests" label="Requests" icon={<IconClipboardList size={16} />} />
+          <NavLink to="/reporting" label="Reporting" icon={<IconChartBar size={16} />} />
+        </Stack>
+      </AppShell.Navbar>
+      <AppShell.Main>
+        <Routes>
+          <Route path="/admin" element={<ModulePage module="admin" user={user} />} />
+          <Route path="/inventory" element={<ModulePage module="inventory" user={user} />} />
+          <Route path="/delivery" element={<ModulePage module="delivery" user={user} />} />
+          <Route path="/requests" element={<ModulePage module="requests" user={user} />} />
+          <Route path="/reporting" element={<ModulePage module="reporting" user={user} />} />
+          <Route path="*" element={<Navigate to={ROLE_DEFAULT_ROUTE[user.role] ?? "/inventory"} replace />} />
+        </Routes>
+      </AppShell.Main>
+    </AppShell>
   );
 }
 
-function NavLink({ to, label }: { to: `/${ModuleKey}`; label: string }) {
+function NavLink({
+  to,
+  label,
+  icon,
+}: {
+  to: `/${ModuleKey}`;
+  label: string;
+  icon: React.ReactNode;
+}) {
   const location = useLocation();
   const active = location.pathname === to;
   return (
-    <Link to={to} style={{ ...styles.navLink, ...(active ? styles.navLinkActive : {}) }}>
-      {label}
-    </Link>
+    <MantineNavLink
+      component={Link}
+      to={to}
+      label={label}
+      leftSection={icon}
+      active={active}
+      variant="light"
+    />
   );
 }
 
@@ -171,44 +188,15 @@ function App() {
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  shell: { minHeight: "100vh", fontFamily: "system-ui, sans-serif", background: "#f8fafc" },
-  header: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "12px 20px",
-    borderBottom: "1px solid #e2e8f0",
-    background: "#ffffff",
-    position: "sticky",
-    top: 0,
-  },
-  headerMeta: { color: "#475569", marginLeft: 8, fontSize: 14 },
-  nav: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" },
-  navLink: {
-    padding: "6px 10px",
-    borderRadius: 6,
-    textDecoration: "none",
-    color: "#334155",
-    fontSize: 14,
-  },
-  navLinkActive: { background: "#e2e8f0", color: "#0f172a" },
-  logout: {
-    border: "1px solid #cbd5e1",
-    background: "white",
-    borderRadius: 6,
-    padding: "6px 10px",
-    cursor: "pointer",
-  },
   main: { padding: 24, fontFamily: "system-ui, sans-serif" },
-  h1: { margin: 0, marginBottom: 12, color: "#0f172a" },
-  muted: { color: "#475569", margin: "8px 0" },
-  link: { color: "#0f766e", textDecoration: "none", fontWeight: 600 },
 };
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter basename="/app">
-      <App />
-    </BrowserRouter>
+    <MantineProvider defaultColorScheme="light">
+      <BrowserRouter basename="/app">
+        <App />
+      </BrowserRouter>
+    </MantineProvider>
   </React.StrictMode>
 );
