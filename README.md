@@ -19,6 +19,12 @@ Copy the example env file if you want a clean local override:
 cp .env.example .env
 ```
 
+If `.env` is missing, run the bootstrap helper once:
+
+```bash
+./bootstrap-env.sh
+```
+
 Run the full stack in development mode:
 
 ```bash
