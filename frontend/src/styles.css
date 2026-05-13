@@ -90,3 +90,10 @@ body,
   color: var(--color-medium-gray);
 }
 
+.module-section {
+  margin-top: var(--section-gap);
+}
+
+.metric-card {
+  background: var(--color-pure-white);
+}
