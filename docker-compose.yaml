@@ -1,14 +1,12 @@
-version: "3"
 services:
   db:
     container_name: Database
     image: mysql:8.0
     environment:
       MYSQL_DATABASE: ${DB_NAME:-itp4511_db}
-      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-      MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"
-    ports:
-      - "${DB_PORT:-3306}:3306"
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    expose:
+      - "3306"
     volumes:
       - ./db/:/docker-entrypoint-initdb.d/
       - ./db/data:/var/lib/mysql
@@ -23,6 +21,8 @@ services:
       PMA_HOST: db
       PMA_PORT: ${DB_PORT:-3306}
       PMA_USER: ${DB_USER:-root}
+    profiles:
+      - dev
     restart: always
 
   app:
@@ -38,7 +38,25 @@ services:
       DB_PORT: ${DB_PORT:-3306}
       DB_NAME: ${DB_NAME:-itp4511_db}
       DB_USER: ${DB_USER:-root}
-      DB_PASSWORD: "${DB_PASSWORD:-}"
+      DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
       - db
     restart: always
+
+  bootstrap:
+    image: mysql:8.0
+    container_name: freshchain-bootstrap
+    depends_on:
+      - db
+    volumes:
+      - ./db/:/files:ro
+      - ./docker/bootstrap.sh:/bootstrap.sh:ro
+    environment:
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD}
+    entrypoint: ["/bin/sh", "/bootstrap.sh"]
+    restart: "no"
+    profiles:
+      - bootstrap
