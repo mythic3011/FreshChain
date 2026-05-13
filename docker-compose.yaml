@@ -4,21 +4,41 @@ services:
     container_name: Database
     image: mysql:8.0
     environment:
-      MYSQL_DATABASE: itp4511_db
+      MYSQL_DATABASE: ${DB_NAME:-itp4511_db}
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"
     ports:
-      - 3306:3306
+      - "${DB_PORT:-3306}:3306"
     volumes:
       - ./db/:/docker-entrypoint-initdb.d/
       - ./db/data:/var/lib/mysql
     restart: always
+
   phpmyadmin:
     container_name: dbWebUi
     image: phpmyadmin/phpmyadmin
     ports:
-      - 9980:80
+      - "${PMA_PORT:-9980}:80"
     environment:
       PMA_HOST: db
-      PMA_PORT: 3306
-      PMA_USER: root
+      PMA_PORT: ${DB_PORT:-3306}
+      PMA_USER: ${DB_USER:-root}
+    restart: always
+
+  app:
+    container_name: FreshChainApp
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-freshchain:dev}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-itp4511_db}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: "${DB_PASSWORD:-}"
+    depends_on:
+      - db
     restart: always
