@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" %> <%@ page
-import="ict.bean.DeliveryBean" %> <%@ page import="java.util.ArrayList" %> <%@
+import="com.freshchain.bean.DeliveryBean" %> <%@ page import="java.util.ArrayList" %> <%@
 page import="java.util.HashMap" %> <% ArrayList<DeliveryBean>
   consumptionRecords = (ArrayList<DeliveryBean
     >) request.getAttribute("consumptionRecords"); %> <% HashMap<String,

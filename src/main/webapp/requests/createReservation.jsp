@@ -3,7 +3,7 @@
 <% String shopId = (String)
         session.getAttribute("shopId");
     if (shopId == null) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect(request.getContextPath() + "/auth/login.jsp");
         return;
     } %>
 <!DOCTYPE html>
@@ -17,10 +17,11 @@
     <h2 class="text-2xl font-bold mb-6 text-center">Create Reservation</h2>
 
     <form
-            action="ReserveServlet"
+            action="<%= request.getContextPath() %>/ReserveServlet"
             method="post"
             class="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto mb-6"
     >
+        <input type="hidden" name="csrfToken" value="${csrfToken}" />
         <input type="hidden" name="action" value="add"/>
         <div class="mb-4">
             <label for="reservationId" class="block text-gray-700 mb-1"
@@ -94,7 +95,7 @@
 
     <div class="flex justify-center space-x-4">
         <a
-                href="viewReservation.jsp"
+                href="<%= request.getContextPath() %>/ReserveServlet"
                 class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
         >📄 View My Reservations</a
         >

@@ -11,7 +11,7 @@
 
     <tag>
         <name>storeDashboard</name>
-        <tag-class>ict.tag.StoreDashboardTag</tag-class>
+        <tag-class>com.freshchain.tag.StoreDashboardTag</tag-class>
         <body-content>empty</body-content>
     </tag>
 </taglib>

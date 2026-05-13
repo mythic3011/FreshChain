@@ -1,13 +1,13 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="ict.bean.FruitBean" %>
-<%@ page import="ict.bean.CityBean" %>
+<%@ page import="com.freshchain.bean.FruitBean" %>
+<%@ page import="com.freshchain.bean.CityBean" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Map" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%
-    ict.bean.FruitBean editFruit = (ict.bean.FruitBean) request.getAttribute("editFruit");
+    com.freshchain.bean.FruitBean editFruit = (com.freshchain.bean.FruitBean) request.getAttribute("editFruit");
     if (editFruit == null) {
-        editFruit = new ict.bean.FruitBean();
+        editFruit = new com.freshchain.bean.FruitBean();
     }
     int totalFruits = 0;
     ArrayList<FruitBean> fruits = (ArrayList<FruitBean>) request.getAttribute("fruits");
@@ -221,7 +221,7 @@
                     <label class="block text-gray-700 font-medium mb-2">Source Country:</label>
                     <div class="relative">
                         <i class="fas fa-globe absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                        <select name="sourceCountryId" onchange="this.form.submit()" required
+                        <select name="sourceCountryId" data-submit-on-change required
                                 class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
                             <option value="">Select a Country</option>
                             <c:if test="${not empty countryMap}">
@@ -269,6 +269,7 @@
             </form>
 
             <form action="adminFruit" method="post" class="flex flex-col p-6 mt-4">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
                 <% if (request.getAttribute("filterCountryId") != null) { %>
                 <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>"/>
                 <% } %>
@@ -338,13 +339,13 @@
                                 }
 
                                 boolean citiesAvailable = false;
-                                java.util.ArrayList<ict.bean.CityBean> citiesList = (java.util.ArrayList<ict.bean.CityBean>) request.getAttribute("citiesInCountry");
+                                java.util.ArrayList<com.freshchain.bean.CityBean> citiesList = (java.util.ArrayList<com.freshchain.bean.CityBean>) request.getAttribute("citiesInCountry");
                                 citiesAvailable = citiesList != null && !citiesList.isEmpty();
                             %>
                             <% if (!citiesAvailable) { %>
                             <option value="">First select a country</option>
                             <% } else {
-                                for (ict.bean.CityBean city : citiesList) {
+                                for (com.freshchain.bean.CityBean city : citiesList) {
                             %>
                             <option value="<%= city.getCityId() %>" <%= (editFruit.getSourceCityId() != null && editFruit.getSourceCityId().equals(city.getCityId())) ? "selected" : "" %>>
                                 <%= city.getCityName() %> (<%= city.getCityId() %>)
@@ -440,11 +441,22 @@
                                class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-700 rounded-md hover:bg-blue-200 mr-2 transition-colors">
                                 <i class="fas fa-edit mr-1"></i> Edit
                             </a>
-                            <a href="adminFruit?action=delete&id=<%= java.net.URLEncoder.encode(fruit.getFruitId(), "UTF-8") %><%= request.getAttribute("filterCountryId") != null ? "&filterCountryId=" + java.net.URLEncoder.encode((String)request.getAttribute("filterCountryId"), "UTF-8") : "" %><%= request.getParameter("searchQuery") != null ? "&searchQuery=" + java.net.URLEncoder.encode(request.getParameter("searchQuery"), "UTF-8") : "" %>"
-                               onclick="return confirm('Are you sure you want to delete this fruit?');"
-                               class="inline-flex items-center px-3 py-1 bg-red-100 text-red-700 rounded-md hover:bg-red-200 transition-colors">
-                                <i class="fas fa-trash-alt mr-1"></i> Delete
-                            </a>
+                            <form action="adminFruit" method="post" class="inline-block">
+                                <input type="hidden" name="csrfToken" value="${csrfToken}" />
+                                <input type="hidden" name="action" value="delete" />
+                                <input type="hidden" name="id" value="<%= fruit.getFruitId() %>" />
+                                <% if (request.getAttribute("filterCountryId") != null) { %>
+                                <input type="hidden" name="filterCountryId" value="<%= request.getAttribute("filterCountryId") %>" />
+                                <% } %>
+                                <% if (request.getParameter("searchQuery") != null) { %>
+                                <input type="hidden" name="searchQuery" value="<%= request.getParameter("searchQuery") %>" />
+                                <% } %>
+                                <button type="submit"
+                                        data-confirm="Are you sure you want to delete this fruit?"
+                                        class="inline-flex items-center px-3 py-1 bg-red-100 text-red-700 rounded-md hover:bg-red-200 transition-colors">
+                                    <i class="fas fa-trash-alt mr-1"></i> Delete
+                                </button>
+                            </form>
                         </td>
                     </tr>
                     <% }
@@ -477,6 +489,7 @@
     </div>
 
     <jsp:include page="/common/footer.jsp"></jsp:include>
+    <script src="${pageContext.request.contextPath}/admin/admin-ui-hooks.js"></script>
 
 </body>
 </html>

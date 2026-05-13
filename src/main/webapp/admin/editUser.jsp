@@ -1,6 +1,6 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ page import="ict.bean.UserBean" %>
+<%@ page import="com.freshchain.bean.UserBean" %>
 <%@ page import="java.util.ArrayList" %>
 
 <!DOCTYPE html>
@@ -73,6 +73,7 @@
             if (user != null) {
         %>
         <form action="${pageContext.request.contextPath}/user" method="post">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
             <input type="hidden" name="originalUsername" value="<%= user.getUsername() %>">
             <%
                 String step = (String) request.getAttribute("step");

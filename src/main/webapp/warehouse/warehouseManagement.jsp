@@ -1,13 +1,13 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ page import="ict.bean.WarehouseBean" %>
-<%@ page import="ict.bean.UserBean" %>
+<%@ page import="com.freshchain.bean.WarehouseBean" %>
+<%@ page import="com.freshchain.bean.UserBean" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.Map" %>
 <%
     UserBean currentUser = (UserBean) session.getAttribute("user");
     if (currentUser == null || !"Admin".equals(currentUser.getRole())) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect(request.getContextPath() + "/auth/login.jsp");
         return;
     }
 %>
@@ -282,6 +282,7 @@
                                 </a>
                                 <form action="${pageContext.request.contextPath}/warehouse" method="post"
                                       class="inline-block">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="${w.warehouseId}">
                                     <button type="submit"

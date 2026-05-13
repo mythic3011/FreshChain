@@ -1,4 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -7,60 +9,10 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
   />
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script>
-    $(document).ready(function () {
-      $("#userDropdownBtn").click(function (e) {
-        e.preventDefault();
-        $("#userDropdownMenu").toggleClass("hidden");
-        $("#notificationsDropdown").addClass("hidden");
-      });
-
-      $("#notificationsBtn").click(function (e) {
-        e.preventDefault();
-        $("#notificationsDropdown").toggleClass("hidden");
-        $("#userDropdownMenu").addClass("hidden");
-      });
-
-      $("#mobileSidebarToggle").click(function () {
-        $(".mobile-sidebar").toggleClass("translate-x-0 -translate-x-full");
-        $(".mobile-sidebar-overlay").toggleClass("hidden");
-      });
-
-      $(".mobile-sidebar-overlay").click(function () {
-        $(".mobile-sidebar")
-          .removeClass("translate-x-0")
-          .addClass("-translate-x-full");
-        $(this).addClass("hidden");
-      });
-
-      $(document).click(function (e) {
-        if (
-          !$(e.target).closest(".dropdown-container").length &&
-          !$(e.target).is("#userDropdownBtn")
-        ) {
-          $("#userDropdownMenu").addClass("hidden");
-        }
-        if (
-          !$(e.target).closest("#notificationsDropdown").length &&
-          !$(e.target).is("#notificationsBtn")
-        ) {
-          $("#notificationsDropdown").addClass("hidden");
-        }
-      });
-
-      function displayDate() {
-        const now = new Date();
-        const options = {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        };
-        $("#currentDate").text(now.toLocaleDateString("en-US", options));
-      }
-      displayDate();
-    });
-  </script>
+  <script
+    src="${pageContext.request.contextPath}/common/js/ui-primitives.js"
+    defer
+  ></script>
   <style>
     body {
       display: flex;
@@ -107,7 +59,6 @@
   </style>
 </head>
 
-<% String headerUri = request.getRequestURI(); String headerPageName =
-headerUri.substring(headerUri.lastIndexOf("/") + 1); if
-(!headerPageName.equals("login.jsp")) { %> <%@ include file="navbar.jsp" %> <% }
-%>
+<c:if test="${not fn:endsWith(pageContext.request.requestURI, '/auth/login.jsp')}">
+  <jsp:include page="/common/navbar.jsp" />
+</c:if>

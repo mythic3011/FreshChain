@@ -1,12 +1,11 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %> <%@ page
-import="ict.bean.UserBean" %> <%@ taglib prefix="t"
-uri="http://example.com/store-tags" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="t" uri="http://example.com/store-tags" %>
 
-<jsp:useBean id="user" class="ict.bean.UserBean" scope="session" />
-
-<% if (user == null || !"StoreStaff".equals(user.getRole())) {
-response.sendRedirect("login.jsp"); return; } session.setAttribute("shopId",
-user.getStore_id()); %>
+<c:if test="${empty sessionScope.user or sessionScope.user.role != 'StoreStaff'}">
+  <c:redirect url="/login" />
+</c:if>
+<c:set var="shopId" value="${sessionScope.user.store_id}" scope="session" />
 
 <!DOCTYPE html>
 <html>
@@ -18,12 +17,11 @@ user.getStore_id()); %>
     <div class="container mx-auto px-4 py-8 flex-grow">
       <div class="flex flex-col items-center mb-8">
         <h1 class="text-3xl font-bold text-gray-900 flex items-center">
-          <i class="fas fa-store mr-3 text-blue-600"></i> Welcome, <%=
-          user.getUsername() %> 👋
+          <i class="fas fa-store mr-3 text-blue-600"></i> Welcome, <c:out value="${sessionScope.user.username}" /> 👋
         </h1>
         <p class="text-gray-500 text-sm mt-2">
           You're logged in as store staff of
-          <strong>Store #<%= user.getStore_id() %> </strong>.
+          <strong>Store #<c:out value="${sessionScope.user.store_id}" /></strong>.
         </p>
       </div>
 
@@ -38,7 +36,8 @@ user.getStore_id()); %>
       </div>
 
       <div class="mt-10 flex justify-center">
-        <form class="logout-form" action="login" method="post">
+        <form class="logout-form" action="${pageContext.request.contextPath}/login" method="post">
+          <input type="hidden" name="csrfToken" value="${csrfToken}" />
           <input type="hidden" name="action" value="logout" />
           <button
             type="submit"

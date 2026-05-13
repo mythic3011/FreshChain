@@ -67,7 +67,9 @@
         </div>
         <% } %>
         <form action="${pageContext.request.contextPath}/user"
-              method="post"><% String step = (String) request.getAttribute("step");
+              method="post">
+            <input type="hidden" name="csrfToken" value="${csrfToken}" />
+            <% String step = (String) request.getAttribute("step");
             if (step == null || step.equals("")) { %>
             <div class="p-6">
                 <div class="form-header p-4 mb-6 rounded-t-lg">
@@ -326,5 +328,6 @@
         </form>
     </div>
 </div>
+<script src="${pageContext.request.contextPath}/admin/admin-ui-hooks.js"></script>
 </body>
 </html>

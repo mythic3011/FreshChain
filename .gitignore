@@ -62,8 +62,8 @@ db/data/#ib_16384_0.dblwr
 *.swp
 *~.nib
 
-\target\classes\ict\db\
-\target\classes\ict\servlet\
+/target/classes/ict/db/
+/target/classes/ict/servlet/
 ### Intellij template
 # Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider
 # Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
@@ -318,3 +318,5 @@ Temporary Items
 .env.development.local
 .env.test.local
 .env.production.local
+frontend/node_modules
+frontend/node

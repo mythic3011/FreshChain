@@ -1,7 +1,7 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ page import="ict.bean.CountryBean" %>
-<%@ page import="ict.bean.CityBean" %>
+<%@ page import="com.freshchain.bean.CountryBean" %>
+<%@ page import="com.freshchain.bean.CityBean" %>
 <%@ page import="java.util.ArrayList" %>
 
 <!DOCTYPE html>
@@ -49,6 +49,7 @@
 
     <div class="form-container bg-white p-6">
         <form action="${pageContext.request.contextPath}/warehouse" method="post" class="space-y-6">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
             <input type="hidden" name="action" value="create">
 
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">

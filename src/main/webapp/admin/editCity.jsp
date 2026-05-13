@@ -1,6 +1,6 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ page import="ict.bean.CityBean" %>
+<%@ page import="com.freshchain.bean.CityBean" %>
 <%@ page import="java.util.ArrayList" %>
 
 <!DOCTYPE html>
@@ -110,6 +110,7 @@
             if (city != null) {
         %>
         <form action="${pageContext.request.contextPath}/city" method="post">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
             <% if (step == null || step.equals("")) { %>
             <div class="p-6">
                 <div class="form-header p-4 mb-6 rounded-t-lg">

@@ -1,6 +1,6 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ page import="ict.bean.CityBean" %>
+<%@ page import="com.freshchain.bean.CityBean" %>
 <%@ page import="java.util.ArrayList" %>
 
 <!DOCTYPE html>
@@ -223,11 +223,12 @@
                                 </a>
                                 <form action="${pageContext.request.contextPath}/city" method="post"
                                       class="inline-block">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="${city.cityId}">
                                     <button type="submit"
                                             class="action-button flex items-center bg-red-500 text-white hover:bg-red-600 px-3 py-1.5 rounded-md shadow-sm"
-                                            onclick="return confirm('Are you sure you want to delete this city?')">
+                                            data-confirm="Are you sure you want to delete this city?">
                                         <i class="fas fa-trash-alt mr-1.5"></i> Delete
                                     </button>
                                 </form>
@@ -251,5 +252,6 @@
 </div>
 
 <%@ include file="/common/footer.jsp" %>
+<script src="${pageContext.request.contextPath}/admin/admin-ui-hooks.js"></script>
 </body>
 </html>

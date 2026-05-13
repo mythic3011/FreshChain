@@ -1,11 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" %>
-<%@ page import="ict.bean.StockBean" %>
+<%@ page import="com.freshchain.bean.StockBean" %>
 <%@ page import="java.util.*" %>
 <%@ page session="true" %>
 <%
     String shopId = (String) session.getAttribute("shopId");
     if (shopId == null) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect(request.getContextPath() + "/auth/login.jsp");
         return;
     }
 
@@ -49,6 +49,7 @@
             <h3 class="text-xl font-semibold text-gray-800">Borrow Request Form</h3>
         </div>
         <form method="post" action="borrowFruit" class="flex flex-col">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
             <div class="mb-4">
                 <label class="block text-gray-700 font-medium mb-2">Fruit ID:</label>
                 <div class="relative">

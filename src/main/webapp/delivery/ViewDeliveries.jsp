@@ -1,6 +1,6 @@
-<%@ page import="java.util.*, ict.bean.DeliveryBean" %>
-<%@ page import="ict.db.DeliveryDB" %>
-<%@ page import="ict.db.StockDB" %>
+<%@ page import="java.util.*, com.freshchain.bean.DeliveryBean" %>
+<%@ page import="com.freshchain.db.DeliveryDB" %>
+<%@ page import="com.freshchain.db.StockDB" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%
     String dbUrl = application.getInitParameter("dbUrl");
@@ -95,6 +95,7 @@
                 <td class="px-4 py-3 border-t"><%= d.getDeliveredAt() %></td>
                 <td class="px-4 py-3 border-t text-center">
                   <form method="post" action="<%= contextPath %>/Delivery">
+                    <input type="hidden" name="csrfToken" value="${csrfToken}" />
                     <input type="hidden" name="action" value="finish" />
                     <input type="hidden" name="type" value="<%= d.getType() %>" />
                     <input type="hidden" name="referenceId" value="<%= d.getReferenceId() %>" />
@@ -183,7 +184,7 @@
         </div>
 
         <div class="flex flex-wrap gap-4 mt-8">
-          <a href="<%= contextPath %>/delivery/WarehouseDelivery.jsp" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+          <a href="<%= contextPath %>/WarehouseDelivery" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
             <i class="fas fa-truck-loading"></i>
             Manage Deliveries
           </a>

@@ -173,14 +173,14 @@
             </li>
             <li>
               <a
-                href="<%= request.getContextPath() %>/delivery/WarehouseDelivery.jsp"
+                href="${pageContext.request.contextPath}/delivery/WarehouseDelivery.jsp"
                 class="text-yellow-600 hover:underline"
                 ><i class="fas fa-truck mr-2"></i>Warehouse Deliveries</a
               >
             </li>
             <li>
               <a
-                href="<%= request.getContextPath() %>/delivery/ViewDeliveries.jsp"
+                href="${pageContext.request.contextPath}/delivery/ViewDeliveries.jsp"
                 class="text-yellow-600 hover:underline"
                 ><i class="fas fa-clipboard-list mr-2"></i>View All
                 Deliveries</a
@@ -194,7 +194,7 @@
         <h2 class="text-xl font-semibold mb-4 text-gray-800">General Pages</h2>
         <ul class="space-y-2">
           <li>
-            <a href="login.jsp" class="text-gray-600 hover:underline"
+            <a href="auth/login.jsp" class="text-gray-600 hover:underline"
               ><i class="fas fa-sign-in-alt mr-2"></i>Login Page</a
             >
           </li>

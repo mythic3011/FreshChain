@@ -42,6 +42,7 @@
                 method="post"
                 class="space-y-4"
         >
+            <input type="hidden" name="csrfToken" value="${csrfToken}" />
             <input type="hidden" name="action" value="create"/>
             <div>
                 <label
@@ -75,5 +76,6 @@
     </div>
 </div>
 <%@ include file="/common/footer.jsp" %>
+<script src="${pageContext.request.contextPath}/admin/admin-ui-hooks.js"></script>
 </body>
 </html>

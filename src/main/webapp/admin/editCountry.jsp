@@ -2,7 +2,7 @@
 <%@ taglib
         uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ page
-        import="ict.bean.CountryBean" %>
+        import="com.freshchain.bean.CountryBean" %>
 
 <!DOCTYPE html>
 <html>
@@ -113,6 +113,7 @@
                     action="${pageContext.request.contextPath}/country"
                     method="post"
             >
+                <input type="hidden" name="csrfToken" value="${csrfToken}" />
                 <input type="hidden" name="action" value="update"/>
 
                 <div class="mb-5">
@@ -202,5 +203,6 @@
     </div>
 </div>
 <%@ include file="/common/footer.jsp" %>
+<script src="${pageContext.request.contextPath}/admin/admin-ui-hooks.js"></script>
 </body>
 </html>

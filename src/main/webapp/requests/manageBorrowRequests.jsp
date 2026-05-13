@@ -1,4 +1,4 @@
-<%@ page import="ict.bean.BorrowRequestBean" %>
+<%@ page import="com.freshchain.bean.BorrowRequestBean" %>
 <%@ page import="java.util.List"
 %>
 <%@ page import="java.util.HashMap" %>
@@ -643,6 +643,7 @@
                                     action="processBorrowRequest"
                                     class="flex space-x-2"
                             >
+                                <input type="hidden" name="csrfToken" value="${csrfToken}" />
                                 <input
                                         type="hidden"
                                         name="requestId"
@@ -717,80 +718,7 @@
 
 <jsp:include page="/common/footer.jsp"></jsp:include>
 
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const tabSent = document.getElementById("tab-sent");
-        const tabReceived = document.getElementById("tab-received");
-        const sentContent = document.getElementById(
-            "sent-requests-content"
-        );
-        const receivedContent = document.getElementById(
-            "received-requests-content"
-        );
-        const searchInput = document.getElementById("requestSearch");
-        const statusFilter = document.getElementById("statusFilter");
-        const resetFilter = document.getElementById("resetFilter");
-
-        tabSent.addEventListener("click", function () {
-            tabSent.classList.add("active");
-            tabReceived.classList.remove("active");
-            sentContent.classList.remove("hidden");
-            receivedContent.classList.add("hidden");
-        });
-
-        tabReceived.addEventListener("click", function () {
-            tabReceived.classList.add("active");
-            tabSent.classList.remove("active");
-            receivedContent.classList.remove("hidden");
-            sentContent.classList.add("hidden");
-        });
-
-        function filterTable(tableId) {
-            const table = document.getElementById(tableId);
-            if (!table) return;
-
-            const rows = table.querySelectorAll("tbody tr");
-            const searchQuery = searchInput.value.toLowerCase();
-            const statusQuery = statusFilter.value.toLowerCase();
-
-            rows.forEach((row) => {
-                if (row.querySelector(".empty-state")) return;
-
-                const rowText = row.textContent.toLowerCase();
-                const statusText = row.querySelector(".status-badge")
-                    ? row
-                        .querySelector(".status-badge")
-                        .textContent.toLowerCase()
-                    : "";
-
-                const matchesSearch =
-                    searchQuery === "" || rowText.includes(searchQuery);
-                const matchesStatus =
-                    statusQuery === "all" || statusText === statusQuery;
-
-                row.style.display =
-                    matchesSearch && matchesStatus ? "" : "none";
-            });
-        }
-
-        searchInput.addEventListener("keyup", function () {
-            filterTable("sentRequestsTable");
-            filterTable("receivedRequestsTable");
-        });
-
-        statusFilter.addEventListener("change", function () {
-            filterTable("sentRequestsTable");
-            filterTable("receivedRequestsTable");
-        });
-
-        resetFilter.addEventListener("click", function () {
-            searchInput.value = "";
-            statusFilter.value = "all";
-            filterTable("sentRequestsTable");
-            filterTable("receivedRequestsTable");
-        });
-    });
-</script>
+<script src="${pageContext.request.contextPath}/requests/manageBorrowRequests.hooks.js"></script>
 </body>
 </html>
 </BorrowRequestBean></BorrowRequestBean

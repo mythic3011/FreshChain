@@ -1,16 +1,16 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.*,
-                 ict.bean.StockBean,
-                 ict.bean.CountryFruitStockBean,
-                 ict.bean.CountryFruitNeedBean,
-                 ict.bean.UserBean" %>
+                 com.freshchain.bean.StockBean,
+                 com.freshchain.bean.CountryFruitStockBean,
+                 com.freshchain.bean.CountryFruitNeedBean,
+                 com.freshchain.bean.UserBean" %>
 <%@ taglib prefix="t" uri="http://example.com/store-tags"
 %>
 
-<jsp:useBean id="user" class="ict.bean.UserBean" scope="session"/>
+<jsp:useBean id="user" class="com.freshchain.bean.UserBean" scope="session"/>
 
 <% if (user == null || !"WarehouseStaff".equals(user.getRole())) {
-    response.sendRedirect("login.jsp");
+    response.sendRedirect(request.getContextPath() + "/auth/login.jsp");
     return;
 }
     List<StockBean>
@@ -128,6 +128,7 @@
                 </div>
                 <div class="mt-4 md:mt-0 flex space-x-3">
                     <form method="post" action="WarehouseServlet">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
                         <input type="hidden" name="action" value="refresh"/>
                         <button type="submit"
                                 class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 shadow-md transition-all duration-200 flex items-center">
@@ -155,7 +156,7 @@
                     <p class="text-purple-100 mb-3">Track and manage all fruit deliveries across the FreshChain network
                         with our enhanced delivery features.</p>
                     <div class="flex flex-wrap gap-2">
-                        <a href="<%= request.getContextPath() %>/delivery/WarehouseDelivery.jsp"
+                        <a href="<%= request.getContextPath() %>/WarehouseDelivery"
                            class="bg-white text-purple-700 hover:bg-purple-100 px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200">Manage
                             Deliveries</a>
                         <a href="<%= request.getContextPath() %>/delivery/ViewDeliveries.jsp"
@@ -233,7 +234,7 @@
                class="quick-action-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-cubes mr-2"></i> View All Warehouses
             </a>
-            <a href="<%= request.getContextPath() %>/delivery/WarehouseDelivery.jsp"
+            <a href="<%= request.getContextPath() %>/WarehouseDelivery"
                class="quick-action-btn bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-truck-loading mr-2"></i> Manage Deliveries
             </a>
@@ -419,6 +420,7 @@
                     </div>
                     <div class="p-5">
                         <form method="post" action="WarehouseServlet" class="space-y-4">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
                             <input type="hidden" name="action" value="checkin"/>
 
                             <div class="form-group">

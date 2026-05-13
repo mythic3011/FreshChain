@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
   <head>
@@ -146,23 +147,25 @@
         </div>
 
         <div class="p-8">
-          <% if (request.getAttribute("errorMessage") != null) { %>
+          <c:if test="${not empty requestScope.errorMessage}">
           <div
             class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded alert flex items-center"
             role="alert"
           >
             <i class="fas fa-exclamation-circle mr-3 text-red-500"></i>
-            <p><%= request.getAttribute("errorMessage") %></p>
+            <p><c:out value="${requestScope.errorMessage}" /></p>
           </div>
-          <% } %> <% if (request.getAttribute("successMessage") != null) { %>
+          </c:if>
+          <c:if test="${not empty requestScope.successMessage}">
           <div
             class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded alert flex items-center"
             role="alert"
           >
             <i class="fas fa-check-circle mr-3 text-green-500"></i>
-            <p><%= request.getAttribute("successMessage") %></p>
+            <p><c:out value="${requestScope.successMessage}" /></p>
           </div>
-          <% } else if ("true".equals(request.getParameter("failed"))) { %>
+          </c:if>
+          <c:if test="${empty requestScope.successMessage and param.failed == 'true'}">
           <div
             class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded alert flex items-center"
             role="alert"
@@ -170,8 +173,9 @@
             <i class="fas fa-exclamation-circle mr-3 text-red-500"></i>
             <p>Invalid username or password.</p>
           </div>
-          <% } %>
+          </c:if>
           <form action="login" method="post" class="space-y-5">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
             <input type="hidden" name="action" value="authenticate" />
 
             <div>

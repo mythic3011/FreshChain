@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="ict.bean.ReserveBean" %>
+<%@ page import="com.freshchain.bean.ReserveBean" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page session="true" %>
 <% ArrayList<ReserveBean> reservations = (ArrayList<ReserveBean>) request.getAttribute("reservations"); %>
@@ -70,7 +70,7 @@
                 <i class="fas fa-sync-alt mr-2"></i> Refresh
             </button>
         </form>
-        <a href="createReservation.jsp"
+        <a href="<%= request.getContextPath() %>/requests/createReservation.jsp"
            class="flex items-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
             <i class="fas fa-plus-circle mr-2"></i> Create New Reservation
         </a>

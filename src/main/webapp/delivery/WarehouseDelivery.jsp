@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %> <%@ page
-import="java.util.*, ict.bean.ReserveBean, ict.bean.BorrowRequestBean" %> <%@
+import="java.util.*, com.freshchain.bean.ReserveBean, com.freshchain.bean.BorrowRequestBean" %> <%@
 taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <!DOCTYPE html>
@@ -126,6 +126,7 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
                       </td>
                       <td class="px-4 py-3 border-t text-center">
                         <form method="post" action="<%= request.getContextPath() %>/Delivery">
+                          <input type="hidden" name="csrfToken" value="${csrfToken}" />
                           <input type="hidden" name="action" value="start" />
                           <input
                             type="hidden"
@@ -208,6 +209,7 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
                       </td>
                       <td class="px-4 py-3 border-t text-center">
                         <form method="post" action="<%= request.getContextPath() %>/Delivery">
+                          <input type="hidden" name="csrfToken" value="${csrfToken}" />
                           <input type="hidden" name="action" value="start" />
                           <input type="hidden" name="type" value="Borrow" />
                           <input

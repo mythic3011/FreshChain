@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
-         version="3.1">
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
 
     <welcome-file-list>
-        <welcome-file>common/common/dev_navigation.jsp</welcome-file>
-        <welcome-file>auth/auth/login.jsp</welcome-file>
+        <welcome-file>app/index.html</welcome-file>
+        <welcome-file>common/dev_navigation.jsp</welcome-file>
+        <welcome-file>auth/login.jsp</welcome-file>
     </welcome-file-list>
 
     <!-- Database Configuration -->
@@ -31,14 +32,18 @@
         <session-timeout>
             30
         </session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
     </session-config>
     <servlet>
         <servlet-name>ReserveServlet</servlet-name>
-        <servlet-class>ict.servlet.ReserveServlet</servlet-class>
+        <servlet-class>com.freshchain.requests.web.ReserveServlet</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>WarehouseServlet</servlet-name>
-        <servlet-class>ict.servlet.WarehouseServlet</servlet-class>
+        <servlet-class>com.freshchain.inventory.web.WarehouseServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>WarehouseServlet</servlet-name>
@@ -50,7 +55,7 @@
     </servlet-mapping>
     <servlet>
         <servlet-name>ReserveReportServlet</servlet-name>
-        <servlet-class>ict.servlet.ReserveReportServlet</servlet-class>
+        <servlet-class>com.freshchain.reporting.web.ReserveReportServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ReserveReportServlet</servlet-name>

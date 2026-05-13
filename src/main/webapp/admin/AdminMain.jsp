@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %> <%@ page
-import="ict.bean.UserBean" %> <% UserBean user = (UserBean)
+import="com.freshchain.bean.UserBean" %> <% UserBean user = (UserBean)
 session.getAttribute("user"); if (user == null ||
-!"Admin".equals(user.getRole())) { response.sendRedirect("login.jsp"); return; }
+!"Admin".equals(user.getRole())) { response.sendRedirect(request.getContextPath() + "/auth/login.jsp"); return; }
 %>
 <!DOCTYPE html>
 <html>
@@ -55,6 +55,7 @@ session.getAttribute("user"); if (user == null ||
           </li>
         </ul>
         <form action="login" method="post" class="mt-6 text-center">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
           <input type="hidden" name="action" value="logout" />
           <input
             type="submit"

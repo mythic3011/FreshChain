@@ -1,10 +1,11 @@
-FROM maven:3.8.8-eclipse-temurin-17 AS builder
+FROM maven:3.9.8-eclipse-temurin-21 AS builder
 WORKDIR /build
 COPY pom.xml ./
+COPY frontend ./frontend
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-FROM tomcat:9.0-jdk17
+FROM tomcat:10.1.24-jre21-temurin
 RUN apt-get update && apt-get install -y unzip && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /build/target/*.war /tmp/app.war
 RUN mkdir -p /usr/local/tomcat/webapps/ROOT \

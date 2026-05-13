@@ -138,11 +138,12 @@
                                     </a>
                                     <form action="${pageContext.request.contextPath}/user" method="post"
                                           class="inline-block">
+              <input type="hidden" name="csrfToken" value="${csrfToken}" />
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="id" value="${u.uid}">
                                         <button type="submit"
                                                 class="action-button flex items-center bg-red-500 text-white hover:bg-red-600 px-3 py-1.5 rounded-md shadow-sm"
-                                                onclick="return confirm('Are you sure you want to delete this user?')">
+                                                data-confirm="Are you sure you want to delete this user?">
                                             <i class="fas fa-trash-alt mr-1.5"></i> Delete
                                         </button>
                                     </form>
@@ -160,5 +161,6 @@
         </div>
     </div>
     <%@ include file="/common/footer.jsp" %>
+<script src="${pageContext.request.contextPath}/admin/admin-ui-hooks.js"></script>
 </body>
 </html>
