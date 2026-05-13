@@ -5,7 +5,7 @@
 <%
     String shopId = (String) session.getAttribute("shopId");
     if (shopId == null) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("auth/auth/login.jsp");
         return;
     }
     ArrayList<StockBean> stocks = (ArrayList<StockBean>) request.getAttribute("stocks");
@@ -458,15 +458,15 @@
 
                 <!-- Quick Links -->
                 <div class="flex flex-wrap gap-4">
-                    <a href="viewOtherShopStocks.jsp"
+                    <a href="store/store/viewOtherShopStocks.jsp"
                        class="action-button bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                         <i class="fas fa-store-alt mr-2"></i> View Other Shops
                     </a>
-                    <a href="borrowFruit.jsp"
+                    <a href="requests/requests/borrowFruit.jsp"
                        class="action-button bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                         <i class="fas fa-hand-holding mr-2"></i> Borrow Fruits
                     </a>
-                    <a href="StoreStaffMain.jsp"
+                    <a href="store/store/StoreStaffMain.jsp"
                        class="action-button bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                         <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
                     </a>

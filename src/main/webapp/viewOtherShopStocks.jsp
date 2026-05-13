@@ -307,7 +307,7 @@
                 There are no other shops in your city with available stock, or all shops may be out of inventory.
             </p>
             <div class="mt-6">
-                <a href="StoreStaffMain.jsp"
+                <a href="store/store/StoreStaffMain.jsp"
                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
                     <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
                 </a>
@@ -412,11 +412,11 @@
 
         <!-- Quick Links -->
         <div class="flex flex-wrap gap-4 mt-8">
-            <a href="manageBorrowRequests.jsp"
+            <a href="requests/requests/manageBorrowRequests.jsp"
                class="action-button bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                 <i class="fas fa-clipboard-list mr-2"></i> View Borrow Requests
             </a>
-            <a href="StoreStaffMain.jsp"
+            <a href="store/store/StoreStaffMain.jsp"
                class="action-button bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                 <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
             </a>

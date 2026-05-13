@@ -51,7 +51,7 @@ public class CreateBorrowRequestServlet extends HttpServlet {
             req.setQuantity(quantity);
 
             boolean success = db.createBorrowRequest(req);
-            response.sendRedirect("viewOtherShopStocks.jsp?borrowRequest=" + (success ? "success" : "fail"));
+            response.sendRedirect("store/store/viewOtherShopStocks.jsp?borrowRequest=" + (success ? "success" : "fail"));
         } catch (SQLException ex) {
         }
     }

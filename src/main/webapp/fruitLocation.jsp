@@ -144,7 +144,7 @@
                             <i class="fas fa-sync-alt mr-2"></i> Refresh Data
                         </button>
                     </form>
-                    <a href="WarehouseStaffMain.jsp"
+                    <a href="warehouse/warehouse/WarehouseStaffMain.jsp"
                        class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 shadow-md transition-all duration-200 flex items-center">
                         <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
                     </a>
@@ -371,19 +371,19 @@
 
         <!-- Quick Links Section -->
         <div class="mt-8 flex flex-wrap gap-4 justify-center">
-            <a href="createReservation.jsp"
+            <a href="requests/requests/createReservation.jsp"
                class="action-button bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                 <i class="fas fa-calendar-plus mr-2"></i> Create Reservation
             </a>
-            <a href="viewOtherShopStocks.jsp"
+            <a href="store/store/viewOtherShopStocks.jsp"
                class="action-button bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                 <i class="fas fa-store-alt mr-2"></i> View Shop Stocks
             </a>
-            <a href="viewReservation.jsp"
+            <a href="requests/requests/viewReservation.jsp"
                class="action-button bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                 <i class="fas fa-list-alt mr-2"></i> View Reservations
             </a>
-            <a href="WarehouseStaffMain.jsp"
+            <a href="warehouse/warehouse/WarehouseStaffMain.jsp"
                class="action-button bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center">
                 <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
             </a>

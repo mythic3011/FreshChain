@@ -38,7 +38,7 @@ public class UserManagementServlet extends HttpServlet {
         if (action == null) {
             ArrayList<UserBean> users = userDb.getAllUsersWithDetails();
             request.setAttribute("userList", users);
-            RequestDispatcher dispatcher = request.getRequestDispatcher("userManagement.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/userManagement.jsp");
             dispatcher.forward(request, response);
         } else if (action.equals("add")) {
             ArrayList<String> roles = new ArrayList<>();
@@ -46,7 +46,7 @@ public class UserManagementServlet extends HttpServlet {
             roles.add("StoreStaff");
             roles.add("WarehouseStaff");
             request.setAttribute("roles", roles);
-            RequestDispatcher dispatcher = request.getRequestDispatcher("addUser.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/addUser.jsp");
             dispatcher.forward(request, response);
         } else if (action.equals("edit")) {
             String username = request.getParameter("username");
@@ -61,7 +61,7 @@ public class UserManagementServlet extends HttpServlet {
             session.setAttribute("editUserUsername", user.getUsername());
             session.setAttribute("editUserPassword", user.getPassword());
             session.setAttribute("editUserRole", user.getRole());
-            RequestDispatcher dispatcher = request.getRequestDispatcher("editUser.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/editUser.jsp");
             dispatcher.forward(request, response);
         }
     }
@@ -78,7 +78,7 @@ public class UserManagementServlet extends HttpServlet {
                 request.setAttribute("error", "Failed to delete user.");
                 ArrayList<UserBean> users = userDb.getAllUsers();
                 request.setAttribute("userList", users);
-                RequestDispatcher dispatcher = request.getRequestDispatcher("userManagement.jsp");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/userManagement.jsp");
                 dispatcher.forward(request, response);
             }
         } else if (action.equals("selectRole")) {
@@ -93,7 +93,7 @@ public class UserManagementServlet extends HttpServlet {
                 ArrayList<CountryBean> countries = countryDb.getAllCountries();
                 request.setAttribute("countries", countries);
                 request.setAttribute("step", "country");
-                RequestDispatcher dispatcher = request.getRequestDispatcher("addUser.jsp");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/addUser.jsp");
                 dispatcher.forward(request, response);
             } else {
                 UserBean user = new UserBean();
@@ -113,7 +113,7 @@ public class UserManagementServlet extends HttpServlet {
                     roles.add("StoreStaff");
                     roles.add("WarehouseStaff");
                     request.setAttribute("roles", roles);
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("addUser.jsp");
+                    RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/addUser.jsp");
                     dispatcher.forward(request, response);
                 }
             }
@@ -124,7 +124,7 @@ public class UserManagementServlet extends HttpServlet {
             ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(countryId);
             request.setAttribute("cities", cities);
             request.setAttribute("step", "city");
-            RequestDispatcher dispatcher = request.getRequestDispatcher("addUser.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/addUser.jsp");
             dispatcher.forward(request, response);
         } else if (action.equals("selectCity")) {
             String cityId = request.getParameter("cityId");
@@ -141,7 +141,7 @@ public class UserManagementServlet extends HttpServlet {
                 request.setAttribute("locationType", "Warehouse");
             }
             request.setAttribute("step", "location");
-            RequestDispatcher dispatcher = request.getRequestDispatcher("addUser.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/addUser.jsp");
             dispatcher.forward(request, response);
         } else if (action.equals("createUser")) {
             HttpSession session = request.getSession();
@@ -184,7 +184,7 @@ public class UserManagementServlet extends HttpServlet {
                     request.setAttribute("locations", locations);
                     request.setAttribute("locationType", "Warehouse");
                 }
-                RequestDispatcher dispatcher = request.getRequestDispatcher("addUser.jsp");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/addUser.jsp");
                 dispatcher.forward(request, response);
             }
         } else if (action.equals("selectRole-edit")) {
@@ -207,7 +207,7 @@ public class UserManagementServlet extends HttpServlet {
                 ArrayList<CountryBean> countries = countryDb.getAllCountries();
                 request.setAttribute("countries", countries);
                 request.setAttribute("step", "country");
-                RequestDispatcher dispatcher = request.getRequestDispatcher("editUser.jsp");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/editUser.jsp");
                 dispatcher.forward(request, response);
             } else {
                 user.setStore_id(null);
@@ -223,7 +223,7 @@ public class UserManagementServlet extends HttpServlet {
                     roles.add("StoreStaff");
                     roles.add("WarehouseStaff");
                     request.setAttribute("roles", roles);
-                    RequestDispatcher dispatcher = request.getRequestDispatcher("editUser.jsp");
+                    RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/editUser.jsp");
                     dispatcher.forward(request, response);
                 }
             }
@@ -241,7 +241,7 @@ public class UserManagementServlet extends HttpServlet {
             ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(countryId);
             request.setAttribute("cities", cities);
             request.setAttribute("step", "city");
-            RequestDispatcher dispatcher = request.getRequestDispatcher("editUser.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/editUser.jsp");
             dispatcher.forward(request, response);
         } else if (action.equals("selectCity-edit")) {
             String cityId = request.getParameter("cityId");
@@ -265,7 +265,7 @@ public class UserManagementServlet extends HttpServlet {
                 request.setAttribute("locationType", "Warehouse");
             }
             request.setAttribute("step", "location");
-            RequestDispatcher dispatcher = request.getRequestDispatcher("editUser.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/editUser.jsp");
             dispatcher.forward(request, response);
         } else if (action.equals("updateUser")) {
             HttpSession session = request.getSession();
@@ -314,7 +314,7 @@ public class UserManagementServlet extends HttpServlet {
                 roles.add("StoreStaff");
                 roles.add("WarehouseStaff");
                 request.setAttribute("roles", roles);
-                RequestDispatcher dispatcher = request.getRequestDispatcher("editUser.jsp");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("admin/admin/editUser.jsp");
                 dispatcher.forward(request, response);
             }
         }

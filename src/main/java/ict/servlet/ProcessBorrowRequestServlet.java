@@ -35,7 +35,7 @@ public class ProcessBorrowRequestServlet extends HttpServlet {
         String shopId = (String) request.getSession().getAttribute("shopId");
 
         if (shopId == null) {
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("auth/auth/login.jsp");
             return;
         }
 

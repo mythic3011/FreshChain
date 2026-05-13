@@ -93,9 +93,9 @@
               </div>
               <div class="mt-6 md:mt-0">
                 <a
-                  href="<%= role != null && role.equals("admin") ? "AdminMain.jsp" : 
-                       (role != null && role.equals("shop") ? "StoreStaffMain.jsp" : 
-                       (role != null && role.equals("warehouse") ? "WarehouseStaffMain.jsp" : "main.jsp")) %>"
+                  href="<%= role != null && role.equals("admin") ? "admin/admin/AdminMain.jsp" : 
+                       (role != null && role.equals("shop") ? "store/store/StoreStaffMain.jsp" : 
+                       (role != null && role.equals("warehouse") ? "warehouse/warehouse/WarehouseStaffMain.jsp" : "pages/pages/main.jsp")) %>"
                   class="px-6 py-3 bg-white text-indigo-700 rounded-lg hover:bg-indigo-50 shadow-md transition-all duration-200 flex items-center font-semibold"
                 >
                   <i class="fas fa-arrow-left mr-2"></i> Return to Dashboard

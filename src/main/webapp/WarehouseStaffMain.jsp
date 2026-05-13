@@ -10,7 +10,7 @@
 <jsp:useBean id="user" class="ict.bean.UserBean" scope="session"/>
 
 <% if (user == null || !"WarehouseStaff".equals(user.getRole())) {
-    response.sendRedirect("login.jsp");
+    response.sendRedirect("auth/auth/login.jsp");
     return;
 }
     List<StockBean>
@@ -134,7 +134,7 @@
                             <i class="fas fa-sync-alt mr-2"></i> Refresh Data
                         </button>
                     </form>
-                    <a href="dev_navigation.jsp"
+                    <a href="common/common/dev_navigation.jsp"
                        class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 shadow-md transition-all duration-200 flex items-center">
                         <i class="fas fa-sitemap mr-2"></i> Navigation
                     </a>
@@ -155,10 +155,10 @@
                     <p class="text-purple-100 mb-3">Track and manage all fruit deliveries across the FreshChain network
                         with our enhanced delivery features.</p>
                     <div class="flex flex-wrap gap-2">
-                        <a href="WarehouseDelivery.jsp"
+                        <a href="delivery/delivery/WarehouseDelivery.jsp"
                            class="bg-white text-purple-700 hover:bg-purple-100 px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200">Manage
                             Deliveries</a>
-                        <a href="ViewDeliveries.jsp"
+                        <a href="delivery/delivery/ViewDeliveries.jsp"
                            class="bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200">View
                             All Deliveries</a>
                     </div>
@@ -225,19 +225,19 @@
                class="quick-action-btn bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-map-marker-alt mr-2"></i> Fruit Locations
             </a>
-            <a href="manageBorrowRequests.jsp"
+            <a href="requests/requests/manageBorrowRequests.jsp"
                class="quick-action-btn bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-exchange-alt mr-2"></i> Borrow Requests
             </a>
-            <a href="warehouseManagement.jsp"
+            <a href="warehouse/warehouse/warehouseManagement.jsp"
                class="quick-action-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-cubes mr-2"></i> View All Warehouses
             </a>
-            <a href="WarehouseDelivery.jsp"
+            <a href="delivery/delivery/WarehouseDelivery.jsp"
                class="quick-action-btn bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-truck-loading mr-2"></i> Manage Deliveries
             </a>
-            <a href="ViewDeliveries.jsp"
+            <a href="delivery/delivery/ViewDeliveries.jsp"
                class="quick-action-btn bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg flex items-center">
                 <i class="fas fa-clipboard-list mr-2"></i> View All Deliveries
             </a>

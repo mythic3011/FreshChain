@@ -9,7 +9,7 @@
         currentUser = (UserBean) session.getAttribute("user");
     if (currentUser == null
             || !"Admin".equals(currentUser.getRole())) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("auth/auth/login.jsp");
         return;
     }
     int totalShops = 0;
@@ -79,7 +79,7 @@
         </div>
         <div class="flex flex-wrap gap-3 mt-4 md:mt-0">
             <a
-                    href="${pageContext.request.contextPath}/AdminMain.jsp"
+                    href="${pageContext.request.contextPath}/admin/admin/AdminMain.jsp"
                     class="flex items-center bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition-all duration-200"
             >
                 <i class="fas fa-arrow-left mr-2"></i> Back to Admin

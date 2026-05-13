@@ -1,0 +1,104 @@
+COPY: src/main/webapp/WarehouseStaffMain.jsp -> src/main/webapp/warehouse/WarehouseStaffMain.jsp
+COPY: src/main/webapp/warehouseManagement.jsp -> src/main/webapp/warehouse/warehouseManagement.jsp
+COPY: src/main/webapp/addWarehouse.jsp -> src/main/webapp/warehouse/addWarehouse.jsp
+COPY: src/main/webapp/editWarehouse.jsp -> src/main/webapp/warehouse/editWarehouse.jsp
+COPY: src/main/webapp/WarehouseDelivery.jsp -> src/main/webapp/delivery/WarehouseDelivery.jsp
+COPY: src/main/webapp/ViewDeliveries.jsp -> src/main/webapp/delivery/ViewDeliveries.jsp
+COPY: src/main/webapp/addCountry.jsp -> src/main/webapp/admin/addCountry.jsp
+COPY: src/main/webapp/editCountry.jsp -> src/main/webapp/admin/editCountry.jsp
+COPY: src/main/webapp/countryManagement.jsp -> src/main/webapp/admin/countryManagement.jsp
+COPY: src/main/webapp/addCity.jsp -> src/main/webapp/admin/addCity.jsp
+COPY: src/main/webapp/editCity.jsp -> src/main/webapp/admin/editCity.jsp
+COPY: src/main/webapp/cityManagement.jsp -> src/main/webapp/admin/cityManagement.jsp
+COPY: src/main/webapp/addUser.jsp -> src/main/webapp/admin/addUser.jsp
+COPY: src/main/webapp/editUser.jsp -> src/main/webapp/admin/editUser.jsp
+COPY: src/main/webapp/userManagement.jsp -> src/main/webapp/admin/userManagement.jsp
+COPY: src/main/webapp/adminFruit.jsp -> src/main/webapp/admin/adminFruit.jsp
+COPY: src/main/webapp/AdminMain.jsp -> src/main/webapp/admin/AdminMain.jsp
+COPY: src/main/webapp/addShop.jsp -> src/main/webapp/store/addShop.jsp
+COPY: src/main/webapp/editShop.jsp -> src/main/webapp/store/editShop.jsp
+COPY: src/main/webapp/shopManagement.jsp -> src/main/webapp/store/shopManagement.jsp
+COPY: src/main/webapp/StoreStaffMain.jsp -> src/main/webapp/store/StoreStaffMain.jsp
+COPY: src/main/webapp/storeStock.jsp -> src/main/webapp/store/storeStock.jsp
+COPY: src/main/webapp/viewOtherShopStocks.jsp -> src/main/webapp/store/viewOtherShopStocks.jsp
+COPY: src/main/webapp/createReservation.jsp -> src/main/webapp/requests/createReservation.jsp
+COPY: src/main/webapp/viewReservation.jsp -> src/main/webapp/requests/viewReservation.jsp
+COPY: src/main/webapp/manageBorrowRequests.jsp -> src/main/webapp/requests/manageBorrowRequests.jsp
+COPY: src/main/webapp/borrowFruit.jsp -> src/main/webapp/requests/borrowFruit.jsp
+COPY: src/main/webapp/reserveNeeds.jsp -> src/main/webapp/reports/reserveNeeds.jsp
+COPY: src/main/webapp/consumptionReport.jsp -> src/main/webapp/reports/consumptionReport.jsp
+COPY: src/main/webapp/report.jsp -> src/main/webapp/reports/report.jsp
+COPY: src/main/webapp/testReserveReport.jsp -> src/main/webapp/reports/testReserveReport.jsp
+COPY: src/main/webapp/dev_navigation.jsp -> src/main/webapp/common/dev_navigation.jsp
+COPY: src/main/webapp/login.jsp -> src/main/webapp/auth/login.jsp
+COPY: src/main/webapp/main.jsp -> src/main/webapp/pages/main.jsp
+
+Patched files (references that would change):
+src/main/webapp/countryManagement.jsp
+src/main/webapp/consumptionReport.jsp
+src/main/webapp/WarehouseDelivery.jsp
+src/main/webapp/viewReservation.jsp
+src/main/webapp/WarehouseStaffMain.jsp
+src/main/webapp/createReservation.jsp
+src/main/webapp/adminFruit.jsp
+src/main/webapp/addShop.jsp
+src/main/webapp/fruitLocation.jsp
+src/main/webapp/report.jsp
+src/main/webapp/storeStock.jsp
+src/main/webapp/AdminMain.jsp
+src/main/webapp/StoreStaffMain.jsp
+src/main/webapp/borrowFruit.jsp
+src/main/webapp/shopManagement.jsp
+src/main/webapp/reserveNeeds.jsp
+src/main/webapp/warehouseManagement.jsp
+src/main/webapp/viewOtherShopStocks.jsp
+src/main/webapp/ViewDeliveries.jsp
+src/main/webapp/editShop.jsp
+src/main/webapp/manageBorrowRequests.jsp
+src/main/webapp/dev_navigation.jsp
+src/main/webapp/admin/countryManagement.jsp
+src/main/webapp/admin/adminFruit.jsp
+src/main/webapp/admin/AdminMain.jsp
+src/main/webapp/requests/viewReservation.jsp
+src/main/webapp/requests/createReservation.jsp
+src/main/webapp/requests/borrowFruit.jsp
+src/main/webapp/requests/manageBorrowRequests.jsp
+src/main/webapp/common/header.jsp
+src/main/webapp/common/warehouseStaffNavbar.jsp
+src/main/webapp/common/footer.jsp
+src/main/webapp/common/storeStaffNavbar.jsp
+src/main/webapp/common/adminNavbar.jsp
+src/main/webapp/common/navbar.jsp
+src/main/webapp/common/dev_navigation.jsp
+src/main/webapp/WEB-INF/web.xml
+src/main/webapp/delivery/WarehouseDelivery.jsp
+src/main/webapp/delivery/ViewDeliveries.jsp
+src/main/webapp/warehouse/WarehouseStaffMain.jsp
+src/main/webapp/warehouse/warehouseManagement.jsp
+src/main/webapp/reports/consumptionReport.jsp
+src/main/webapp/reports/report.jsp
+src/main/webapp/reports/reserveNeeds.jsp
+src/main/webapp/store/addShop.jsp
+src/main/webapp/store/storeStock.jsp
+src/main/webapp/store/StoreStaffMain.jsp
+src/main/webapp/store/shopManagement.jsp
+src/main/webapp/store/viewOtherShopStocks.jsp
+src/main/webapp/store/editShop.jsp
+src/main/java/ict/servlet/HandleConsumptionReportServlet.java
+src/main/java/ict/servlet/OtherShopStockServlet.java
+src/main/java/ict/servlet/WarehouseServlet.java
+src/main/java/ict/servlet/ReserveServlet.java
+src/main/java/ict/servlet/CreateBorrowRequestServlet.java
+src/main/java/ict/servlet/StockServlet.java
+src/main/java/ict/servlet/AdminFruitServlet.java
+src/main/java/ict/servlet/ViewAllBorrowRequestsServlet.java
+src/main/java/ict/servlet/ReserveReportServlet.java
+src/main/java/ict/servlet/HandleShopServlet.java
+src/main/java/ict/servlet/WarehouseDeliveryServlet.java
+src/main/java/ict/servlet/UserManagementServlet.java
+src/main/java/ict/servlet/ProcessBorrowRequestServlet.java
+src/main/java/ict/servlet/HandleCountryServlet.java
+src/main/java/ict/servlet/HandleWarehouseServlet.java
+src/main/java/ict/servlet/LoginController.java
+src/main/java/ict/servlet/HandleCityServlet.java
+src/main/java/ict/tag/StoreDashboardTag.java

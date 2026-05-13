@@ -5,7 +5,7 @@ uri="http://example.com/store-tags" %>
 <jsp:useBean id="user" class="ict.bean.UserBean" scope="session" />
 
 <% if (user == null || !"StoreStaff".equals(user.getRole())) {
-response.sendRedirect("login.jsp"); return; } session.setAttribute("shopId",
+response.sendRedirect("auth/auth/login.jsp"); return; } session.setAttribute("shopId",
 user.getStore_id()); %>
 
 <!DOCTYPE html>

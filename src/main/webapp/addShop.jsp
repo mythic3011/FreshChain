@@ -6,7 +6,7 @@
 <%
     UserBean currentUser = (UserBean) session.getAttribute("user");
     if (currentUser == null || !"Admin".equals(currentUser.getRole())) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("auth/auth/login.jsp");
         return;
     }
 

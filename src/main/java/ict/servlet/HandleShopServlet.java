@@ -71,7 +71,7 @@ public class HandleShopServlet extends HttpServlet {
             req.setAttribute("cityMap", cityMap);
             req.setAttribute("countryMap", countryMap);
             req.setAttribute("cityCountryMap", cityCountryMap);
-            req.getRequestDispatcher("/shopManagement.jsp").forward(req, res);
+            req.getRequestDispatcher("/store/store/shopManagement.jsp").forward(req, res);
         } else if (action.equals("add")) {
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
             req.setAttribute("countries", countries);
@@ -84,7 +84,7 @@ public class HandleShopServlet extends HttpServlet {
                     req.setAttribute("shopName", shopName);
                 }
             }
-            req.getRequestDispatcher("/addShop.jsp").forward(req, res);
+            req.getRequestDispatcher("/store/store/addShop.jsp").forward(req, res);
         } else if (action.equals("edit")) {
             String shopId = req.getParameter("id");
             ArrayList<ShopBean> allShops = shopDb.getAllShops();
@@ -100,7 +100,7 @@ public class HandleShopServlet extends HttpServlet {
             req.setAttribute("countries", countries);
             ArrayList<CityBean> cities = cityDb.getAllCities();
             req.setAttribute("cities", cities);
-            req.getRequestDispatcher("/editShop.jsp").forward(req, res);
+            req.getRequestDispatcher("/store/store/editShop.jsp").forward(req, res);
         }
     }
 
@@ -146,7 +146,7 @@ public class HandleShopServlet extends HttpServlet {
                     ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(countryId);
                     req.setAttribute("cities", cities);
                 }
-                req.getRequestDispatcher("/addShop.jsp").forward(req, res);
+                req.getRequestDispatcher("/store/store/addShop.jsp").forward(req, res);
             }
         } else if (action.equals("update")) {
             String shopId = req.getParameter("shopId");
@@ -177,7 +177,7 @@ public class HandleShopServlet extends HttpServlet {
                 req.setAttribute("countries", countries);
                 ArrayList<CityBean> cities = cityDb.getAllCities();
                 req.setAttribute("cities", cities);
-                req.getRequestDispatcher("/editShop.jsp").forward(req, res);
+                req.getRequestDispatcher("/store/store/editShop.jsp").forward(req, res);
             }
         } else if (action.equals("delete")) {
             String shopId = req.getParameter("id");

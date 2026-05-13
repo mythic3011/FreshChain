@@ -44,7 +44,7 @@ public class ReserveServlet extends HttpServlet {
             String shopId = (String) session.getAttribute("shopId");
 
             if (shopId == null) {
-                response.sendRedirect("login.jsp");
+                response.sendRedirect("auth/auth/login.jsp");
                 return;
             }
 
@@ -72,7 +72,7 @@ public class ReserveServlet extends HttpServlet {
                 request.setAttribute("message", "Error: " + e.getMessage());
             }
 
-            RequestDispatcher rd = request.getRequestDispatcher("createReservation.jsp");
+            RequestDispatcher rd = request.getRequestDispatcher("requests/requests/createReservation.jsp");
             rd.forward(request, response);
         }
     }
@@ -89,7 +89,7 @@ public class ReserveServlet extends HttpServlet {
                 shopId = user.getStore_id();
                 session.setAttribute("shopId", shopId);
             } else {
-                response.sendRedirect("login.jsp");
+                response.sendRedirect("auth/auth/login.jsp");
                 return;
             }
         }
@@ -98,7 +98,7 @@ public class ReserveServlet extends HttpServlet {
         request.setAttribute("reservations", reservations);
 
 
-        RequestDispatcher rd = request.getRequestDispatcher("viewReservation.jsp");
+        RequestDispatcher rd = request.getRequestDispatcher("requests/requests/viewReservation.jsp");
         rd.forward(request, response);
     }
 }

@@ -58,7 +58,7 @@ public class HandleConsumptionReportServlet extends HttpServlet {
         request.setAttribute("seasonalConsumption", seasonalConsumption);
         request.setAttribute("skuForecast", skuForecast);
         
-        RequestDispatcher dispatcher = request.getRequestDispatcher("consumptionReport.jsp");
+        RequestDispatcher dispatcher = request.getRequestDispatcher("reports/reports/consumptionReport.jsp");
         dispatcher.forward(request, response);
     }
     

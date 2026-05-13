@@ -7,7 +7,7 @@
 <%
     UserBean currentUser = (UserBean) session.getAttribute("user");
     if (currentUser == null || !"Admin".equals(currentUser.getRole())) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("auth/auth/login.jsp");
         return;
     }
 %>
@@ -117,7 +117,7 @@
                     <i class="fas fa-sync-alt mr-2"></i> Refresh
                 </button>
             </form>
-            <a href="${pageContext.request.contextPath}/AdminMain.jsp"
+            <a href="${pageContext.request.contextPath}/admin/admin/AdminMain.jsp"
                class="flex items-center bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg shadow-md transition-all duration-200">
                 <i class="fas fa-arrow-left mr-2"></i> Back to Admin
             </a>

@@ -70,11 +70,11 @@
                 <i class="fas fa-sync-alt mr-2"></i> Refresh
             </button>
         </form>
-        <a href="createReservation.jsp"
+        <a href="requests/requests/createReservation.jsp"
            class="flex items-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
             <i class="fas fa-plus-circle mr-2"></i> Create New Reservation
         </a>
-        <a href="StoreStaffMain.jsp"
+        <a href="store/store/StoreStaffMain.jsp"
            class="flex items-center px-4 py-3 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg shadow-md transition-all duration-200">
             <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
         </a>

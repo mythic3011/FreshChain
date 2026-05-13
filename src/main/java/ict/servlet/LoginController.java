@@ -79,7 +79,7 @@ public class LoginController extends HttpServlet {
             session.setAttribute("user", user);
             redirectToRolePage(request, response);
         } else {
-            response.sendRedirect("login.jsp?failed=true");
+            response.sendRedirect("auth/auth/login.jsp?failed=true");
         }
     }
 
@@ -90,7 +90,7 @@ public class LoginController extends HttpServlet {
 
     private void doLogin(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        RequestDispatcher dispatcher = getServletContext().getRequestDispatcher("/login.jsp");
+        RequestDispatcher dispatcher = getServletContext().getRequestDispatcher("/auth/auth/login.jsp");
         dispatcher.forward(request, response);
     }
 
@@ -112,16 +112,16 @@ public class LoginController extends HttpServlet {
                 String role = user.getRole();
                 switch (role) {
                     case "Admin":
-                        response.sendRedirect("AdminMain.jsp");
+                        response.sendRedirect("admin/admin/AdminMain.jsp");
                         break;
                     case "WarehouseStaff":
-                        response.sendRedirect("WarehouseStaffMain.jsp");
+                        response.sendRedirect("warehouse/warehouse/WarehouseStaffMain.jsp");
                         break;
                     case "StoreStaff":
-                        response.sendRedirect("StoreStaffMain.jsp");
+                        response.sendRedirect("store/store/StoreStaffMain.jsp");
                         break;
                     default:
-                        response.sendRedirect("login.jsp?failed=true");
+                        response.sendRedirect("auth/auth/login.jsp?failed=true");
                         break;
                 }
             }

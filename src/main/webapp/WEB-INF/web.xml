@@ -6,8 +6,8 @@
          version="3.1">
 
     <welcome-file-list>
-        <welcome-file>dev_navigation.jsp</welcome-file>
-        <welcome-file>login.jsp</welcome-file>
+        <welcome-file>common/common/dev_navigation.jsp</welcome-file>
+        <welcome-file>auth/auth/login.jsp</welcome-file>
     </welcome-file-list>
 
     <!-- Database Configuration -->

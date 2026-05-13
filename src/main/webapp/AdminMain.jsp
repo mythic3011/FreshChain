@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %> <%@ page
 import="ict.bean.UserBean" %> <% UserBean user = (UserBean)
 session.getAttribute("user"); if (user == null ||
-!"Admin".equals(user.getRole())) { response.sendRedirect("login.jsp"); return; }
+!"Admin".equals(user.getRole())) { response.sendRedirect("auth/auth/login.jsp"); return; }
 %>
 <!DOCTYPE html>
 <html>
@@ -41,14 +41,14 @@ session.getAttribute("user"); if (user == null ||
           </li>
           <li>
             <a
-              href="userManagement.jsp"
+              href="admin/admin/userManagement.jsp"
               class="block w-full text-left px-4 py-2 bg-blue-50 text-blue-700 rounded hover:bg-blue-100"
               ><i class="fas fa-users mr-2"></i>User Management</a
             >
           </li>
           <li>
             <a
-              href="report.jsp"
+              href="reports/reports/report.jsp"
               class="block w-full text-left px-4 py-2 bg-blue-50 text-blue-700 rounded hover:bg-blue-100"
               ><i class="fas fa-chart-bar mr-2"></i>Reports & Analytics</a
             >

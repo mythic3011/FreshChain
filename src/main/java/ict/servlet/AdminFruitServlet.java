@@ -311,7 +311,7 @@ public class AdminFruitServlet extends HttpServlet {
         }
 
         req.setAttribute("totalFilteredFruits", list.size());
-        req.getRequestDispatcher("adminFruit.jsp").forward(req, res);
+        req.getRequestDispatcher("admin/admin/adminFruit.jsp").forward(req, res);
     }
 
     private String generateFruitId() {

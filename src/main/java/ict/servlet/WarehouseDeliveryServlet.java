@@ -33,7 +33,7 @@ public class WarehouseDeliveryServlet extends HttpServlet {
         request.setAttribute("reservations", reservations);
         request.setAttribute("borrowRequests", borrowRequests);
 
-        request.getRequestDispatcher("/WarehouseDelivery.jsp").forward(request, response);
+        request.getRequestDispatcher("/delivery/delivery/WarehouseDelivery.jsp").forward(request, response);
     }
 
     @Override

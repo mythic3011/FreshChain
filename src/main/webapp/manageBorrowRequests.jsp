@@ -486,7 +486,7 @@
                                     </p>
                                     <div class="mt-6">
                                         <a
-                                                href="borrowFruit.jsp"
+                                                href="requests/requests/borrowFruit.jsp"
                                                 class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700"
                                         >
                                             <i class="fas fa-plus mr-2"></i> Create New
@@ -700,13 +700,13 @@
 
         <div class="flex flex-wrap gap-4 justify-center mt-8">
             <a
-                    href="viewOtherShopStocks.jsp"
+                    href="store/store/viewOtherShopStocks.jsp"
                     class="action-button bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center"
             >
                 <i class="fas fa-store-alt mr-2"></i> View Shop Stocks
             </a>
             <a
-                    href="StoreStaffMain.jsp"
+                    href="store/store/StoreStaffMain.jsp"
                     class="action-button bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg shadow-md flex items-center"
             >
                 <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard

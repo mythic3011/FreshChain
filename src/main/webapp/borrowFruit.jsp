@@ -5,7 +5,7 @@
 <%
     String shopId = (String) session.getAttribute("shopId");
     if (shopId == null) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("auth/auth/login.jsp");
         return;
     }
 

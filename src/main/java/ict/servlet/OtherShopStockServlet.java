@@ -36,7 +36,7 @@ public class OtherShopStockServlet extends HttpServlet {
 
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("shopId") == null) {
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("auth/auth/login.jsp");
             return;
         }
 
@@ -48,6 +48,6 @@ public class OtherShopStockServlet extends HttpServlet {
 
         request.setAttribute("stockList", stockList);
         request.setAttribute("cityId", cityId);
-        request.getRequestDispatcher("/viewOtherShopStocks.jsp").forward(request, response);
+        request.getRequestDispatcher("/store/store/viewOtherShopStocks.jsp").forward(request, response);
     }
 }

@@ -32,7 +32,7 @@ public class ViewAllBorrowRequestsServlet extends HttpServlet {
 
         String shopId = (String) request.getSession().getAttribute("shopId");
         if (shopId == null) {
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("auth/auth/login.jsp");
             return;
         }
 
@@ -52,6 +52,6 @@ public class ViewAllBorrowRequestsServlet extends HttpServlet {
         request.setAttribute("receivedRequests", received);
         request.setAttribute("currentShopId", shopId);
 
-        request.getRequestDispatcher("manageBorrowRequests.jsp").forward(request, response);
+        request.getRequestDispatcher("requests/requests/manageBorrowRequests.jsp").forward(request, response);
     }
 }

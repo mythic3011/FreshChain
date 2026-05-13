@@ -31,7 +31,7 @@ public class StockServlet extends HttpServlet {
         String locationId = (String) session.getAttribute("shopId");
 
         if (locationId == null) {
-            res.sendRedirect("login.jsp");
+            res.sendRedirect("auth/auth/login.jsp");
             return;
         }
 
@@ -49,7 +49,7 @@ public class StockServlet extends HttpServlet {
         ArrayList<StockBean> stocks = db.getStocksByLocation(locationId);
         req.setAttribute("stocks", stocks);
 
-        req.getRequestDispatcher("storeStock.jsp").forward(req, res);
+        req.getRequestDispatcher("store/store/storeStock.jsp").forward(req, res);
     }
 
     protected void doPost(HttpServletRequest req, HttpServletResponse res)
@@ -63,7 +63,7 @@ public class StockServlet extends HttpServlet {
         String locationId = (String) session.getAttribute("shopId");
 
         if (locationId == null) {
-            res.sendRedirect("login.jsp");
+            res.sendRedirect("auth/auth/login.jsp");
             return;
         }
 

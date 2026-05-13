@@ -140,7 +140,7 @@ page import="java.util.HashMap" %> <% ArrayList<ReserveBean>
                         </button>
                       </form>
                       <a
-                        href="AdminMain.jsp"
+                        href="admin/admin/AdminMain.jsp"
                         class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 shadow-md transition-all duration-200 flex items-center"
                       >
                         <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard

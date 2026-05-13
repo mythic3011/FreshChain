@@ -47,13 +47,13 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
                 </button>
               </form>
               <a
-                href="WarehouseStaffMain.jsp"
+                href="warehouse/warehouse/WarehouseStaffMain.jsp"
                 class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow-md transition-all duration-200 flex items-center"
               >
                 <i class="fas fa-warehouse mr-2"></i> Dashboard
               </a>
               <a
-                href="dev_navigation.jsp"
+                href="common/common/dev_navigation.jsp"
                 class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 shadow-md transition-all duration-200 flex items-center"
               >
                 <i class="fas fa-sitemap mr-2"></i> Navigation
@@ -241,13 +241,13 @@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
         <div class="flex flex-wrap gap-4 mt-8">
           <a
-            href="WarehouseStaffMain.jsp"
+            href="warehouse/warehouse/WarehouseStaffMain.jsp"
             class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
           >
             <i class="fas fa-warehouse mr-2"></i> Back to Dashboard
           </a>
           <a
-            href="ViewDeliveries.jsp"
+            href="delivery/delivery/ViewDeliveries.jsp"
             class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
           >
             <i class="fas fa-clipboard-list mr-2"></i> View All Deliveries

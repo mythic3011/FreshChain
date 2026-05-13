@@ -76,8 +76,8 @@ public class ReserveReportServlet extends HttpServlet {
         request.setAttribute("reserveNeeds", reserveNeeds);
         request.setAttribute("aggregatedNeeds", aggregatedNeeds);
 
-        System.out.println("Forwarding to reserveNeeds.jsp with " + reserveNeeds.size() + " records.");
-        RequestDispatcher rd = request.getRequestDispatcher("reserveNeeds.jsp");
+        System.out.println("Forwarding to reports/reports/reserveNeeds.jsp with " + reserveNeeds.size() + " records.");
+        RequestDispatcher rd = request.getRequestDispatcher("reports/reports/reserveNeeds.jsp");
         rd.forward(request, response);
     }
     
@@ -133,8 +133,8 @@ public class ReserveReportServlet extends HttpServlet {
         request.setAttribute("reserveNeeds", reserveNeeds);
         request.setAttribute("aggregatedNeeds", aggregatedNeeds);
 
-        System.out.println("Forwarding to reserveNeeds.jsp with " + reserveNeeds.size() + " records.");
-        RequestDispatcher rd = request.getRequestDispatcher("reserveNeeds.jsp");
+        System.out.println("Forwarding to reports/reports/reserveNeeds.jsp with " + reserveNeeds.size() + " records.");
+        RequestDispatcher rd = request.getRequestDispatcher("reports/reports/reserveNeeds.jsp");
         rd.forward(request, response);
     }
 }

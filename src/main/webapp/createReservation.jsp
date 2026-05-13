@@ -3,7 +3,7 @@
 <% String shopId = (String)
         session.getAttribute("shopId");
     if (shopId == null) {
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("auth/auth/login.jsp");
         return;
     } %>
 <!DOCTYPE html>
@@ -94,12 +94,12 @@
 
     <div class="flex justify-center space-x-4">
         <a
-                href="viewReservation.jsp"
+                href="requests/requests/viewReservation.jsp"
                 class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
         >📄 View My Reservations</a
         >
         <a
-                href="StoreStaffMain.jsp"
+                href="store/store/StoreStaffMain.jsp"
                 class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"
         >⬅ Back to Dashboard</a
         >

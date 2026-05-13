@@ -89,7 +89,7 @@ public class HandleWarehouseServlet extends HttpServlet {
             req.setAttribute("warehouses", warehouses);
             req.setAttribute("cityMap", cityMap);
             req.setAttribute("countryMap", countryMap);
-            req.getRequestDispatcher("/warehouseManagement.jsp").forward(req, res);
+            req.getRequestDispatcher("/warehouse/warehouse/warehouseManagement.jsp").forward(req, res);
         } else if (action.equals("add")) {
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
             req.setAttribute("countries", countries);
@@ -102,12 +102,12 @@ public class HandleWarehouseServlet extends HttpServlet {
                     req.setAttribute("warehouseName", warehouseName);
                 }
             }
-            req.getRequestDispatcher("/addWarehouse.jsp").forward(req, res);
+            req.getRequestDispatcher("/warehouse/warehouse/addWarehouse.jsp").forward(req, res);
         } else if (action.equals("create")) {
             req.setAttribute("error", "Invalid request method for creating a warehouse. Please use the form to submit.");
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
             req.setAttribute("countries", countries);
-            req.getRequestDispatcher("/addWarehouse.jsp").forward(req, res);
+            req.getRequestDispatcher("/warehouse/warehouse/addWarehouse.jsp").forward(req, res);
         } else if (action.equals("edit")) {
             String warehouseId = req.getParameter("id");
             ArrayList<WarehouseBean> allWarehouses = warehouseDb.getAllWarehouses();
@@ -123,7 +123,7 @@ public class HandleWarehouseServlet extends HttpServlet {
             req.setAttribute("countries", countries);
             ArrayList<CityBean> cities = cityDb.getAllCities();
             req.setAttribute("cities", cities);
-            req.getRequestDispatcher("/editWarehouse.jsp").forward(req, res);
+            req.getRequestDispatcher("/warehouse/warehouse/editWarehouse.jsp").forward(req, res);
         }
     }
 
@@ -175,7 +175,7 @@ public class HandleWarehouseServlet extends HttpServlet {
                     ArrayList<CityBean> cities = cityDb.getCitiesByCountryId(countryId);
                     req.setAttribute("cities", cities);
                 }
-                req.getRequestDispatcher("/addWarehouse.jsp").forward(req, res);
+                req.getRequestDispatcher("/warehouse/warehouse/addWarehouse.jsp").forward(req, res);
             }
         } else if (action.equals("update")) {
             String warehouseId = req.getParameter("warehouseId");
@@ -209,7 +209,7 @@ public class HandleWarehouseServlet extends HttpServlet {
                 req.setAttribute("countries", countries);
                 ArrayList<CityBean> cities = cityDb.getAllCities();
                 req.setAttribute("cities", cities);
-                req.getRequestDispatcher("/editWarehouse.jsp").forward(req, res);
+                req.getRequestDispatcher("/warehouse/warehouse/editWarehouse.jsp").forward(req, res);
             }
         } else if (action.equals("delete")) {
             String warehouseId = req.getParameter("id");

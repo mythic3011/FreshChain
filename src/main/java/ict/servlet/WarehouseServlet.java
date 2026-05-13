@@ -41,7 +41,7 @@ public class WarehouseServlet extends HttpServlet {
         UserBean user = (UserBean) session.getAttribute("user");
 
         if (user == null || !"WarehouseStaff".equals(user.getRole())) {
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("auth/auth/login.jsp");
             return;
         }
 
@@ -55,7 +55,7 @@ public class WarehouseServlet extends HttpServlet {
         UserBean user = (UserBean) session.getAttribute("user");
 
         if (user == null || !"WarehouseStaff".equals(user.getRole())) {
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("auth/auth/login.jsp");
             return;
         }
 
@@ -96,7 +96,7 @@ public class WarehouseServlet extends HttpServlet {
         request.setAttribute("needsByCountry", needsByCountry);
         request.setAttribute("stockByCountry", stockByCountry);
 
-        RequestDispatcher dispatcher = request.getRequestDispatcher("WarehouseStaffMain.jsp");
+        RequestDispatcher dispatcher = request.getRequestDispatcher("warehouse/warehouse/WarehouseStaffMain.jsp");
         dispatcher.forward(request, response);
     }
 }

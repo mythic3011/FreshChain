@@ -42,7 +42,7 @@ DeliveryDB(dbUrl, dbUser, dbPassword); List<DeliveryBean>
               <div class="mt-4 md:mt-0 flex space-x-3">
                 <form
                   method="get"
-                  action="ViewDeliveries.jsp"
+                  action="delivery/delivery/ViewDeliveries.jsp"
                   class="inline-block"
                 >
                   <button
@@ -53,13 +53,13 @@ DeliveryDB(dbUrl, dbUser, dbPassword); List<DeliveryBean>
                   </button>
                 </form>
                 <a
-                  href="WarehouseStaffMain.jsp"
+                  href="warehouse/warehouse/WarehouseStaffMain.jsp"
                   class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow-md transition-all duration-200 flex items-center"
                 >
                   <i class="fas fa-warehouse mr-2"></i> Dashboard
                 </a>
                 <a
-                  href="dev_navigation.jsp"
+                  href="common/common/dev_navigation.jsp"
                   class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 shadow-md transition-all duration-200 flex items-center"
                 >
                   <i class="fas fa-sitemap mr-2"></i> Navigation
@@ -187,13 +187,13 @@ DeliveryDB(dbUrl, dbUser, dbPassword); List<DeliveryBean>
 
           <div class="flex flex-wrap gap-4 mt-8">
             <a
-              href="WarehouseDelivery.jsp"
+              href="delivery/delivery/WarehouseDelivery.jsp"
               class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
             >
               <i class="fas fa-truck-loading mr-2"></i> Manage Deliveries
             </a>
             <a
-              href="WarehouseStaffMain.jsp"
+              href="warehouse/warehouse/WarehouseStaffMain.jsp"
               class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition-colors duration-200 flex items-center"
             >
               <i class="fas fa-warehouse mr-2"></i> Dashboard

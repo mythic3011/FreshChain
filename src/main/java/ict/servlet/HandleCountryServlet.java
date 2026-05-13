@@ -31,12 +31,12 @@ public class HandleCountryServlet extends HttpServlet {
         if (action == null) {
             listCountries(req, res);
         } else if (action.equals("add")) {
-            req.getRequestDispatcher("/addCountry.jsp").forward(req, res);
+            req.getRequestDispatcher("/admin/admin/addCountry.jsp").forward(req, res);
         } else if (action.equals("edit")) {
             String countryId = req.getParameter("id");
             CountryBean country = db.getAllCountries().stream().filter(c -> c.getCountryId().equals(countryId)).findFirst().orElse(null);
             req.setAttribute("editCountry", country);
-            req.getRequestDispatcher("/editCountry.jsp").forward(req, res);
+            req.getRequestDispatcher("/admin/admin/editCountry.jsp").forward(req, res);
         }
     }
 
@@ -84,6 +84,6 @@ public class HandleCountryServlet extends HttpServlet {
             countries = countries.stream().filter(c -> c.getCountryId().toLowerCase().contains(search.toLowerCase()) || c.getCountryName().toLowerCase().contains(search.toLowerCase())).collect(Collectors.toCollection(ArrayList::new));
         }
         req.setAttribute("countries", countries);
-        req.getRequestDispatcher("/countryManagement.jsp").forward(req, res);
+        req.getRequestDispatcher("/admin/admin/countryManagement.jsp").forward(req, res);
     }
 }

@@ -23,10 +23,10 @@ public class StoreDashboardTag extends SimpleTagSupport {
         JspWriter out = getJspContext().getOut();
 
         out.write("<div class='dashboard'>");
-        out.write("<a href='createReservation.jsp' class='link-button'>➕ Create Reservation</a><br>");
-        out.write("<a href='viewReservation.jsp' class='link-button'>📄 View My Reservations</a><br>");
+        out.write("<a href='requests/requests/createReservation.jsp' class='link-button'>➕ Create Reservation</a><br>");
+        out.write("<a href='requests/requests/viewReservation.jsp' class='link-button'>📄 View My Reservations</a><br>");
         out.write("<a href='fruitLocation.jsp' class='link-button'>🍉 View Fruit Locations</a><br>");
-        out.write("<a href='viewOtherShopStocks.jsp' class='link-button'>🔄 Borrow Fruits from Nearby Shops</a><br>");
+        out.write("<a href='store/store/viewOtherShopStocks.jsp' class='link-button'>🔄 Borrow Fruits from Nearby Shops</a><br>");
         out.write("<a href='stock' class='link-button'>📦 Manage Store Stock</a><br>");
         out.write("<a href='viewAllBorrowRequests' class='link-button'>🛠️ Manage Borrow Requests</a>");
         out.write("</div>");

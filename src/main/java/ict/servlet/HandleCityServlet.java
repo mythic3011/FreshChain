@@ -59,18 +59,18 @@ public class HandleCityServlet extends HttpServlet {
 
             req.setAttribute("cities", cities);
             req.setAttribute("countryMap", countryMap);
-            req.getRequestDispatcher("/cityManagement.jsp").forward(req, res);
+            req.getRequestDispatcher("/admin/admin/cityManagement.jsp").forward(req, res);
         } else if (action.equals("add")) {
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
             req.setAttribute("countries", countries);
-            req.getRequestDispatcher("/addCity.jsp").forward(req, res);
+            req.getRequestDispatcher("/admin/admin/addCity.jsp").forward(req, res);
         } else if (action.equals("edit")) {
             String cityId = req.getParameter("id");
             CityBean city = cityDb.getAllCities().stream().filter(c -> c.getCityId().equals(cityId)).findFirst().orElse(null);
             req.setAttribute("editCity", city);
             ArrayList<CountryBean> countries = countryDb.getAllCountries();
             req.setAttribute("countries", countries);
-            req.getRequestDispatcher("/editCity.jsp").forward(req, res);
+            req.getRequestDispatcher("/admin/admin/editCity.jsp").forward(req, res);
         }
     }
 
@@ -83,7 +83,7 @@ public class HandleCityServlet extends HttpServlet {
             String countryId = req.getParameter("countryId");
             session.setAttribute("newCityCountryId", countryId);
             req.setAttribute("step", "cityDetails");
-            req.getRequestDispatcher("/addCity.jsp").forward(req, res);
+            req.getRequestDispatcher("/admin/admin/addCity.jsp").forward(req, res);
         } else if (action.equals("createCity")) {
             String countryId = req.getParameter("countryId");
             if (countryId == null || countryId.isEmpty()) {
@@ -123,7 +123,7 @@ public class HandleCityServlet extends HttpServlet {
             } else {
                 req.setAttribute("error", "Missing required information for city creation.");
                 req.setAttribute("step", "cityDetails");
-                req.getRequestDispatcher("/addCity.jsp").forward(req, res);
+                req.getRequestDispatcher("/admin/admin/addCity.jsp").forward(req, res);
             }
         } else if (action.equals("selectCountry-edit")) {
             String cityId = req.getParameter("cityId");
@@ -133,7 +133,7 @@ public class HandleCityServlet extends HttpServlet {
             session.setAttribute("editCityName", cityName);
             session.setAttribute("editCityCountryId", countryId);
             req.setAttribute("step", "cityDetails");
-            req.getRequestDispatcher("/editCity.jsp").forward(req, res);
+            req.getRequestDispatcher("/admin/admin/editCity.jsp").forward(req, res);
         } else if (action.equals("updateCity")) {
             String cityId = req.getParameter("cityId");
             if (cityId == null || cityId.isEmpty()) {
@@ -159,7 +159,7 @@ public class HandleCityServlet extends HttpServlet {
             } else {
                 req.setAttribute("error", "Missing required information for city update.");
                 req.setAttribute("step", "cityDetails");
-                req.getRequestDispatcher("/editCity.jsp").forward(req, res);
+                req.getRequestDispatcher("/admin/admin/editCity.jsp").forward(req, res);
             }
         } else if (action.equals("delete")) {
             String cityId = req.getParameter("id");
