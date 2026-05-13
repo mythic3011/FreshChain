@@ -8,7 +8,7 @@ import {
   NavLink as MantineNavLink,
   Stack,
   Text,
-  Title,
+  createTheme,
 } from "@mantine/core";
 import {
   BrowserRouter,
@@ -28,50 +28,46 @@ import {
   IconSettings,
 } from "@tabler/icons-react";
 import { fetchSession, logout, type SessionUser } from "./shared/api";
+import { moduleTitle, ROLE_DEFAULT_ROUTE, type ModuleKey } from "./shared/routing";
 import "@mantine/core/styles.css";
-
-type ModuleKey =
-  | "auth"
-  | "admin"
-  | "inventory"
-  | "delivery"
-  | "requests"
-  | "reporting";
-
-const ROLE_DEFAULT_ROUTE: Record<string, `/${ModuleKey}`> = {
-  Admin: "/admin",
-  StoreStaff: "/inventory",
-  WarehouseStaff: "/delivery",
-};
-
-function moduleTitle(module: ModuleKey): string {
-  return `${module.charAt(0).toUpperCase()}${module.slice(1)} Module`;
-}
+import "./styles.css";
 
 function LoadingScreen() {
   return (
-    <main style={styles.main}><Text>Loading session...</Text></main>
+    <main className="app-main"><Text>Loading session...</Text></main>
   );
 }
 
 function ModulePage({ module, user }: { module: ModuleKey; user: SessionUser }) {
   return (
-    <main style={styles.main}>
-      <Title order={2}>{moduleTitle(module)}</Title>
-      <Text c="dimmed" mt="sm">
-        Logged in as <strong>{user.username}</strong> ({user.role})
-      </Text>
-      <Text c="dimmed" mt="sm">API + feature migration for this module is pending in the next slice.</Text>
+    <main className="app-main">
+      <section className="module-card">
+        <span className="module-badge">Module</span>
+        <h1 className="module-title">
+          {moduleTitle(module)} <span className="script-accent">workspace</span>
+        </h1>
+        <p className="module-copy">
+          Logged in as <strong>{user.username}</strong> ({user.role})
+        </p>
+        <p className="module-copy">
+          API + feature migration for this module is pending in the next slice.
+        </p>
+      </section>
     </main>
   );
 }
 
 function AuthLanding() {
   return (
-    <main style={styles.main}>
-      <Title order={2}>Auth Module</Title>
-      <Text c="dimmed" mt="sm">Sign in from the server login page to continue.</Text>
-      <Button component="a" href="/login" mt="md" variant="light">Open Login</Button>
+    <main className="app-main">
+      <section className="auth-hero">
+        <span className="module-badge">Session</span>
+        <h1 className="module-title">
+          You can&apos;t fix issues if you&apos;re <span className="script-accent">not paying attention</span>
+        </h1>
+        <p>Sign in from the server login page to continue.</p>
+        <Button component="a" href="/login" mt="md">Open Login</Button>
+      </section>
     </main>
   );
 }
@@ -187,13 +183,58 @@ function App() {
   );
 }
 
-const styles: Record<string, React.CSSProperties> = {
-  main: { padding: 24, fontFamily: "system-ui, sans-serif" },
-};
+const theme = createTheme({
+  primaryColor: "brand",
+  fontFamily: "var(--font-inter)",
+  headings: {
+    fontFamily: "var(--font-abcfavoritvariable)",
+    fontWeight: "500",
+  },
+  colors: {
+    brand: [
+      "#eef0ff",
+      "#d9dfff",
+      "#b8c3ff",
+      "#95a6ff",
+      "#7289ff",
+      "#5872ff",
+      "#4a62ff",
+      "#3a50ff",
+      "#2f47ff",
+      "#2545ff",
+    ],
+  },
+  radius: {
+    md: "16px",
+    xl: "16px",
+  },
+  components: {
+    Button: Button.extend({
+      defaultProps: { radius: "xl", size: "md" },
+      styles: {
+        root: {
+          borderRadius: "100px",
+          paddingInline: "32px",
+          fontWeight: 500,
+        },
+      },
+    }),
+    NavLink: MantineNavLink.extend({
+      styles: {
+        root: {
+          borderRadius: "16px",
+        },
+        label: {
+          fontWeight: 500,
+        },
+      },
+    }),
+  },
+});
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <MantineProvider defaultColorScheme="light">
+    <MantineProvider theme={theme} defaultColorScheme="light">
       <BrowserRouter basename="/app">
         <App />
       </BrowserRouter>

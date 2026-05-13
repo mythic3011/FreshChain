@@ -1,0 +1,92 @@
+:root {
+  --color-boardroom-navy: #0c1754;
+  --color-brand-electric: #2545ff;
+  --color-lilac-accent: #d9d4ff;
+  --color-feedback-yellow: #ffc13a;
+  --color-soft-off-white: #f9f8f6;
+  --color-pure-white: #ffffff;
+  --color-pitch-black: #171417;
+  --color-medium-gray: #222222;
+  --color-light-cool-gray: #eaebf8;
+  --color-input-border-gray: #cccccc;
+  --color-accent-orange: #ff5b22;
+
+  --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-abcfavoritvariable: "Abcfavoritvariable", Arial, sans-serif;
+  --font-martinaplantijn: "Martinaplantijn", cursive;
+
+  --radius-cards: 16px;
+  --radius-badges: 16px;
+  --radius-inputs: 0px;
+  --radius-buttons: 100px;
+  --section-gap: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-soft-off-white);
+  color: var(--color-pitch-black);
+  font-family: var(--font-inter);
+}
+
+.app-main {
+  padding: 40px;
+}
+
+.module-card {
+  background: var(--color-pure-white);
+  border: 1px solid var(--color-light-cool-gray);
+  border-radius: var(--radius-cards);
+  padding: 40px;
+  max-width: 920px;
+}
+
+.module-badge {
+  display: inline-block;
+  background: var(--color-light-cool-gray);
+  color: var(--color-boardroom-navy);
+  border-radius: var(--radius-badges);
+  padding: 4px 12px;
+  font-size: 14px;
+  line-height: 1.43;
+}
+
+.module-title {
+  margin: 12px 0 12px;
+  font-family: var(--font-abcfavoritvariable);
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--color-pitch-black);
+}
+
+.script-accent {
+  font-family: var(--font-martinaplantijn);
+  font-weight: 400;
+}
+
+.module-copy {
+  margin: 8px 0;
+  color: var(--color-medium-gray);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.auth-hero {
+  max-width: 920px;
+}
+
+.auth-hero p {
+  margin-top: 8px;
+  color: var(--color-medium-gray);
+}
+
