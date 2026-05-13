@@ -25,9 +25,7 @@ Run the full stack in development mode:
 docker compose up --build
 ```
 
-The default `.env` enables the dev profile, so phpMyAdmin stays available without adding anything to the terminal command.
-
-If `.env` is missing, copy `.env.example` first and adjust it for your environment.
+The default `.env` enables the dev profile, so phpMyAdmin comes up without any extra terminal flags. If `.env` is missing or incomplete, copy [`.env.example`](.env.example) first so Compose fails loudly instead of starting with silent defaults.
 
 The database is only reachable inside the Compose network. The app uses the container host name `db`, and the bootstrap container can be enabled with the `bootstrap` profile when you need to run SQL setup tasks.
 
