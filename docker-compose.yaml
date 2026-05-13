@@ -27,6 +27,7 @@ services:
 
   app:
     container_name: FreshChainApp
+    hostname: ${WEBAPP_HOST:-webapp}
     build:
       context: .
       dockerfile: Dockerfile
@@ -41,6 +42,10 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
       - db
+    networks:
+      default:
+        aliases:
+          - ${WEBAPP_HOST:-webapp}
     restart: always
 
   bootstrap:
