@@ -43,6 +43,9 @@ public final class EntityManagerProvider {
         hikariConfig.setUsername(config.dbUser());
         hikariConfig.setPassword(config.dbPassword());
         hikariConfig.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        hikariConfig.addDataSourceProperty("useUnicode", "true");
+        hikariConfig.addDataSourceProperty("characterEncoding", "UTF-8");
+        hikariConfig.addDataSourceProperty("connectionCollation", "utf8mb4_unicode_ci");
         hikariConfig.setMaximumPoolSize(config.poolSize());
         hikariConfig.setMinimumIdle(Math.min(2, config.poolSize()));
         hikariConfig.setPoolName("FreshChainHikariPool");

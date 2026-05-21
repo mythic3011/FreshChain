@@ -6,8 +6,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public final class ResponseHelper {
-    public static final String CONTENT_TYPE_JSON = "application/json";
     public static final String UTF_8 = "UTF-8";
+    public static final String CONTENT_TYPE_JSON = "application/json; charset=" + UTF_8;
 
     private ResponseHelper() {
     }

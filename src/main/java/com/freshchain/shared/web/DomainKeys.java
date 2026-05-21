@@ -43,6 +43,7 @@ public final class DomainKeys {
         public static final String FRUIT_ID = "fruitId";
         public static final String FRUIT_NAME = "fruitName";
         public static final String FROM_SHOP_ID = "fromShopId";
+        public static final String TO_SHOP_ID = "toShopId";
         public static final String ID = "id";
         public static final String IS_CENTRAL = "isCentral";
         public static final String IS_EDIT = "isEdit";

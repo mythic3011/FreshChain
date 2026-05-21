@@ -11,7 +11,6 @@ public final class RolePolicy {
             RoleNames.WAREHOUSE_STAFF
     );
     public static final Set<String> INVENTORY_MANAGERS = Set.of(
-            RoleNames.ADMIN,
             RoleNames.STORE_STAFF
     );
     public static final Set<String> DELIVERY_VIEWERS = Set.of(
@@ -19,7 +18,6 @@ public final class RolePolicy {
             RoleNames.WAREHOUSE_STAFF
     );
     public static final Set<String> DELIVERY_MANAGERS = Set.of(
-            RoleNames.ADMIN,
             RoleNames.WAREHOUSE_STAFF
     );
     public static final Set<String> REQUESTS_VIEWERS = Set.of(
