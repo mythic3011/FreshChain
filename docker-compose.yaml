@@ -14,7 +14,8 @@ services:
       retries: 20
       start_period: 10s
     volumes:
-      - ./db/:/docker-entrypoint-initdb.d/
+      - ./db/setup.sql:/seed/setup.sql:ro
+      - ./docker/mysql-init/00-setup.sh:/docker-entrypoint-initdb.d/00-setup.sh:ro
       - ./db/data:/var/lib/mysql
     restart: always
 
@@ -43,7 +44,7 @@ services:
       - "${APP_PORT?Set APP_PORT in .env}:8080"
     environment:
       APP_ENV: ${APP_ENV:-development}
-      FRESHCHAIN_DB_URL: jdbc:mysql://${DB_HOST?Set DB_HOST in .env}:${DB_PORT?Set DB_PORT in .env}/${DB_NAME?Set DB_NAME in .env}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      FRESHCHAIN_DB_URL: jdbc:mysql://${DB_HOST?Set DB_HOST in .env}:${DB_PORT?Set DB_PORT in .env}/${DB_NAME?Set DB_NAME in .env}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci
       FRESHCHAIN_DB_USER: ${DB_USER?Set DB_USER in .env}
       FRESHCHAIN_DB_PASSWORD: ${DB_PASSWORD?Set DB_PASSWORD in .env}
       FRESHCHAIN_DB_POOL_SIZE: ${FRESHCHAIN_DB_POOL_SIZE:-10}
