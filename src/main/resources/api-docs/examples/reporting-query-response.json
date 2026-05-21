@@ -1,0 +1,53 @@
+{
+  "module": "reporting",
+  "status": "ready",
+  "data": {
+    "section": "demand",
+    "activeFilters": {
+      "scopeType": "shop",
+      "scopeValue": "S001"
+    },
+    "summary": {
+      "reserveRecordCount": 6,
+      "aggregatedItemCount": 3
+    },
+    "insights": [
+      {
+        "id": "insight-demand-balance",
+        "severity": "medium",
+        "title": "Reserve demand is concentrated",
+        "message": "Two fruits account for most pending reserve volume in the selected scope.",
+        "action": "Prioritize replenishment for the top two fruits before approving new reservations."
+      }
+    ],
+    "payload": {
+      "aggregatedNeeds": [
+        {
+          "fruitId": "F001",
+          "totalQuantity": 22
+        }
+      ],
+      "reserveNeeds": [
+        {
+          "reservationId": "R001",
+          "fruitId": "F001",
+          "shopId": "S001",
+          "quantity": "8",
+          "status": "Pending"
+        }
+      ],
+      "byStatus": [
+        {
+          "status": "Pending",
+          "count": 4
+        }
+      ],
+      "byLocation": [
+        {
+          "locationId": "S001",
+          "count": 3
+        }
+      ]
+    }
+  }
+}

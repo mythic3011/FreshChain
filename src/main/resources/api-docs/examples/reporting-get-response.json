@@ -2,11 +2,105 @@
   "module": "reporting",
   "status": "ready",
   "data": {
-    "filters": {
-      "filterType": "shop",
-      "filterValue": "SHOP-001"
+    "viewMode": "admin",
+    "allowedSections": ["overview", "demand", "consumption", "forecast", "export"],
+    "summary": {
+      "reserveRecordCount": 1,
+      "aggregatedItemCount": 1,
+      "highRiskFruitCount": 0,
+      "forecastHotspotCount": 0
     },
-    "reserveNeeds": [],
-    "aggregatedNeeds": []
+    "activeFilters": {
+      "scopeType": "none",
+      "scopeValue": ""
+    },
+    "insights": [],
+    "demand": {
+      "aggregatedNeeds": [
+        {
+          "fruitId": "F014",
+          "totalQuantity": 12,
+          "fruit": {
+            "id": "F014",
+            "name": "Apple",
+            "displayName": "Apple",
+            "displayContext": "F014",
+            "type": "fruit",
+            "city": null,
+            "country": null,
+            "parent": null
+          }
+        }
+      ],
+      "reserveNeeds": [
+        {
+          "reservationId": "R020",
+          "fruitId": "F014",
+          "shopId": "S003",
+          "quantity": 12,
+          "status": "Pending",
+          "reserveDate": "2026-05-14T00:00:00Z",
+          "reservation": {
+            "id": "R020",
+            "name": "Reserve request",
+            "displayName": "Reserve request",
+            "displayContext": "R020",
+            "type": "reference",
+            "city": null,
+            "country": null,
+            "parent": null
+          },
+          "fruit": {
+            "id": "F014",
+            "name": "Apple",
+            "displayName": "Apple",
+            "displayContext": "F014",
+            "type": "fruit",
+            "city": null,
+            "country": null,
+            "parent": null
+          },
+          "shop": {
+            "id": "S003",
+            "name": "Fruit Plaza",
+            "displayName": "Fruit Plaza",
+            "displayContext": "S003 · Shop · São Paulo, Brazil",
+            "type": "shop",
+            "city": "São Paulo",
+            "country": "Brazil",
+            "parent": null
+          }
+        }
+      ],
+      "byStatus": [
+        { "status": "Pending", "count": 1 }
+      ],
+      "byLocation": [
+        {
+          "locationId": "S003",
+          "count": 1,
+          "location": {
+            "id": "S003",
+            "name": "Fruit Plaza",
+            "displayName": "Fruit Plaza",
+            "displayContext": "S003 · Shop · São Paulo, Brazil",
+            "type": "shop",
+            "city": "São Paulo",
+            "country": "Brazil",
+            "parent": null
+          }
+        }
+      ]
+    },
+    "consumption": {
+      "deliveries": [],
+      "seasonality": [],
+      "throughput": []
+    },
+    "forecast": {
+      "skuPressure": [],
+      "leadTimeSignals": [],
+      "recommendations": []
+    }
   }
 }

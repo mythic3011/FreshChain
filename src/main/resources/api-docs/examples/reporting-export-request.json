@@ -1,0 +1,9 @@
+{
+  "exportType": "forecast-csv",
+  "scopeType": "city",
+  "scopeValue": "C001",
+  "filters": {
+    "season": "summer",
+    "status": "Pending"
+  }
+}

@@ -1,5 +1,107 @@
 {
   "module": "delivery",
   "status": "ready",
-  "data": {}
+  "data": {
+    "viewMode": "warehouse-operations",
+    "allowedSections": ["queue", "start", "finish"],
+    "capabilities": {
+      "canStartDelivery": true,
+      "canFinishDelivery": true
+    },
+    "summary": {
+      "pendingCount": 1,
+      "activeCount": 1,
+      "completedRecentCount": 1
+    },
+    "queue": [
+      {
+        "deliveryId": "",
+        "type": "reserve",
+        "referenceId": "R020",
+        "fruitId": "F014",
+        "fromLocationId": "W001",
+        "toLocationId": "S003",
+        "status": "Pending",
+        "createdAt": "2026-05-14T08:00:00Z",
+        "completedAt": "",
+        "delivery": {
+          "id": null,
+          "name": null,
+          "displayName": null,
+          "displayContext": null,
+          "type": "delivery",
+          "city": null,
+          "country": null,
+          "parent": null
+        },
+        "reference": {
+          "id": "R020",
+          "name": "Reserve request",
+          "displayName": "Reserve request",
+          "displayContext": "R020",
+          "type": "reference",
+          "city": null,
+          "country": null,
+          "parent": null
+        },
+        "fruit": {
+          "id": "F014",
+          "name": "Apple",
+          "displayName": "Apple",
+          "displayContext": "F014",
+          "type": "fruit",
+          "city": null,
+          "country": null,
+          "parent": null
+        },
+        "fromLocation": {
+          "id": "W001",
+          "name": "Central NY Warehouse",
+          "displayName": "Central NY Warehouse",
+          "displayContext": "W001 · Warehouse · New York, USA",
+          "type": "warehouse",
+          "city": "New York",
+          "country": "USA",
+          "parent": "Central"
+        },
+        "toLocation": {
+          "id": "S003",
+          "name": "Fruit Plaza",
+          "displayName": "Fruit Plaza",
+          "displayContext": "S003 · Shop · São Paulo, Brazil",
+          "type": "shop",
+          "city": "São Paulo",
+          "country": "Brazil",
+          "parent": null
+        }
+      }
+    ],
+    "recent": [],
+    "referenceOptionsByType": {
+      "borrow": [
+        {
+          "id": "B002",
+          "name": "Borrow request",
+          "displayName": "Borrow request",
+          "displayContext": "B002",
+          "type": "reference",
+          "city": null,
+          "country": null,
+          "parent": null
+        }
+      ],
+      "reserve": [
+        {
+          "id": "R020",
+          "name": "Reserve request",
+          "displayName": "Reserve request",
+          "displayContext": "R020",
+          "type": "reference",
+          "city": null,
+          "country": null,
+          "parent": null
+        }
+      ]
+    }
+  }
 }

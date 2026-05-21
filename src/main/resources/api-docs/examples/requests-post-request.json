@@ -1,6 +1,6 @@
 {
   "action": "create",
-  "fromShopId": "SHOP-002",
+  "toShopId": "SHOP-002",
   "fruitId": "F-APPLE",
-  "quantity": "25"
+  "quantity": 25
 }

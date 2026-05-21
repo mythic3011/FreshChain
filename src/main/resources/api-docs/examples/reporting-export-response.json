@@ -1,0 +1,10 @@
+{
+  "module": "reporting",
+  "status": "ready",
+  "data": {
+    "exportType": "forecast-csv",
+    "generatedAt": "2026-05-14T00:00:00Z",
+    "rowCount": 12,
+    "message": "Export prepared using server-side reporting scope."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "section": "demand",
+  "scopeType": "shop",
+  "scopeValue": "S001",
+  "filters": {
+    "season": "summer",
+    "status": "Pending",
+    "fruitId": "F001"
+  }
+}

@@ -2,14 +2,78 @@
   "module": "inventory",
   "status": "ready",
   "data": {
+    "viewMode": "store-operations",
+    "allowedSections": ["stock", "adjustments", "alerts"],
+    "capabilities": {
+      "canAddStock": true,
+      "canUpdateStock": true,
+      "canDeleteStock": true
+    },
+    "summary": {
+      "totalRecords": 1,
+      "criticalCount": 0,
+      "lowCount": 0,
+      "normalCount": 1
+    },
     "items": [
       {
-        "stockId": "STK-9001",
-        "fruitId": "F-APPLE",
+        "stockId": "ST001",
+        "fruitId": "F014",
         "locationType": "shop",
-        "locationId": "SHOP-001",
+        "locationId": "S003",
         "quantity": 50,
-        "level": "normal"
+        "level": "normal",
+        "stock": {
+          "id": "ST001",
+          "name": null,
+          "displayName": "ST001",
+          "displayContext": "ST001",
+          "type": "stock",
+          "city": null,
+          "country": null,
+          "parent": null
+        },
+        "fruit": {
+          "id": "F014",
+          "name": "Apple",
+          "displayName": "Apple",
+          "displayContext": "F014",
+          "type": "fruit",
+          "city": null,
+          "country": null,
+          "parent": null
+        },
+        "location": {
+          "id": "S003",
+          "name": "Fruit Plaza",
+          "displayName": "Fruit Plaza",
+          "displayContext": "S003 · Shop · São Paulo, Brazil",
+          "type": "shop",
+          "city": "São Paulo",
+          "country": "Brazil",
+          "parent": null
+        }
+      }
+    ],
+    "alerts": [],
+    "locationSummary": [
+      {
+        "locationId": "S003",
+        "locationType": "shop",
+        "totalQuantity": 50,
+        "criticalCount": 0,
+        "lowCount": 0,
+        "normalCount": 1,
+        "location": {
+          "id": "S003",
+          "name": "Fruit Plaza",
+          "displayName": "Fruit Plaza",
+          "displayContext": "S003 · Shop · São Paulo, Brazil",
+          "type": "shop",
+          "city": "São Paulo",
+          "country": "Brazil",
+          "parent": null
+        }
       }
     ]
   }

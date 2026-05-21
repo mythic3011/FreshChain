@@ -2,20 +2,119 @@
   "module": "requests",
   "status": "ready",
   "data": {
+    "viewMode": "store-operations",
+    "allowedSections": ["inbox", "outbox", "reservations", "create"],
+    "capabilities": {
+      "canCreateBorrow": true,
+      "canApproveBorrow": true,
+      "canRejectBorrow": true,
+      "canCancelBorrow": true,
+      "canCreateReservation": true,
+      "canCancelReservation": true
+    },
+    "summary": {
+      "inboxCount": 0,
+      "outboxCount": 1,
+      "reservationCount": 1,
+      "pendingApprovalCount": 0
+    },
     "borrow": {
-      "sent": [
+      "inbox": [],
+      "outbox": [
         {
-          "requestId": "BRW-9001",
-          "fromShopId": "SHOP-001",
-          "toShopId": "SHOP-002",
-          "fruitId": "F-APPLE",
+          "requestId": "B002",
+          "fromShopId": "S001",
+          "toShopId": "S003",
+          "fruitId": "F014",
           "quantity": 25,
           "status": "Pending",
-          "createdAt": "2026-05-14T09:30:00Z"
+          "createdAt": "2026-05-14T09:30:00Z",
+          "request": {
+            "id": "B002",
+            "name": "Borrow request",
+            "displayName": "Borrow request",
+            "displayContext": "B002",
+            "type": "reference",
+            "city": null,
+            "country": null,
+            "parent": null
+          },
+          "fromShop": {
+            "id": "S001",
+            "name": "Downtown Market",
+            "displayName": "Downtown Market",
+            "displayContext": "S001 · Shop · New York, USA",
+            "type": "shop",
+            "city": "New York",
+            "country": "USA",
+            "parent": null
+          },
+          "toShop": {
+            "id": "S003",
+            "name": "Fruit Plaza",
+            "displayName": "Fruit Plaza",
+            "displayContext": "S003 · Shop · São Paulo, Brazil",
+            "type": "shop",
+            "city": "São Paulo",
+            "country": "Brazil",
+            "parent": null
+          },
+          "fruit": {
+            "id": "F014",
+            "name": "Apple",
+            "displayName": "Apple",
+            "displayContext": "F014",
+            "type": "fruit",
+            "city": null,
+            "country": null,
+            "parent": null
+          }
         }
       ],
-      "received": []
+      "network": []
     },
-    "reservations": []
+    "reservations": {
+      "mine": [
+        {
+          "reservationId": "R020",
+          "fruitId": "F014",
+          "shopId": "S003",
+          "quantity": "12",
+          "status": "Pending",
+          "reserveDate": "2026-05-14T00:00:00Z",
+          "reservation": {
+            "id": "R020",
+            "name": "Reserve request",
+            "displayName": "Reserve request",
+            "displayContext": "R020",
+            "type": "reference",
+            "city": null,
+            "country": null,
+            "parent": null
+          },
+          "fruit": {
+            "id": "F014",
+            "name": "Apple",
+            "displayName": "Apple",
+            "displayContext": "F014",
+            "type": "fruit",
+            "city": null,
+            "country": null,
+            "parent": null
+          },
+          "shop": {
+            "id": "S003",
+            "name": "Fruit Plaza",
+            "displayName": "Fruit Plaza",
+            "displayContext": "S003 · Shop · São Paulo, Brazil",
+            "type": "shop",
+            "city": "São Paulo",
+            "country": "Brazil",
+            "parent": null
+          }
+        }
+      ],
+      "network": []
+    }
   }
 }
