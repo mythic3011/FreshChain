@@ -12,4 +12,5 @@ public interface ReservationRepository {
     boolean addReservation(ReserveBean reserveBean);
     boolean cancelReservation(String reservationId, String shopId);
     List<ReserveBean> getReservationsByShopId(String shopId);
+    List<ReserveBean> getAllReservations();
 }

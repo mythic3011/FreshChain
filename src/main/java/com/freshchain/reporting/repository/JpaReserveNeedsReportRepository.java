@@ -29,18 +29,11 @@ public final class JpaReserveNeedsReportRepository extends AbstractJpaRepository
     }
 
     @Override
-    public List<ReserveBean> getReservationsByCity(String cityName) {
+    public List<ReserveBean> getReservationsByCityId(String cityId) {
         return inReadOnly(em -> {
-            List<String> cityIds = em.createQuery(
-                            "select c.cityId from CityLookupEntity c where c.cityName = :cityName", String.class)
-                    .setParameter("cityName", cityName)
-                    .getResultList();
-            if (cityIds.isEmpty()) {
-                return List.of();
-            }
             List<String> shopIds = em.createQuery(
-                            "select s.shopId from ShopLookupEntity s where s.cityId in :cityIds", String.class)
-                    .setParameter("cityIds", cityIds)
+                            "select s.shopId from ShopLookupEntity s where s.cityId = :cityId", String.class)
+                    .setParameter("cityId", cityId)
                     .getResultList();
             if (shopIds.isEmpty()) {
                 return List.of();
@@ -56,18 +49,11 @@ public final class JpaReserveNeedsReportRepository extends AbstractJpaRepository
     }
 
     @Override
-    public List<ReserveBean> getReservationsByCountry(String countryName) {
+    public List<ReserveBean> getReservationsByCountryId(String countryId) {
         return inReadOnly(em -> {
-            List<String> countryIds = em.createQuery(
-                            "select c.countryId from CountryLookupEntity c where c.countryName = :countryName", String.class)
-                    .setParameter("countryName", countryName)
-                    .getResultList();
-            if (countryIds.isEmpty()) {
-                return List.of();
-            }
             Set<String> cityIds = Set.copyOf(em.createQuery(
-                            "select c.cityId from CityLookupEntity c where c.countryId in :countryIds", String.class)
-                    .setParameter("countryIds", countryIds)
+                            "select c.cityId from CityLookupEntity c where c.countryId = :countryId", String.class)
+                    .setParameter("countryId", countryId)
                     .getResultList());
             if (cityIds.isEmpty()) {
                 return List.of();

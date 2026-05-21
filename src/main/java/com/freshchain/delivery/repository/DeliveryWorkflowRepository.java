@@ -1,6 +1,7 @@
 package com.freshchain.delivery.repository;
 
 import com.freshchain.bean.BorrowRequestBean;
+import com.freshchain.bean.DeliveryBean;
 import com.freshchain.bean.ReserveBean;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -23,4 +24,7 @@ public interface DeliveryWorkflowRepository {
     boolean markBorrowDelivered(String requestId);
     List<ReserveBean> getAllPendingReservations();
     List<BorrowRequestBean> getAllApprovedBorrowRequests();
+    List<ReserveBean> getReservationsByStatuses(List<String> statuses);
+    List<BorrowRequestBean> getBorrowRequestsByStatuses(List<String> statuses);
+    List<DeliveryBean> getAllDeliveries();
 }

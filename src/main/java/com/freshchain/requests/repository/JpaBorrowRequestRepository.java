@@ -109,6 +109,17 @@ public final class JpaBorrowRequestRepository extends AbstractJpaRepositorySuppo
                 .toList());
     }
 
+    @Override
+    public List<BorrowRequestBean> getAllBorrowRequests() {
+        return inReadOnly(em -> em.createQuery(
+                        "select b from BorrowRequestEntity b order by b.createdAt desc",
+                        BorrowRequestEntity.class)
+                .getResultList()
+                .stream()
+                .map(JpaBorrowRequestRepository::toBean)
+                .toList());
+    }
+
     private static BorrowRequestEntity toEntity(BorrowRequestBean bean) {
         BorrowRequestEntity entity = new BorrowRequestEntity();
         entity.setRequestId(bean.getRequestId());

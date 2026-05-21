@@ -1,6 +1,7 @@
 package com.freshchain.delivery.repository;
 
 import com.freshchain.bean.BorrowRequestBean;
+import com.freshchain.bean.DeliveryBean;
 import com.freshchain.bean.ReserveBean;
 import com.freshchain.delivery.persistence.CityEntity;
 import com.freshchain.delivery.persistence.DeliveryEntity;
@@ -229,6 +230,47 @@ public final class JpaDeliveryWorkflowRepository extends AbstractJpaRepositorySu
                 .toList());
     }
 
+    @Override
+    public List<ReserveBean> getReservationsByStatuses(List<String> statuses) {
+        if (statuses == null || statuses.isEmpty()) {
+            return List.of();
+        }
+        return inReadOnly(em -> em.createQuery(
+                        "select r from ReservationEntity r where r.status in :statuses order by r.reserveDate desc",
+                        ReservationEntity.class)
+                .setParameter("statuses", statuses)
+                .getResultList()
+                .stream()
+                .map(JpaDeliveryWorkflowRepository::toReserveBean)
+                .toList());
+    }
+
+    @Override
+    public List<BorrowRequestBean> getBorrowRequestsByStatuses(List<String> statuses) {
+        if (statuses == null || statuses.isEmpty()) {
+            return List.of();
+        }
+        return inReadOnly(em -> em.createQuery(
+                        "select b from BorrowRequestEntity b where b.status in :statuses order by b.createdAt desc",
+                        BorrowRequestEntity.class)
+                .setParameter("statuses", statuses)
+                .getResultList()
+                .stream()
+                .map(JpaDeliveryWorkflowRepository::toBorrowBean)
+                .toList());
+    }
+
+    @Override
+    public List<DeliveryBean> getAllDeliveries() {
+        return inReadOnly(em -> em.createQuery(
+                        "select d from DeliveryEntity d order by d.deliveredAt desc",
+                        DeliveryEntity.class)
+                .getResultList()
+                .stream()
+                .map(JpaDeliveryWorkflowRepository::toDeliveryBean)
+                .toList());
+    }
+
     private static ReserveBean toReserveBean(ReservationEntity entity) {
         ReserveBean bean = new ReserveBean();
         bean.setReservationId(entity.getReservationId());
@@ -249,6 +291,19 @@ public final class JpaDeliveryWorkflowRepository extends AbstractJpaRepositorySu
         bean.setQuantity(entity.getQuantity());
         bean.setStatus(entity.getStatus());
         bean.setCreatedAt(entity.getCreatedAt());
+        return bean;
+    }
+
+    private static DeliveryBean toDeliveryBean(DeliveryEntity entity) {
+        DeliveryBean bean = new DeliveryBean();
+        bean.setDeliveryId(entity.getDeliveryId());
+        bean.setType(entity.getType());
+        bean.setReferenceId(entity.getReferenceId());
+        bean.setFruitId(entity.getFruitId());
+        bean.setFromLocation(entity.getFromLocation());
+        bean.setToLocation(entity.getToLocation());
+        bean.setDeliveredAt(entity.getDeliveredAt());
+        bean.setDeliveredTime(entity.getDeliveredTime());
         return bean;
     }
 }

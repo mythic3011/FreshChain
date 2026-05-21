@@ -20,6 +20,10 @@ public final class ReservationService {
         return repository.getReservationsByShopId(shopId);
     }
 
+    public List<ReserveBean> getAllReservations() {
+        return repository.getAllReservations();
+    }
+
     public boolean createReservation(
             String reservationId,
             String fruitId,

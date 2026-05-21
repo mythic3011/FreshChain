@@ -2,6 +2,7 @@ package com.freshchain.delivery.service;
 
 import com.freshchain.shared.web.DomainTypes;
 import com.freshchain.bean.BorrowRequestBean;
+import com.freshchain.bean.DeliveryBean;
 import com.freshchain.bean.ReserveBean;
 import com.freshchain.delivery.repository.DeliveryWorkflowRepository;
 import java.io.IOException;
@@ -126,5 +127,44 @@ public final class DeliveryWorkflowService {
             return repository.markBorrowDelivered(id);
         }
         return false;
+    }
+
+    public List<ReserveBean> getReservationsByStatuses(List<String> statuses) {
+        return repository.getReservationsByStatuses(statuses);
+    }
+
+    public List<BorrowRequestBean> getBorrowRequestsByStatuses(List<String> statuses) {
+        return repository.getBorrowRequestsByStatuses(statuses);
+    }
+
+    public List<DeliveryBean> getAllDeliveries() {
+        return repository.getAllDeliveries();
+    }
+
+    public String getReservationFruitId(String reservationId) {
+        return repository.getFruitIdByReservationId(reservationId);
+    }
+
+    public String getReservationShopId(String reservationId) {
+        return repository.getShopIdByReservationId(reservationId);
+    }
+
+    public String[] getBorrowShopIds(String requestId) {
+        return repository.getShopsByBorrowRequestId(requestId);
+    }
+
+    public String getBorrowFruitId(String requestId) {
+        return repository.getFruitIdByBorrowRequestId(requestId);
+    }
+
+    public String getCentralWarehouseByFruitId(String fruitId) {
+        if (fruitId == null || fruitId.isBlank()) {
+            return null;
+        }
+        try {
+            return repository.getCentralWarehouseByFruitId(fruitId);
+        } catch (IOException | SQLException ex) {
+            return null;
+        }
     }
 }

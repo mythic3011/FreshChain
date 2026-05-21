@@ -15,4 +15,5 @@ public interface BorrowRequestRepository {
     boolean processBorrowRequest(String requestId, String shopId, boolean approve);
     boolean cancelBorrowRequest(String requestId, String shopId);
     List<BorrowRequestBean> getBorrowRequestsByShopId(String shopId);
+    List<BorrowRequestBean> getAllBorrowRequests();
 }

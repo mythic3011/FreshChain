@@ -48,6 +48,10 @@ public final class BorrowRequestService {
         return new BorrowRequestView(sent, received);
     }
 
+    public List<BorrowRequestBean> getAllBorrowRequests() {
+        return repository.getAllBorrowRequests();
+    }
+
     private String generateUniqueBorrowId() throws SQLException, IOException {
         String id;
         int attempts = 0;

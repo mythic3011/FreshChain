@@ -20,8 +20,8 @@ public final class ReserveNeedsReportService {
         }
         return switch (filterType) {
             case "shop" -> repository.getReservationsByShopId(filterValue);
-            case DomainTypes.FlowStep.CITY -> repository.getReservationsByCity(filterValue);
-            case DomainTypes.FlowStep.COUNTRY -> repository.getReservationsByCountry(filterValue);
+            case DomainTypes.FlowStep.CITY -> repository.getReservationsByCityId(filterValue);
+            case DomainTypes.FlowStep.COUNTRY -> repository.getReservationsByCountryId(filterValue);
             default -> repository.getAllReservations();
         };
     }

@@ -1,6 +1,5 @@
 package com.freshchain.reporting.service;
 
-import com.freshchain.shared.web.DomainTypes;
 import com.freshchain.bean.DeliveryBean;
 import com.freshchain.reporting.repository.ConsumptionReportRepository;
 import java.sql.Timestamp;
@@ -17,16 +16,14 @@ public final class ConsumptionReportService {
     }
 
     public ArrayList<DeliveryBean> queryConsumptionRecords(String filterType, String filterValue, String season) {
-        ArrayList<DeliveryBean> allDeliveries = new ArrayList<>(repository.getAllDeliveries());
+        ArrayList<DeliveryBean> allDeliveries = new ArrayList<>(repository.queryDeliveries(filterType, filterValue));
         if (filterType == null && filterValue == null && season == null) {
             return allDeliveries;
         }
 
         ArrayList<DeliveryBean> filtered = new ArrayList<>();
         for (DeliveryBean delivery : allDeliveries) {
-            boolean matchesFilter = matchesFilter(delivery, filterType, filterValue);
-            boolean matchesSeason = matchesSeason(delivery, season);
-            if (matchesFilter && matchesSeason) {
+            if (matchesSeason(delivery, season)) {
                 filtered.add(delivery);
             }
         }
@@ -73,35 +70,6 @@ public final class ConsumptionReportService {
             }
         }
         return forecast;
-    }
-
-    private boolean matchesFilter(DeliveryBean delivery, String filterType, String filterValue) {
-        if (filterType == null || filterValue == null || filterValue.trim().isEmpty()) {
-            return true;
-        }
-
-        if ("shop".equals(filterType)) {
-            return repository.getShopById(delivery.getToLocation())
-                    .map(shop -> shop.getShopName() != null && shop.getShopName().toLowerCase().contains(filterValue.toLowerCase()))
-                    .orElse(false);
-        }
-
-        if (DomainTypes.FlowStep.CITY.equals(filterType)) {
-            return repository.getShopById(delivery.getToLocation())
-                    .flatMap(shop -> repository.getCityById(shop.getCityId()))
-                    .map(city -> city.getCityName() != null && city.getCityName().toLowerCase().contains(filterValue.toLowerCase()))
-                    .orElse(false);
-        }
-
-        if (DomainTypes.FlowStep.COUNTRY.equals(filterType)) {
-            return repository.getShopById(delivery.getToLocation())
-                    .flatMap(shop -> repository.getCityById(shop.getCityId()))
-                    .flatMap(city -> repository.getCountryById(city.getCountryId()))
-                    .map(country -> country.getCountryName() != null && country.getCountryName().toLowerCase().contains(filterValue.toLowerCase()))
-                    .orElse(false);
-        }
-
-        return true;
     }
 
     private boolean matchesSeason(DeliveryBean delivery, String season) {

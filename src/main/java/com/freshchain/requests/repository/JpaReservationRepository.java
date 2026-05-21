@@ -90,6 +90,17 @@ public final class JpaReservationRepository extends AbstractJpaRepositorySupport
                 .toList());
     }
 
+    @Override
+    public List<ReserveBean> getAllReservations() {
+        return inReadOnly(em -> em.createQuery(
+                        "select r from ReservationEntity r order by r.reserveDate desc",
+                        ReservationEntity.class)
+                .getResultList()
+                .stream()
+                .map(JpaReservationRepository::toBean)
+                .toList());
+    }
+
     private static ReserveBean toBean(ReservationEntity entity) {
         ReserveBean bean = new ReserveBean();
         bean.setReservationId(entity.getReservationId());
