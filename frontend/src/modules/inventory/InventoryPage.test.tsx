@@ -25,7 +25,7 @@ describe("InventoryPage", () => {
     }));
 
     renderWithProviders(
-      <MemoryRouter initialEntries={["/inventory/records"]}>
+      <MemoryRouter initialEntries={["/inventory/stock"]}>
         <Routes>
           <Route path="/inventory/*" element={<InventoryPage user={user} />} />
         </Routes>

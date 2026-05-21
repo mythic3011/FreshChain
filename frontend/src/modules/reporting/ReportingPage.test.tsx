@@ -25,7 +25,7 @@ describe("ReportingPage", () => {
     }));
 
     renderWithProviders(
-      <MemoryRouter initialEntries={["/reporting/data"]}>
+      <MemoryRouter initialEntries={["/reporting/overview"]}>
         <Routes>
           <Route path="/reporting/*" element={<ReportingPage user={user} />} />
         </Routes>

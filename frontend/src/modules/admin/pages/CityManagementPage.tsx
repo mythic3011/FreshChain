@@ -1,10 +1,12 @@
 import { Button, Group, Modal, Select, Stack, TextInput } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { ManagementActionCard } from "@app/ui/management/ManagementActionCard";
+import { IdNameCell } from "@app/ui/IdNameCell";
 import type { AdminManagementActionRequest, CityItem, CountryItem } from "@modules/admin/api";
 import { generateEntityId } from "@modules/admin/adminIds";
 import { AdminDataTable } from "@modules/admin/AdminDataTable";
-import { useState } from "react";
+import { buildNamedOptions, createIdNameMap, resolveNameFromId } from "@modules/admin/displayHelpers";
+import { useMemo, useState } from "react";
 
 export function CityManagementPage({
   cities,
@@ -23,8 +25,18 @@ export function CityManagementPage({
   const [cityName, setCityName] = useState("");
   const [countryId, setCountryId] = useState<string | null>(null);
 
-  const cityOptions = cities.map((city) => ({ value: city.cityId, label: `${city.cityId} - ${city.cityName}` }));
-  const countryOptions = countries.map((country) => ({ value: country.countryId, label: `${country.countryId} - ${country.countryName}` }));
+  const cityOptions = useMemo(
+    () => buildNamedOptions(cities, (city) => city.cityId, (city) => city.cityName),
+    [cities]
+  );
+  const countryOptions = useMemo(
+    () => buildNamedOptions(countries, (country) => country.countryId, (country) => country.countryName),
+    [countries]
+  );
+  const countryNamesById = useMemo(
+    () => createIdNameMap(countries, (country) => country.countryId, (country) => country.countryName),
+    [countries]
+  );
 
   async function createCity() {
     if (!cityName.trim() || !countryId) return;
@@ -56,7 +68,27 @@ export function CityManagementPage({
         </Group>
       </ManagementActionCard>
 
-      <AdminDataTable headers={["City ID", "City Name", "Country ID"]} rows={cities.map((it) => [it.cityId, it.cityName, it.countryId])} />
+      <AdminDataTable
+        headers={["City", "Country"]}
+        searchPlaceholder="Search cities or countries..."
+        rows={cities.map((it) => {
+          const countryName = resolveNameFromId(it.countryId, countryNamesById);
+          return {
+            cells: [
+              <IdNameCell
+                entity={{
+                  id: it.cityId,
+                  name: it.cityName,
+                  type: "city",
+                  country: countryName,
+                }}
+              />,
+              countryName,
+            ],
+            searchText: `${it.cityId} ${it.cityName} ${countryName}`,
+          };
+        })}
+      />
 
       <Modal opened={createOpen} onClose={createHandlers.close} title="Create City" centered>
         <Stack>

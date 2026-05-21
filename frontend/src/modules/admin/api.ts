@@ -1,5 +1,6 @@
-import { requestJson } from "@shared/http";
+import { requireModulePayload } from "@shared/apiContracts";
 import { API_PATH } from "@shared/apiPaths";
+import { jsonRequest, requestJson } from "@shared/http";
 
 export type ModuleStatusResponse = {
   module: string;
@@ -82,10 +83,11 @@ export type AdminManagementActionRequest = {
 };
 
 export async function getAdminStatus(): Promise<ModuleStatusResponse> {
-  return requestJson<ModuleStatusResponse>(API_PATH.admin, {
+  const response = await requestJson<unknown>(API_PATH.admin, {
     method: "GET",
     credentials: "same-origin",
   });
+  return requireModulePayload<AdminData>(response, "admin");
 }
 
 export async function mutateAdminEntity(payload: AdminManagementActionRequest): Promise<ModuleStatusResponse> {
@@ -93,13 +95,10 @@ export async function mutateAdminEntity(payload: AdminManagementActionRequest): 
     method: "GET",
     credentials: "same-origin",
   });
-  return requestJson<ModuleStatusResponse>(API_PATH.admin, {
+  const response = await requestJson<unknown>(API_PATH.admin, {
     method: "POST",
     credentials: "same-origin",
-    headers: {
-      "Content-Type": "application/json",
-      "X-CSRF-Token": session.csrfToken ?? "",
-    },
-    body: JSON.stringify(payload),
+    ...jsonRequest(payload, { csrfToken: session.csrfToken ?? "" }),
   });
+  return requireModulePayload<AdminData>(response, "admin");
 }

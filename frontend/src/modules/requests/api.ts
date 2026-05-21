@@ -1,5 +1,7 @@
-import { requestJson } from "@shared/http";
+import { requireModulePayload } from "@shared/apiContracts";
 import { API_PATH } from "@shared/apiPaths";
+import type { EntityIdentity } from "@shared/entityIdentity";
+import { jsonRequest, requestJson } from "@shared/http";
 
 export type BorrowItem = {
   requestId: string;
@@ -9,6 +11,10 @@ export type BorrowItem = {
   quantity: number;
   status: string;
   createdAt: string;
+  request: EntityIdentity;
+  fromShop: EntityIdentity;
+  toShop: EntityIdentity;
+  fruit: EntityIdentity;
 };
 
 export type ReservationItem = {
@@ -18,25 +24,49 @@ export type ReservationItem = {
   quantity: string;
   status: string;
   reserveDate: string;
+  reservation: EntityIdentity;
+  fruit: EntityIdentity;
+  shop: EntityIdentity;
 };
 
 export type RequestsResponse = {
   module: string;
   status: string;
   data: {
-    borrow: {
-      sent: BorrowItem[];
-      received: BorrowItem[];
+    viewMode: "admin-overview" | "store-operations";
+    allowedSections: string[];
+    capabilities: {
+      canCreateBorrow: boolean;
+      canApproveBorrow: boolean;
+      canRejectBorrow: boolean;
+      canCancelBorrow: boolean;
+      canCreateReservation: boolean;
+      canCancelReservation: boolean;
     };
-    reservations: ReservationItem[];
+    summary: {
+      inboxCount: number;
+      outboxCount: number;
+      reservationCount: number;
+      pendingApprovalCount: number;
+    };
+    borrow: {
+      inbox: BorrowItem[];
+      outbox: BorrowItem[];
+      network: BorrowItem[];
+    };
+    reservations: {
+      mine: ReservationItem[];
+      network: ReservationItem[];
+    };
   };
 };
 
 export async function getRequestsStatus(): Promise<RequestsResponse> {
-  return requestJson<RequestsResponse>(API_PATH.requests, {
+  const response = await requestJson<unknown>(API_PATH.requests, {
     method: "GET",
     credentials: "same-origin",
   });
+  return requireModulePayload<RequestsResponse["data"]>(response, "requests");
 }
 
 export type RequestsActionResponse = {
@@ -48,46 +78,57 @@ export type RequestsActionResponse = {
   };
 };
 
+async function getCsrfToken(): Promise<string> {
+  const session = await requestJson<{ csrfToken?: string }>(API_PATH.authSession, {
+    method: "GET",
+    credentials: "same-origin",
+  });
+  return session.csrfToken ?? "";
+}
+
 export async function createBorrowRequest(input: {
   toShopId: string;
   fruitId: string;
   quantity: number;
 }): Promise<RequestsActionResponse> {
-  return requestJson<RequestsActionResponse>(API_PATH.requests, {
+  const csrfToken = await getCsrfToken();
+  const response = await requestJson<unknown>(API_PATH.requests, {
     method: "POST",
     credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+    ...jsonRequest({
       action: "create",
-      fromShopId: input.toShopId,
+      toShopId: input.toShopId,
       fruitId: input.fruitId,
       quantity: input.quantity,
-    }),
+    }, { csrfToken }),
   });
+  return requireModulePayload<RequestsActionResponse["data"]>(response, "requests");
 }
 
 export async function approveBorrowRequest(requestId: string): Promise<RequestsActionResponse> {
-  return requestJson<RequestsActionResponse>(API_PATH.requests, {
+  const csrfToken = await getCsrfToken();
+  const response = await requestJson<unknown>(API_PATH.requests, {
     method: "POST",
     credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+    ...jsonRequest({
       action: "approve",
       requestId,
-    }),
+    }, { csrfToken }),
   });
+  return requireModulePayload<RequestsActionResponse["data"]>(response, "requests");
 }
 
 export async function rejectBorrowRequest(requestId: string): Promise<RequestsActionResponse> {
-  return requestJson<RequestsActionResponse>(API_PATH.requests, {
+  const csrfToken = await getCsrfToken();
+  const response = await requestJson<unknown>(API_PATH.requests, {
     method: "POST",
     credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+    ...jsonRequest({
       action: "reject",
       requestId,
-    }),
+    }, { csrfToken }),
   });
+  return requireModulePayload<RequestsActionResponse["data"]>(response, "requests");
 }
 
 export async function addReservation(input: {
@@ -97,17 +138,44 @@ export async function addReservation(input: {
   reserveDate: string;
   status?: string;
 }): Promise<RequestsActionResponse> {
-  return requestJson<RequestsActionResponse>(API_PATH.requests, {
+  const csrfToken = await getCsrfToken();
+  const response = await requestJson<unknown>(API_PATH.requests, {
     method: "POST",
     credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+    ...jsonRequest({
       action: "add",
       reservationId: input.reservationId,
       fruitId: input.fruitId,
       quantity: input.quantity,
       reserveDate: input.reserveDate,
       status: input.status ?? "Pending",
-    }),
+    }, { csrfToken }),
   });
+  return requireModulePayload<RequestsActionResponse["data"]>(response, "requests");
+}
+
+export async function cancelBorrowRequest(requestId: string): Promise<RequestsActionResponse> {
+  const csrfToken = await getCsrfToken();
+  const response = await requestJson<unknown>(API_PATH.requests, {
+    method: "POST",
+    credentials: "same-origin",
+    ...jsonRequest({
+      action: "cancel-borrow",
+      requestId,
+    }, { csrfToken }),
+  });
+  return requireModulePayload<RequestsActionResponse["data"]>(response, "requests");
+}
+
+export async function cancelReservation(reservationId: string): Promise<RequestsActionResponse> {
+  const csrfToken = await getCsrfToken();
+  const response = await requestJson<unknown>(API_PATH.requests, {
+    method: "POST",
+    credentials: "same-origin",
+    ...jsonRequest({
+      action: "cancel-reservation",
+      reservationId,
+    }, { csrfToken }),
+  });
+  return requireModulePayload<RequestsActionResponse["data"]>(response, "requests");
 }

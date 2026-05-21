@@ -21,14 +21,6 @@ vi.mock("@modules/auth/AuthGatewayPage", () => ({
   AuthGatewayPage: () => <div>Auth Gateway</div>,
 }));
 
-vi.mock("@modules/store/StoreHomePage", () => ({
-  StoreHomePage: () => <div>Store Home</div>,
-}));
-
-vi.mock("@modules/warehouse/WarehouseHomePage", () => ({
-  WarehouseHomePage: () => <div>Warehouse Home</div>,
-}));
-
 vi.mock("@modules/admin/AdminPage", () => ({
   AdminPage: () => <div>Admin Module</div>,
 }));
@@ -79,8 +71,27 @@ describe("App routing/session", () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText(/alice · Admin/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Admin" })).toBeInTheDocument();
+    expect(await screen.findByText("alice")).toBeInTheDocument();
+    expect(screen.getAllByText("Admin").length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Admin" }).length).toBeGreaterThan(0);
+  });
+
+  it("routes store staff to inventory section defaults", async () => {
+    mockAdapter.fetchSession.mockResolvedValue({
+      authenticated: true,
+      user: { username: "bob", role: "StoreStaff", locationId: "S009", locationType: "shop" },
+      csrfToken: "token-1",
+    });
+
+    renderWithProviders(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText(/bob/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Inventory" }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("link", { name: "Delivery" })).not.toBeInTheDocument();
   });
 
   it("logout returns to /auth", async () => {
@@ -97,7 +108,7 @@ describe("App routing/session", () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText(/alice · Admin/i)).toBeInTheDocument();
+    expect(await screen.findByText("alice")).toBeInTheDocument();
     const logoutButton = await screen.findByRole("button", { name: "Logout" });
     logoutButton.click();
 

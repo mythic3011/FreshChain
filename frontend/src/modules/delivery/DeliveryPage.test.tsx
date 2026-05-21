@@ -17,33 +17,41 @@ describe("DeliveryPage", () => {
   });
 
   it("renders delivery overview", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockImplementation(async (input: RequestInfo | URL) => {
-      const url = String(input);
-      if (url.includes("/api/v1/delivery")) {
-        return {
-          ok: true,
-          headers: { get: () => "application/json" },
-          json: async () => ({ module: "delivery", status: "ready" }),
-        } as unknown as Response;
-      }
-      return {
-        ok: true,
-        headers: { get: () => "application/json" },
-        json: async () => ({
-          module: "requests",
-          status: "ready",
-          data: { borrow: { sent: [], received: [] }, reservations: [] },
-        }),
-      } as unknown as Response;
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: true,
+      headers: { get: () => "application/json" },
+      json: async () => ({
+        module: "delivery",
+        status: "ready",
+        data: {
+          viewMode: "warehouse-operations",
+          allowedSections: ["queue", "start", "finish"],
+          capabilities: {
+            canStartDelivery: true,
+            canFinishDelivery: true,
+          },
+          summary: {
+            pendingCount: 2,
+            activeCount: 1,
+            completedRecentCount: 3,
+          },
+          queue: [],
+          recent: [],
+          referenceOptionsByType: {
+            borrow: [],
+            reserve: [],
+          },
+        },
+      }),
     }));
 
     renderWithProviders(
-      <MemoryRouter initialEntries={["/delivery/actions"]}>
+      <MemoryRouter initialEntries={["/delivery/queue"]}>
         <Routes>
           <Route path="/delivery/*" element={<DeliveryPage user={user} />} />
         </Routes>
       </MemoryRouter>
     );
-    expect(await screen.findByText("Delivery Overview")).toBeInTheDocument();
+    expect(await screen.findByText("Delivery Decision Surface")).toBeInTheDocument();
   });
 });

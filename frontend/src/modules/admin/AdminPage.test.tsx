@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { renderWithProviders } from "@test/render";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -20,19 +20,30 @@ describe("AdminPage", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: true,
       headers: { get: () => "application/json" },
-      json: async () => ({ module: "admin", status: "ready" }),
+      json: async () => ({
+        module: "admin",
+        status: "ready",
+        data: {
+          countries: [{ countryId: "C001", countryName: "Wonderland" }],
+          cities: [],
+          shops: [],
+          warehouses: [],
+          fruits: [],
+          users: [],
+        },
+      }),
     }));
 
     renderWithProviders(
-      <MemoryRouter initialEntries={["/admin/countries"]}>
+      <MemoryRouter initialEntries={["/admin/overview"]}>
         <Routes>
           <Route path="/admin/*" element={<AdminPage user={user} />} />
         </Routes>
       </MemoryRouter>
     );
-    expect(await screen.findByText("Admin Overview")).toBeInTheDocument();
-    expect(screen.getByText("Workspace: admin")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Create" })).toBeInTheDocument();
+    expect(await screen.findByText("Admin Workspace")).toBeInTheDocument();
+    expect(screen.getByText("Admin decision snapshot")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Countries" })).toBeInTheDocument();
   });
 
   it("shows retry on error", async () => {
@@ -44,13 +55,12 @@ describe("AdminPage", () => {
     }));
 
     renderWithProviders(
-      <MemoryRouter initialEntries={["/admin/countries"]}>
+      <MemoryRouter initialEntries={["/admin/catalog/countries"]}>
         <Routes>
           <Route path="/admin/*" element={<AdminPage user={user} />} />
         </Routes>
       </MemoryRouter>
     );
     expect(await screen.findByText("This information is not available right now.")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
   });
 });

@@ -1,10 +1,12 @@
 import { Button, Group, Modal, Select, Stack, TextInput } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { ManagementActionCard } from "@app/ui/management/ManagementActionCard";
+import { IdNameCell } from "@app/ui/IdNameCell";
 import type { AdminManagementActionRequest, CountryItem } from "@modules/admin/api";
 import { generateEntityId } from "@modules/admin/adminIds";
 import { AdminDataTable } from "@modules/admin/AdminDataTable";
-import { useState } from "react";
+import { buildNamedOptions } from "@modules/admin/displayHelpers";
+import { useMemo, useState } from "react";
 
 export function CountryManagementPage({
   countries,
@@ -20,7 +22,10 @@ export function CountryManagementPage({
   const [selectedCountryId, setSelectedCountryId] = useState<string | null>(null);
   const [countryName, setCountryName] = useState("");
 
-  const countryOptions = countries.map((country) => ({ value: country.countryId, label: `${country.countryId} - ${country.countryName}` }));
+  const countryOptions = useMemo(
+    () => buildNamedOptions(countries, (country) => country.countryId, (country) => country.countryName),
+    [countries]
+  );
 
   async function createCountry() {
     if (!countryName.trim()) return;
@@ -53,7 +58,22 @@ export function CountryManagementPage({
         </Group>
       </ManagementActionCard>
 
-      <AdminDataTable headers={["Country ID", "Country Name"]} rows={countries.map((it) => [it.countryId, it.countryName])} />
+      <AdminDataTable
+        headers={["Country"]}
+        searchPlaceholder="Search countries..."
+        rows={countries.map((it) => ({
+          cells: [
+            <IdNameCell
+              entity={{
+                id: it.countryId,
+                name: it.countryName,
+                type: "country",
+              }}
+            />,
+          ],
+          searchText: `${it.countryId} ${it.countryName}`,
+        }))}
+      />
 
       <Modal opened={createOpen} onClose={createHandlers.close} title="Create Country" centered>
         <Stack>

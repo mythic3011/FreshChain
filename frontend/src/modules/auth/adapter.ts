@@ -41,6 +41,7 @@ function normalizeRegistry(registry: ProviderRegistry): ProviderRegistry {
 }
 
 function resolveLoginPath(loginPath?: string): string {
+  const authApiPrefix = API_PATH.authLogin.replace(/login$/, "");
   if (!loginPath) {
     return API_PATH.authLogin;
   }
@@ -48,7 +49,7 @@ function resolveLoginPath(loginPath?: string): string {
   if (!normalized) {
     return API_PATH.authLogin;
   }
-  if (normalized === API_PATH.authLogin || normalized.startsWith("/api/v1/auth/")) {
+  if (normalized === API_PATH.authLogin || normalized.startsWith(authApiPrefix)) {
     return normalized;
   }
   if (normalized === "/login" || normalized === "login") {

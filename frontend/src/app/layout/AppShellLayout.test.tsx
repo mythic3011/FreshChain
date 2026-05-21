@@ -1,10 +1,12 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { renderWithProviders } from "@test/render";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
+import { CommandIntentProvider } from "@app/intent/CommandIntentStore";
+import { SearchIndexProvider } from "@app/search/SearchIndexStore";
 import { AppShellLayout } from "./AppShellLayout";
 
-const user = {
+const adminUser = {
   username: "alice",
   role: "Admin",
   locationId: "S001",
@@ -18,44 +20,57 @@ const storeStaffUser = {
   locationType: "shop",
 };
 
+function renderShell(user: typeof adminUser, initialPath: string) {
+  const onLogout = vi.fn().mockResolvedValue(undefined);
+  renderWithProviders(
+    <MemoryRouter initialEntries={[initialPath]}>
+      <CommandIntentProvider>
+        <SearchIndexProvider>
+          <Routes>
+            <Route element={<AppShellLayout user={user} onLogout={onLogout} />}>
+              <Route path="/admin/overview" element={<div>Admin child</div>} />
+              <Route path="/inventory/stock" element={<div>Inventory child</div>} />
+            </Route>
+          </Routes>
+        </SearchIndexProvider>
+      </CommandIntentProvider>
+    </MemoryRouter>
+  );
+}
+
 describe("AppShellLayout", () => {
-  it("renders shell header, nav and children outlet", () => {
-    const onLogout = vi.fn().mockResolvedValue(undefined);
-    renderWithProviders(
-      <MemoryRouter initialEntries={["/admin"]}>
-        <Routes>
-          <Route element={<AppShellLayout user={user} onLogout={onLogout} />}>
-            <Route path="/admin" element={<div>Admin child</div>} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
-    );
+  it("renders header context, footer nav, and outlet content", () => {
+    renderShell(adminUser, "/admin/overview");
 
     expect(screen.getByText("FreshChain")).toBeInTheDocument();
+    expect(screen.getAllByText("Admin").length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Refresh module" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Logout" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Admin" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Inventory" })).toBeInTheDocument();
     expect(screen.getByText("Admin child")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Inventory" }).length).toBeGreaterThan(0);
   });
 
-  it("shows only allowed nav items for store staff", () => {
-    const onLogout = vi.fn().mockResolvedValue(undefined);
-    renderWithProviders(
-      <MemoryRouter initialEntries={["/inventory"]}>
-        <Routes>
-          <Route element={<AppShellLayout user={storeStaffUser} onLogout={onLogout} />}>
-            <Route path="/inventory" element={<div>Inventory child</div>} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
-    );
+  it("filters module nav by role", () => {
+    renderShell(storeStaffUser, "/inventory/stock");
 
     expect(screen.queryByRole("link", { name: "Admin" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Store Home" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Inventory" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Requests" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Reporting" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Warehouse Home" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Delivery" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Inventory" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Requests" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Reporting" }).length).toBeGreaterThan(0);
+  });
+
+  it("closes command search after selecting a result", async () => {
+    renderShell(adminUser, "/admin/overview");
+
+    fireEvent.click(screen.getByRole("button", { name: "Open search" }));
+    expect(await screen.findByPlaceholderText("Type route, action, or loaded ID...")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Admin · Overview"));
+
+    await waitFor(() => {
+      expect(screen.queryByPlaceholderText("Type route, action, or loaded ID...")).not.toBeInTheDocument();
+    });
+    expect(screen.getByText("Admin child")).toBeInTheDocument();
   });
 });

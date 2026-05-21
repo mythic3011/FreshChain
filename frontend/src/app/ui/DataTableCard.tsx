@@ -26,7 +26,7 @@ export function DataTableCard<T>({
   columns,
   rows,
   emptyText = "No records available.",
-  searchPlaceholder = "Search records...",
+  searchPlaceholder = "Search...",
 }: {
   title: string;
   columns: ColumnDef<T>[];
@@ -80,7 +80,8 @@ export function DataTableCard<T>({
           {table.getHeaderGroups().map((headerGroup) => (
             <Table.Tr key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <Table.Th key={header.id}>
+                <Table.Th key={header.id} scope="col">
+                  {/* Keep native table semantics for accessibility. */}
                   {header.isPlaceholder ? null : (
                     <Group
                       gap={4}

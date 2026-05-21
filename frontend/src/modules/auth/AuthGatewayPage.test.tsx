@@ -62,7 +62,7 @@ describe("AuthGatewayPage", () => {
       <MemoryRouter initialEntries={["/auth"]}>
         <Routes>
           <Route path="/auth" element={<AuthGatewayPage />} />
-          <Route path="/admin" element={<div>Admin Route</div>} />
+          <Route path="/admin/overview" element={<div>Admin Route</div>} />
         </Routes>
       </MemoryRouter>
     );

@@ -3,19 +3,21 @@ import { Navigate, useNavigate, useRoutes, type RouteObject } from "react-router
 import { AppShellLayout } from "./layout/AppShellLayout";
 import { PageStateError } from "./ui/PageStateError";
 import { PageStateLoading } from "./ui/PageStateLoading";
+import { CommandIntentProvider } from "./intent/CommandIntentStore";
+import { SearchIndexProvider } from "./search/SearchIndexStore";
 import type { SessionUser } from "@shared/api";
 import { toUserErrorMessage, USER_ERROR_COPY } from "@shared/errors";
-import { APP_PATH, allowedModulePaths, resolveRoleDefaultPath, type ModuleKey } from "@shared/routing";
+import {
+  AUTH_PATH,
+  allowedModules,
+  resolveModuleRootRedirect,
+  resolveRoleDefaultPath,
+  type ModuleKey,
+} from "@shared/routing";
 import { authAdapter } from "@modules/auth/adapter";
 
 const AuthGatewayPage = lazy(() =>
   import("@modules/auth/AuthGatewayPage").then((m) => ({ default: m.AuthGatewayPage }))
-);
-const StoreHomePage = lazy(() =>
-  import("@modules/store/StoreHomePage").then((m) => ({ default: m.StoreHomePage }))
-);
-const WarehouseHomePage = lazy(() =>
-  import("@modules/warehouse/WarehouseHomePage").then((m) => ({ default: m.WarehouseHomePage }))
 );
 const AdminPage = lazy(() =>
   import("@modules/admin/AdminPage").then((m) => ({ default: m.AdminPage }))
@@ -34,29 +36,13 @@ const ReportingPage = lazy(() =>
 );
 
 type ModuleRoute = {
-  path: `/${ModuleKey}`;
+  module: ModuleKey;
   render: (user: SessionUser) => JSX.Element;
 };
 
 const MODULE_ROUTES: ModuleRoute[] = [
   {
-    path: APP_PATH.store,
-    render: (user) => (
-      <Suspense fallback={<PageStateLoading label="Loading module..." />}>
-        <StoreHomePage user={user} />
-      </Suspense>
-    ),
-  },
-  {
-    path: APP_PATH.warehouse,
-    render: (user) => (
-      <Suspense fallback={<PageStateLoading label="Loading module..." />}>
-        <WarehouseHomePage user={user} />
-      </Suspense>
-    ),
-  },
-  {
-    path: APP_PATH.admin,
+    module: "admin",
     render: (user) => (
       <Suspense fallback={<PageStateLoading label="Loading module..." />}>
         <AdminPage user={user} />
@@ -64,7 +50,7 @@ const MODULE_ROUTES: ModuleRoute[] = [
     ),
   },
   {
-    path: APP_PATH.inventory,
+    module: "inventory",
     render: (user) => (
       <Suspense fallback={<PageStateLoading label="Loading module..." />}>
         <InventoryPage user={user} />
@@ -72,7 +58,7 @@ const MODULE_ROUTES: ModuleRoute[] = [
     ),
   },
   {
-    path: APP_PATH.delivery,
+    module: "delivery",
     render: (user) => (
       <Suspense fallback={<PageStateLoading label="Loading module..." />}>
         <DeliveryPage user={user} />
@@ -80,7 +66,7 @@ const MODULE_ROUTES: ModuleRoute[] = [
     ),
   },
   {
-    path: APP_PATH.requests,
+    module: "requests",
     render: (user) => (
       <Suspense fallback={<PageStateLoading label="Loading module..." />}>
         <RequestsPage user={user} />
@@ -88,7 +74,7 @@ const MODULE_ROUTES: ModuleRoute[] = [
     ),
   },
   {
-    path: APP_PATH.reporting,
+    module: "reporting",
     render: (user) => (
       <Suspense fallback={<PageStateLoading label="Loading module..." />}>
         <ReportingPage user={user} />
@@ -124,7 +110,7 @@ function SessionGate() {
   async function handleLogout() {
     await authAdapter.logout(csrfToken);
     setUser(null);
-    navigate(APP_PATH.auth, { replace: true });
+    navigate(AUTH_PATH, { replace: true });
   }
 
   let routes: RouteObject[];
@@ -133,32 +119,37 @@ function SessionGate() {
   } else if (error) {
     routes = [{ path: "*", element: <PageStateError message={error} onRetry={() => void loadSession()} /> }];
   } else if (!user) {
-    routes = [{ path: "*", element: <Navigate to={APP_PATH.auth} replace /> }];
+    routes = [{ path: "*", element: <Navigate to={AUTH_PATH} replace /> }];
   } else {
-    const defaultPath = resolveRoleDefaultPath(user.role);
-    const allowedPaths = new Set(allowedModulePaths(user.role));
-    if (!defaultPath || allowedPaths.size === 0) {
-      routes = [{ path: "*", element: <Navigate to={APP_PATH.auth} replace /> }];
+    const defaultRoute = resolveRoleDefaultPath(user.role);
+    const visibleModules = allowedModules(user.role);
+    if (!defaultRoute || visibleModules.length === 0) {
+      routes = [{ path: "*", element: <Navigate to={AUTH_PATH} replace /> }];
     } else {
       const moduleChildren: RouteObject[] = [
+        { index: true, element: <Navigate to={defaultRoute} replace /> },
         ...MODULE_ROUTES
-          .filter((route) => allowedPaths.has(route.path))
+          .filter((route) => visibleModules.some((allowed) => allowed.key === route.module))
           .map((route) => ({
-            path: route.path === APP_PATH.admin
-              || route.path === APP_PATH.inventory
-              || route.path === APP_PATH.delivery
-              || route.path === APP_PATH.requests
-              || route.path === APP_PATH.reporting
-              ? `${route.path}/*`
-              : route.path,
+            path: `${route.module}/*`,
             element: route.render(user),
           })),
-        { path: "*", element: <Navigate to={defaultPath} replace /> },
+        ...visibleModules.map((module) => ({
+          path: module.key,
+          element: <Navigate to={resolveModuleRootRedirect(user.role, module.key) ?? defaultRoute} replace />,
+        })),
+        { path: "*", element: <Navigate to={defaultRoute} replace /> },
       ];
       routes = [
         {
           path: "/",
-          element: <AppShellLayout user={user} onLogout={handleLogout} />,
+          element: (
+            <CommandIntentProvider>
+              <SearchIndexProvider>
+                <AppShellLayout user={user} onLogout={handleLogout} />
+              </SearchIndexProvider>
+            </CommandIntentProvider>
+          ),
           children: moduleChildren,
         },
       ];
@@ -171,7 +162,7 @@ function SessionGate() {
 export function App() {
   return useRoutes([
     {
-      path: APP_PATH.auth,
+      path: AUTH_PATH,
       element: (
         <Suspense fallback={<PageStateLoading label="Loading page..." />}>
           <AuthGatewayPage />

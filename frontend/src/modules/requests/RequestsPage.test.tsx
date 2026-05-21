@@ -25,7 +25,7 @@ describe("RequestsPage", () => {
     }));
 
     renderWithProviders(
-      <MemoryRouter initialEntries={["/requests/records"]}>
+      <MemoryRouter initialEntries={["/requests/inbox"]}>
         <Routes>
           <Route path="/requests/*" element={<RequestsPage user={user} />} />
         </Routes>

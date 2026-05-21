@@ -1,9 +1,11 @@
 import { Button, Group, Modal, Select, Stack, TextInput } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { ManagementActionCard } from "@app/ui/management/ManagementActionCard";
+import { IdNameCell } from "@app/ui/IdNameCell";
 import type { AdminManagementActionRequest, CityItem, CountryItem, FruitItem } from "@modules/admin/api";
 import { generateEntityId } from "@modules/admin/adminIds";
 import { AdminDataTable } from "@modules/admin/AdminDataTable";
+import { buildNamedOptions, createIdNameMap, resolveNameFromId } from "@modules/admin/displayHelpers";
 import { useMemo, useState } from "react";
 
 export function FruitManagementPage({
@@ -26,15 +28,30 @@ export function FruitManagementPage({
   const [sourceCountryId, setSourceCountryId] = useState<string | null>(null);
   const [sourceCityId, setSourceCityId] = useState<string | null>(null);
 
-  const countryOptions = countries.map((country) => ({ value: country.countryId, label: `${country.countryId} - ${country.countryName}` }));
-  const cityOptions = cities.map((city) => ({ value: city.cityId, label: `${city.cityId} - ${city.cityName}` }));
+  const countryOptions = useMemo(
+    () => buildNamedOptions(countries, (country) => country.countryId, (country) => country.countryName),
+    [countries]
+  );
+  const cityOptions = useMemo(
+    () => buildNamedOptions(cities, (city) => city.cityId, (city) => city.cityName),
+    [cities]
+  );
   const filteredCityOptions = useMemo(() => {
     if (!sourceCountryId) return cityOptions;
-    return cities
-      .filter((city) => city.countryId === sourceCountryId)
-      .map((city) => ({ value: city.cityId, label: `${city.cityId} - ${city.cityName}` }));
+    return buildNamedOptions(
+      cities.filter((city) => city.countryId === sourceCountryId),
+      (city) => city.cityId,
+      (city) => city.cityName
+    );
   }, [cities, cityOptions, sourceCountryId]);
-  const fruitOptions = fruits.map((fruit) => ({ value: fruit.fruitId, label: `${fruit.fruitId} - ${fruit.fruitName}` }));
+  const fruitOptions = useMemo(
+    () => buildNamedOptions(fruits, (fruit) => fruit.fruitId, (fruit) => fruit.fruitName),
+    [fruits]
+  );
+  const cityNamesById = useMemo(
+    () => createIdNameMap(cities, (city) => city.cityId, (city) => city.cityName),
+    [cities]
+  );
 
   function hydrateFromFruit(fruitId: string | null) {
     const selected = fruits.find((it) => it.fruitId === fruitId);
@@ -77,11 +94,30 @@ export function FruitManagementPage({
         </Group>
       </ManagementActionCard>
 
-      <AdminDataTable headers={["Fruit ID", "Fruit Name", "Source City ID"]} rows={fruits.map((it) => [it.fruitId, it.fruitName, it.sourceCityId])} />
+      <AdminDataTable
+        headers={["Fruit", "Source City"]}
+        searchPlaceholder="Search fruits or source cities..."
+        rows={fruits.map((it) => {
+          const sourceCityName = resolveNameFromId(it.sourceCityId, cityNamesById);
+          return {
+            cells: [
+              <IdNameCell
+                entity={{
+                  id: it.fruitId,
+                  name: it.fruitName,
+                  type: "fruit",
+                }}
+              />,
+              sourceCityName,
+            ],
+            searchText: `${it.fruitId} ${it.fruitName} ${sourceCityName}`,
+          };
+        })}
+      />
 
       <Modal opened={createOpen} onClose={createHandlers.close} title="Create Fruit" centered>
         <Stack>
-          <TextInput label="Fruit Name" value={fruitName} onChange={(e) => setFruitName(e.currentTarget.value)} />
+          <TextInput label="Fruit" value={fruitName} onChange={(e) => setFruitName(e.currentTarget.value)} />
           <Select label="Source Country" searchable data={countryOptions} value={sourceCountryId} onChange={(value) => {
             setSourceCountryId(value);
             setSourceCityId(null);
@@ -97,7 +133,7 @@ export function FruitManagementPage({
             setSelectedFruitId(value);
             hydrateFromFruit(value);
           }} />
-          <TextInput label="Fruit Name" value={fruitName} onChange={(e) => setFruitName(e.currentTarget.value)} />
+          <TextInput label="Fruit" value={fruitName} onChange={(e) => setFruitName(e.currentTarget.value)} />
           <Select label="Source Country" searchable data={countryOptions} value={sourceCountryId} onChange={(value) => {
             setSourceCountryId(value);
             setSourceCityId(null);

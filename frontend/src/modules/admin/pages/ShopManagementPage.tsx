@@ -1,10 +1,12 @@
 import { Button, Group, Modal, Select, Stack, TextInput } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { ManagementActionCard } from "@app/ui/management/ManagementActionCard";
+import { IdNameCell } from "@app/ui/IdNameCell";
 import type { AdminManagementActionRequest, CityItem, ShopItem } from "@modules/admin/api";
 import { generateEntityId } from "@modules/admin/adminIds";
 import { AdminDataTable } from "@modules/admin/AdminDataTable";
-import { useState } from "react";
+import { buildNamedOptions, createIdNameMap, resolveNameFromId } from "@modules/admin/displayHelpers";
+import { useMemo, useState } from "react";
 
 export function ShopManagementPage({
   shops,
@@ -23,8 +25,18 @@ export function ShopManagementPage({
   const [shopName, setShopName] = useState("");
   const [cityId, setCityId] = useState<string | null>(null);
 
-  const cityOptions = cities.map((city) => ({ value: city.cityId, label: `${city.cityId} - ${city.cityName}` }));
-  const shopOptions = shops.map((shop) => ({ value: shop.shopId, label: `${shop.shopId} - ${shop.shopName}` }));
+  const cityOptions = useMemo(
+    () => buildNamedOptions(cities, (city) => city.cityId, (city) => city.cityName),
+    [cities]
+  );
+  const shopOptions = useMemo(
+    () => buildNamedOptions(shops, (shop) => shop.shopId, (shop) => shop.shopName),
+    [shops]
+  );
+  const cityNamesById = useMemo(
+    () => createIdNameMap(cities, (city) => city.cityId, (city) => city.cityName),
+    [cities]
+  );
 
   async function createShop() {
     if (!shopName.trim() || !cityId) return;
@@ -56,11 +68,31 @@ export function ShopManagementPage({
         </Group>
       </ManagementActionCard>
 
-      <AdminDataTable headers={["Shop ID", "Shop Name", "City ID"]} rows={shops.map((it) => [it.shopId, it.shopName, it.cityId])} />
+      <AdminDataTable
+        headers={["Shop", "City"]}
+        searchPlaceholder="Search shops or cities..."
+        rows={shops.map((it) => {
+          const cityName = resolveNameFromId(it.cityId, cityNamesById);
+          return {
+            cells: [
+              <IdNameCell
+                entity={{
+                  id: it.shopId,
+                  name: it.shopName,
+                  type: "shop",
+                  city: cityName,
+                }}
+              />,
+              cityName,
+            ],
+            searchText: `${it.shopId} ${it.shopName} ${cityName}`,
+          };
+        })}
+      />
 
       <Modal opened={createOpen} onClose={createHandlers.close} title="Create Shop" centered>
         <Stack>
-          <TextInput label="Shop Name" value={shopName} onChange={(e) => setShopName(e.currentTarget.value)} />
+          <TextInput label="Shop" value={shopName} onChange={(e) => setShopName(e.currentTarget.value)} />
           <Select label="City" searchable data={cityOptions} value={cityId} onChange={setCityId} />
           <Group justify="flex-end"><Button onClick={() => void createShop()}>Create</Button></Group>
         </Stack>
@@ -74,7 +106,7 @@ export function ShopManagementPage({
             setShopName(selected?.shopName ?? "");
             setCityId(selected?.cityId ?? null);
           }} />
-          <TextInput label="Shop Name" value={shopName} onChange={(e) => setShopName(e.currentTarget.value)} />
+          <TextInput label="Shop" value={shopName} onChange={(e) => setShopName(e.currentTarget.value)} />
           <Select label="City" searchable data={cityOptions} value={cityId} onChange={setCityId} />
           <Group justify="flex-end"><Button onClick={() => void updateShop()}>Update</Button></Group>
         </Stack>

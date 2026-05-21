@@ -1,8 +1,10 @@
 import { Button, Checkbox, Group, Modal, Select, Stack, TextInput } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { ManagementActionCard } from "@app/ui/management/ManagementActionCard";
+import { IdNameCell } from "@app/ui/IdNameCell";
 import type { AdminManagementActionRequest, CityItem, CountryItem, WarehouseItem } from "@modules/admin/api";
 import { generateEntityId } from "@modules/admin/adminIds";
+import { buildNamedOptions, createIdNameMap, resolveNameFromId } from "@modules/admin/displayHelpers";
 import { AdminDataTable } from "@modules/admin/AdminDataTable";
 import { useMemo, useState } from "react";
 
@@ -27,13 +29,34 @@ export function WarehouseManagementPage({
   const [cityId, setCityId] = useState<string | null>(null);
   const [central, setCentral] = useState(false);
 
-  const countryOptions = countries.map((country) => ({ value: country.countryId, label: `${country.countryId} - ${country.countryName}` }));
-  const cityOptions = cities.map((city) => ({ value: city.cityId, label: `${city.cityId} - ${city.cityName}` }));
-  const warehouseOptions = warehouses.map((warehouse) => ({ value: warehouse.warehouseId, label: `${warehouse.warehouseId} - ${warehouse.warehouseName}` }));
+  const countryOptions = useMemo(
+    () => buildNamedOptions(countries, (country) => country.countryId, (country) => country.countryName),
+    [countries]
+  );
+  const cityOptions = useMemo(
+    () => buildNamedOptions(cities, (city) => city.cityId, (city) => city.cityName),
+    [cities]
+  );
+  const warehouseOptions = useMemo(
+    () => buildNamedOptions(warehouses, (warehouse) => warehouse.warehouseId, (warehouse) => warehouse.warehouseName),
+    [warehouses]
+  );
+  const countryNamesById = useMemo(
+    () => createIdNameMap(countries, (country) => country.countryId, (country) => country.countryName),
+    [countries]
+  );
+  const cityNamesById = useMemo(
+    () => createIdNameMap(cities, (city) => city.cityId, (city) => city.cityName),
+    [cities]
+  );
 
   const filteredCityOptions = useMemo(() => {
     if (!countryId) return cityOptions;
-    return cities.filter((city) => city.countryId === countryId).map((city) => ({ value: city.cityId, label: `${city.cityId} - ${city.cityName}` }));
+    return buildNamedOptions(
+      cities.filter((city) => city.countryId === countryId),
+      (city) => city.cityId,
+      (city) => city.cityName
+    );
   }, [cities, cityOptions, countryId]);
 
   async function createWarehouse() {
@@ -67,13 +90,35 @@ export function WarehouseManagementPage({
       </ManagementActionCard>
 
       <AdminDataTable
-        headers={["Warehouse ID", "Warehouse Name", "Country ID", "City ID", "Central"]}
-        rows={warehouses.map((it) => [it.warehouseId, it.warehouseName, it.countryId, it.cityId, String(it.central)])}
+        headers={["Warehouse", "Country", "City", "Central"]}
+        searchPlaceholder="Search warehouses, cities, or countries..."
+        rows={warehouses.map((it) => {
+          const countryName = resolveNameFromId(it.countryId, countryNamesById);
+          const cityName = resolveNameFromId(it.cityId, cityNamesById);
+          return {
+            cells: [
+              <IdNameCell
+                entity={{
+                  id: it.warehouseId,
+                  name: it.warehouseName,
+                  type: "warehouse",
+                  city: cityName,
+                  country: countryName,
+                  displayContext: `${it.warehouseId} · Warehouse · ${cityName}, ${countryName}`,
+                }}
+              />,
+              countryName,
+              cityName,
+              it.central ? "Central" : "Regional",
+            ],
+            searchText: `${it.warehouseId} ${it.warehouseName} ${cityName} ${countryName} ${it.central ? "Central" : "Regional"}`,
+          };
+        })}
       />
 
       <Modal opened={createOpen} onClose={createHandlers.close} title="Create Warehouse" centered>
         <Stack>
-          <TextInput label="Warehouse Name" value={warehouseName} onChange={(e) => setWarehouseName(e.currentTarget.value)} />
+          <TextInput label="Warehouse" value={warehouseName} onChange={(e) => setWarehouseName(e.currentTarget.value)} />
           <Select label="Country" searchable data={countryOptions} value={countryId} onChange={(value) => {
             setCountryId(value);
             setCityId(null);
@@ -94,7 +139,7 @@ export function WarehouseManagementPage({
             setCityId(selected?.cityId ?? null);
             setCentral(Boolean(selected?.central));
           }} />
-          <TextInput label="Warehouse Name" value={warehouseName} onChange={(e) => setWarehouseName(e.currentTarget.value)} />
+          <TextInput label="Warehouse" value={warehouseName} onChange={(e) => setWarehouseName(e.currentTarget.value)} />
           <Select label="Country" searchable data={countryOptions} value={countryId} onChange={(value) => {
             setCountryId(value);
             setCityId(null);

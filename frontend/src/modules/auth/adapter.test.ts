@@ -179,4 +179,60 @@ describe("ServerDrivenAuthAdapter", () => {
       "Selected credentials provider is misconfigured."
     );
   });
+
+  it("loads session through the shared auth session endpoint", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        mockJsonResponse({
+          authenticated: true,
+          user: { username: "alice", role: "Admin", locationId: "S001", locationType: "shop" },
+          csrfToken: "token-1",
+        })
+      )
+    );
+
+    const adapter = new ServerDrivenAuthAdapter();
+    const session = await adapter.fetchSession();
+
+    expect(session).toEqual({
+      authenticated: true,
+      user: { username: "alice", role: "Admin", locationId: "S001", locationType: "shop" },
+      csrfToken: "token-1",
+    });
+    expect(fetch).toHaveBeenCalledWith(
+      API_PATH.authSession,
+      expect.objectContaining({
+        method: "GET",
+        credentials: "same-origin",
+      })
+    );
+  });
+
+  it("posts logout with csrf protection", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        mockJsonResponse({
+          success: true,
+        })
+      )
+    );
+
+    const adapter = new ServerDrivenAuthAdapter();
+    await adapter.logout("csrf-1");
+
+    expect(fetch).toHaveBeenCalledWith(
+      API_PATH.authLogout,
+      expect.objectContaining({
+        method: "POST",
+        credentials: "same-origin",
+        headers: expect.objectContaining({
+          "Content-Type": "application/json",
+          "X-CSRF-Token": "csrf-1",
+        }),
+        body: JSON.stringify({ csrfToken: "csrf-1" }),
+      })
+    );
+  });
 });
