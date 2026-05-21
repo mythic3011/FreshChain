@@ -1,5 +1,10 @@
 # FreshChain
 
+[![Java 21](https://img.shields.io/badge/Java-21-blue)](https://adoptium.net/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue)](https://www.docker.com/)
+[![React SPA](https://img.shields.io/badge/Frontend-React_SPA-blue)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_CSS-blue)](https://tailwindcss.com/)
+
 A Java web application for fruit inventory, delivery, reservation, and reporting workflows, hardened as a production-grade deployment project with role-based access control, Docker deployment, observability, and a modernized frontend architecture.
 
 ## What this project shows
