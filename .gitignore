@@ -323,6 +323,17 @@ Temporary Items
 frontend/node_modules
 frontend/node
 docs/
+!/docs/
+/docs/*
+!/docs/local-development.md
+!/docs/verification.md
+!/docs/architecture.md
+!/docs/media/
+/docs/media/*
+!/docs/media/reporting-demand.png
+!/docs/media/inventory-stock.png
+!/docs/media/reporting.mp4
+!/docs/media/reporting.vtt
 AGENTS.md
 .vscode/settings.json
 .tmp_*.html
