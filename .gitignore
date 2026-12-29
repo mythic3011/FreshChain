@@ -323,6 +323,8 @@ Temporary Items
 frontend/node_modules
 frontend/node
 docs/
+!/src/main/java/com/freshchain/shared/web/docs/
+!/src/test/java/com/freshchain/shared/web/docs/
 !/docs/
 /docs/*
 !/docs/local-development.md
